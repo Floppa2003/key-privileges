@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import time
 from datetime import datetime,timezone
 from pathlib import Path
@@ -138,17 +139,40 @@ async def collect_rgo(client,cfg,report,now,limit):
     return records
 
 
-async def collect_key(report,now):
-    # Reuse the existing reviewed collector, never relabel the checked-in old snapshot.
-    proc=await asyncio.create_subprocess_exec('node','key/refresh.mjs',stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE)
-    stdout,stderr=await asyncio.wait_for(proc.communicate(),timeout=100)
-    if proc.returncode:raise RuntimeError('key_live_refresh_failed')
-    data=json.loads(Path('key/catalog.json').read_text())
-    fetched=datetime.fromisoformat(data['fetched_at'].replace('Z','+00:00'))
-    if abs((datetime.now(timezone.utc)-fetched).total_seconds())>120:raise RuntimeError('key_snapshot_not_fresh')
-    records=key_catalog(data,now)
-    report['discovered']=len(records);report['coverage']='live_existing_KEY_collector:'+data['source_mode']
-    if not data['remote_ok']:report['errors'].append({'phase':'remote_overrides','reason':'remote_unavailable_base_catalog_only'})
+KEY_NODE_TIMEOUT = 950
+KEY_SNAPSHOT_BYTES = 64_000_000
+
+
+async def key_refresh(output):
+    proc = await asyncio.create_subprocess_exec('node','key/refresh.mjs','--output-dir',output,
+        stdout=asyncio.subprocess.DEVNULL,stderr=asyncio.subprocess.DEVNULL)
+    try:
+        if await asyncio.wait_for(proc.wait(),timeout=KEY_NODE_TIMEOUT):
+            raise RuntimeError('key_live_refresh_failed')
+    finally:
+        if proc.returncode is None:
+            try: proc.kill()
+            except ProcessLookupError: pass
+            await proc.wait()
+
+
+async def collect_key(report):
+    from key_hotels import report_snapshot, stamp
+    # A private per-run output also fences off yesterday's committed snapshot.
+    with tempfile.TemporaryDirectory(prefix='loyalty-key-') as output:
+        await key_refresh(output)
+        paths = {name: Path(output, name + '.json') for name in ('catalog', 'status')}
+        if paths['catalog'].stat().st_size > KEY_SNAPSHOT_BYTES or paths['status'].stat().st_size > 2_000_000:
+            raise ValueError('key_snapshot_byte_bound_exceeded')
+        data, status = (json.loads(paths[name].read_bytes()) for name in paths)
+    completed = data['completed_at']
+    if (status['schema_version'] != 2 or status['content_sha256'] != data['content_sha256']
+            or status['completed_at'] != completed or status['fetched_at'] != data['fetched_at']
+            or not 0 <= (datetime.now(timezone.utc)-stamp(completed)).total_seconds() <= 120):
+        raise ValueError('key_snapshot_not_fresh_or_unpaired')
+    records=key_catalog(data,completed)
+    report_snapshot(data, records, report)
+    report['discovered']=len(records)
     return records
 
 
@@ -160,7 +184,7 @@ async def one(browser,cfg,now,limit):
     records=[];client=None
     deadline=time.monotonic()+source_budget(cfg)
     try:
-        if cfg['mode']=='key':records=await collect_key(report,now)
+        if cfg['mode']=='key':records=await collect_key(report)
         elif cfg['mode']=='recovered':records=await collect_recovered(cfg,report,now,limit)
         elif cfg['id']=='utair':records=await collect_utair(cfg,report,now,limit)
         elif cfg['id']=='alfa_only_partner_offers':await collect_alfa_access(cfg,report)

@@ -18,7 +18,8 @@ HEADERS = OLD_HEADERS[:10]+['Копия документа']+OLD_HEADERS[10:]
 LEGACY_PROGRAMMES = ('Backit — денежный кешбэк', 'Club Avolta', 'Мантера Моменты')
 from expansion_common import PROGRAMS as EXPANSION_PROGRAMMES
 PROGRAMMES = LEGACY_PROGRAMMES + tuple(EXPANSION_PROGRAMMES.values())
-NOTE = ('Только конкретные предложения. Реклама и отключённые карточки исключены. '
+NOTE = ('Предложения с условиями и справочные карточки отелей KEY. Неопубликованные условия отмечены. '
+        'Реклама и отключённые карточки исключены. '
         'Для Backit, Club Avolta, Мантеры, X5, Магнита, «Города», «Цветного» и FlyStation нужны наблюдения не старше 7 дней; '
         'это предел свежести проверки, а не срок самой акции. '
         'Исходные PDF и документы без разобранных условий — на листе «Документы».')
@@ -94,7 +95,11 @@ def apply_ui(client, plan, read_values):
             or current.get('sheetId')!=UI_ID
             or current.get('gridProperties',{}).get('columnCount')!=plan['width']):
         raise ValueError('concurrent_native_ui_edit')
-    if plan['width']==15 and plan['after'] == plan['before'] and plan['note_before'] == [[NOTE]]:
+    note = {'updateCells':{'start':{'sheetId':UI_ID,'rowIndex':5,'columnIndex':2},
+        'rows':[{'values':[{'userEnteredValue':{'stringValue':NOTE}}]}], 'fields':'userEnteredValue'}}
+    if plan['width']==15 and plan['after'] == plan['before']:
+        if plan['note_before'] != [[NOTE]]:
+            client.request('POST', ':batchUpdate', json={'requests':[note]})
         return
     requests=[]
     if plan['width']==14:
@@ -116,9 +121,7 @@ def apply_ui(client, plan, read_values):
         {'updateCells': {'start': {'sheetId': UI_ID, 'rowIndex': 9, 'columnIndex': 0},
                          'rows': [{'values': [{'userEnteredValue': {'formulaValue': plan['after'][0][0]}}]}],
                          'fields': 'userEnteredValue'}},
-        {'updateCells': {'start': {'sheetId': UI_ID, 'rowIndex': 5, 'columnIndex': 2},
-                         'rows': [{'values': [{'userEnteredValue': {'stringValue': NOTE}}]}],
-                         'fields': 'userEnteredValue'}}])
+        note])
     client.request('POST', ':batchUpdate', json={'requests':requests})
 
 def verify_ui(client, plan, read_values):

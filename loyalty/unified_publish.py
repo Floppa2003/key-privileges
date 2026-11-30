@@ -12,8 +12,8 @@ import re
 import time
 from datetime import datetime,timezone
 from pathlib import Path
-from sheets_sync import Sheets
-from model import verify_rows
+from sheets_sync import Sheets, paced_request, verify_workbook_capacity
+from model import plan_rows, verify_rows
 from unified_inputs import read_tables,inputs_from_tables
 from unified_normalization import normalize_inputs,digest,dump
 from unified_views import SCHEMAS,prepare_views,retire_missing
@@ -28,22 +28,29 @@ class UnifiedSheets(Sheets):
     max_rows=30000
 
     def request(self,method,suffix='',**kwargs):
-        # One request per 1.1 seconds stays below the per-user read/write quotas.
-        # Only explicit quota rejections retry; ambiguous write/network failures
-        # stop publication and leave its manifest unverified.
-        for attempt in range(3):
-            wait=getattr(self,'_next_request_at',0)-time.monotonic()
-            if wait>0:time.sleep(wait)
-            self._next_request_at=time.monotonic()+1.1
-            try:return super().request(method,suffix,**kwargs)
-            except RuntimeError as exc:
-                if str(exc)!='Google Sheets HTTP 429' or attempt==2:raise
-                time.sleep(30*(attempt+1))
+        request = super().request
+        return paced_request(self, lambda:request(method,suffix,**kwargs), time)
 
 
 def _values_fingerprint(tables):
     inputs,_=inputs_from_tables(tables)
     return digest(inputs)
+
+
+def _readback_metadata(client, widths):
+    """Reject successful API responses that cannot identify the written grids."""
+    message='Final normalization metadata is incomplete or malformed'
+    try:
+        meta=client.metadata()
+        for name,width in widths.items():
+            props=meta[name]; grid=props['gridProperties']
+            if (props['title']!=name or type(props['sheetId']) is not int
+                    or type(grid['rowCount']) is not int or grid['rowCount']<1
+                    or type(grid['columnCount']) is not int or grid['columnCount']<width):
+                raise ValueError(message)
+    except (AttributeError,KeyError,TypeError) as exc:
+        raise ValueError(message) from exc
+    return meta
 
 
 def publish_all(*,as_of=None,client=None):
@@ -64,26 +71,36 @@ def publish_all(*,as_of=None,client=None):
     archived_documents=read_archived_documents(client) if catalogue is not None else []
     documents=prepare_documents(client,document_sources(inputs)+archived_documents,
         generation=generation,as_of=as_of) if catalogue is not None else None
-    from model import plan_rows
-    for name,rows in views.items():plan_rows([SCHEMAS[name]],rows,len(SCHEMAS[name]))
+    meta=client.metadata()
+    before={name:client.before_upsert(name,meta) for name in views}
+    incoming={name:retire_missing(before[name],rows,len(SCHEMAS[name])) if name!='normalization_audit' else rows
+              for name,rows in views.items()}
+    added=sum(client.projected_cells(name,meta.get(name),before[name],rows) for name,rows in incoming.items())
+    if documents is not None:
+        old_grid=(documents['properties'] or {}).get('gridProperties',{})
+        added+=max(0,documents['row_count']-old_grid.get('rowCount',0))*15
+    if catalogue is not None and (catalogue['ui'] or {}).get('width')==14:
+        from ui_freshness import UI_TAB
+        added+=meta[UI_TAB]['gridProperties']['rowCount']
+    verify_workbook_capacity(meta,added)
     if _values_fingerprint(read_tables(client))!=digest(inputs):raise ValueError('Source changed before publication')
     if documents is not None and read_archived_documents(client)!=archived_documents:
         raise ValueError('Document source archive changed before publication')
     audit=[row.copy() for row in views['normalization_audit']]
     for row in audit:
         if row[0]=='manifest':row[4]='publishing'
-    client.upsert('normalization_audit',audit)
+    client.upsert('normalization_audit',audit,expected_before=before['normalization_audit'])
     counts={};expected={}
-    for name,rows in views.items():
+    for name,rows in incoming.items():
         if name=='normalization_audit':continue
-        props=client.ensure_tab(name);old=client.values(name,props)
-        incoming=retire_missing(old,rows,len(SCHEMAS[name]))
-        counts[name]=client.upsert(name,incoming)
-        props=client.metadata()[name];actual=client.values(name,props)
-        positions={r[0]:i for i,r in enumerate(actual) if r}
-        expected[name]=[(positions[r[0]],r) for r in incoming]
-        verify_rows(actual,expected[name],len(SCHEMAS[name]))
-        w=len(SCHEMAS[name]);end=max(1,len(actual))
+        old=before[name]; w=len(SCHEMAS[name])
+        changes=plan_rows(old or [SCHEMAS[name]],rows,w)
+        positions={r[0]:i for i,r in enumerate(old) if r}
+        positions.update((r[0],i) for i,r in changes)
+        expected[name]=[(positions[r[0]],r) for r in rows]
+        counts[name]=client.upsert(name,rows,expected_before=old)
+        props=client.metadata()[name]
+        end=max([1,len(old)]+[i+1 for i,_ in changes])
         client.request('POST',':batchUpdate',json={'requests':[{'setBasicFilter':{'filter':{
             'range':{'sheetId':props['sheetId'],'startRowIndex':0,'endRowIndex':end,'startColumnIndex':0,'endColumnIndex':w+1},
             'criteria':{str(w-2):{'condition':{'type':'TEXT_EQ','values':[{'userEnteredValue':'current'}]}}}
@@ -95,14 +112,37 @@ def publish_all(*,as_of=None,client=None):
         raise ValueError('Document source archive changed during publication; manifest remains unverified')
     for row in views['normalization_audit']:
         if row[0]=='manifest':row[4]='verified'
-    client.upsert('normalization_audit',views['normalization_audit'])
-    # Independently read every expected value after the final material write.
-    meta=client.metadata()
-    for name,checks in expected.items():verify_rows(client.values(name,meta[name]),checks,len(SCHEMAS[name]))
-    actual=client.values('normalization_audit',meta['normalization_audit']);pos={r[0]:i for i,r in enumerate(actual) if r}
-    verify_rows(actual,[(pos[r[0]],r) for r in views['normalization_audit']],len(SCHEMAS['normalization_audit']))
-    verify_catalogue(client,catalogue)
-    verify_documents(client,documents)
+    audit_tab='normalization_audit'; width=len(SCHEMAS[audit_tab])
+    widths={name:len(SCHEMAS[name]) for name in views}
+    if catalogue is not None:
+        from catalogue_publish import TAB as CATALOGUE_TAB
+        widths[CATALOGUE_TAB]=26
+        if catalogue['ui'] is not None:
+            from ui_freshness import UI_TAB
+            widths[UI_TAB]=15
+    if documents is not None:
+        from document_catalogue import TAB as DOCUMENTS_TAB
+        widths[DOCUMENTS_TAB]=15
+    try:
+        client.upsert(audit_tab,views[audit_tab])
+        # Independently read every expected value after the final material write.
+        meta=_readback_metadata(client,widths)
+        for name,checks in expected.items():verify_rows(client.values(name,meta[name]),checks,len(SCHEMAS[name]))
+        actual=client.values(audit_tab,meta[audit_tab]); pos={r[0]:i for i,r in enumerate(actual) if r}
+        verify_rows(actual,[(pos.get(r[0],len(actual)),r) for r in views[audit_tab]],width)
+        verify_catalogue(client,catalogue)
+        verify_documents(client,documents)
+    except (ValueError,AttributeError,IndexError,KeyError,TypeError) as exc:
+        # Only revert an independently observed manifest from this generation.
+        # A transport failure can leave ambiguous write state and must stop.
+        current=client.values(audit_tab,_readback_metadata(client,{audit_tab:width})[audit_tab])
+        verified=next(row for row in views[audit_tab] if row[0]=='manifest')
+        if verified in current:
+            publishing=next(row for row in audit if row[0]=='manifest')
+            client.upsert(audit_tab,[publishing],expected_before=current)
+        if isinstance(exc,ValueError):
+            raise
+        raise ValueError('Malformed final normalization readback') from exc
     print(dump({'mode':'unified_views_published_and_readback_verified','records':len(inputs),
                 'rows':{k:len(v) for k,v in views.items()},'source_snapshot_sha256':digest(inputs),
                 'reader_catalogue':catalogue['counts'] if catalogue else None,

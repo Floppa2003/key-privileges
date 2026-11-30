@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 from collections import Counter
 from datetime import date
 from partner_pages import MONTHS
+from key_hotels import owned as key_hotel_binding, display as key_hotel_row, offer_availability
 from catalogue_clauses import (VERSION, HEADERS, NOISE_KIND, TECHNICAL, DEAD,
     ROLE, RULE, ACTION, MARKETING, DESCRIPTIVE, text, compact, key, clause_key,
     unique_clauses, clean_plain, units, is_boilerplate, practical_terms,
@@ -174,7 +175,9 @@ def campaign_expired(value, as_of, published_until=None):
 
 
 def record_row(n, as_of):
-    raw=owned_source_text(n["raw"]); d=raw.get("details",{}); kind=raw["kind"]
+    binding=key_hotel_binding(n["raw"].get("details",{}))
+    raw=dict(n["raw"]) if binding is not None else owned_source_text(n["raw"])
+    d=raw.get("details",{}); kind=raw["kind"]
     # Source-owned normalization can repair retained projections while keeping
     # the original stored row intact as evidence.
     validity=n.get("validity",{})
@@ -184,12 +187,19 @@ def record_row(n, as_of):
     hold=reader_hold(raw,as_of)
     if hold:return None,hold
     if kind=="announcement":return None,"анонс без проверенных условий"
-    if kind in NOISE_KIND:return None,"неразобранный источник"
+    if kind in NOISE_KIND and binding is None:return None,"неразобранный источник"
     if raw.get("source_status")=="archived":return None,"архив источника"
     if (raw.get("source_status") in ("cancelled","finished","disabled")
             or n.get("availability",{}).get("source_enabled") is False):
         return None,"неактивное предложение источника"
     if n.get("validity",{}).get("status")=="expired":return None,"истёкший срок"
+    if binding is not None:
+        if binding['scope'] == 'public_offer':
+            status=offer_availability(binding,as_of)
+            if status=="expired":return None,"истёкший срок"
+            if status=="not_started":return None,"бронирование ещё не открыто"
+            if status=="booking_blackout":return None,"исключённая дата бронирования"
+        return key_hotel_row(raw,binding),None
     if d.get("public_editorial_information") or d.get("public_coral_block",{}).get("public_editorial_information"):
         return None,"реклама программы"
     source=raw.get("benefit_url") or raw.get("source_url") or ""
@@ -279,15 +289,16 @@ def record_row(n, as_of):
 
 def build_catalogue(records, *, as_of):
     date.fromisoformat(as_of)
-    rows=[];removed=[];rewritten=0
+    rows=[];removed=[];rewritten=0;key_ids=set()
     for n in records:
         row,reason=record_row(n,as_of)
         if reason:removed.append({"id":n["id"],"reason":reason});continue
+        if key_hotel_binding(n["raw"].get("details",{})) is not None:key_ids.add(row[13])
         if compact(row[2])!=compact(n["raw"].get("benefit","")) or compact(row[5])!=compact(n["raw"].get("conditions","")):rewritten+=1
         rows.append(row)
     seen={};unique=[]
     for row in rows:
-        signature=tuple(key(row[j]) for j in (0,1,2,3,4,5,6,7,9,10,11,12,17))
+        signature=(row[13],) if row[13] in key_ids else tuple(key(row[j]) for j in (0,1,2,3,4,5,6,7,9,10,11,12,17))
         if signature in seen:
             removed.append({"id":row[13],"reason":"точный дубль","same_as":seen[signature]});continue
         seen[signature]=row[13];unique.append(row)

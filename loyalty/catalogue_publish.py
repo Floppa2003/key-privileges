@@ -9,6 +9,7 @@ import hashlib
 import json
 from urllib.parse import quote
 from catalogue_view import build_catalogue, HEADERS, VERSION
+from sheets_sync import post_batches
 
 TAB = '_ui_catalog'
 STATE_RANGE = "'_ui_catalog'!Y1:Z8"
@@ -32,6 +33,15 @@ def read_values(client, a1):
 
 def padded(rows, width):
     return [list(row) + [''] * (width-len(row)) for row in rows]
+
+
+def native_cells(client, title, a1, field):
+    data=client.request('GET',params={'ranges':a1,'includeGridData':'true',
+        'fields':f'sheets(properties(title),data(rowData.values({field})))'})
+    sheets=data.get('sheets',[])
+    if len(sheets)!=1 or sheets[0]['properties']['title']!=title:
+        raise ValueError('Unexpected native search response')
+    return [row.get('values',[]) for block in sheets[0].get('data',[]) for row in block.get('rowData',[])]
 
 
 def prepare_catalogue(client, records, *, as_of, source_fingerprint, generation):
@@ -58,15 +68,30 @@ def prepare_catalogue(client, records, *, as_of, source_fingerprint, generation)
              ['Записей',str(len(result['rows']))], ['Поколение',generation],
              ['SHA256',digest(rows)], ['Исходный снимок',source_fingerprint],
              ['Исключено',str(len(result['removed']))]]
-    from ui_freshness import prepare_ui
+    from ui_freshness import UI_TAB, prepare_ui
+    ui = prepare_ui(client,meta,read_values)
+    if ui is not None:
+        end = len(rows)+8
+        if end > meta[UI_TAB]['gridProperties']['rowCount']:
+            raise ValueError('Native search spill exceeds allocated rows')
+        last_col = 'O' if ui['width']==15 else 'N'
+        cells = native_cells(client,UI_TAB,f"'{UI_TAB}'!A10:{last_col}{end}",'userEnteredValue')
+        if any(cell.get('userEnteredValue') for i,row in enumerate(cells) for j,cell in enumerate(row) if i or j):
+            raise ValueError('Manual value blocks native search spill')
     return {'properties':props,'rows':rows,'state':state,'counts':result['counts'],
-            'ui':prepare_ui(client,meta,read_values)}
+            'ui':ui}
 
 
-def verify_catalogue(client, plan):
+def verify_catalogue(client, plan, *, publishing=False):
     if plan is None:return
-    from ui_freshness import verify_ui
+    from ui_freshness import verify_ui, FORMULA_RANGE, UI_TAB
     verify_ui(client,plan.get('ui'),read_values)
+    if plan.get('ui') is not None:
+        rows=native_cells(client,UI_TAB,FORMULA_RANGE,'effectiveValue')
+        effective=rows[0][0].get('effectiveValue',{}) if len(rows)==1 and len(rows[0])==1 else {}
+        if (not effective or 'errorValue' in effective or (not publishing and
+                effective.get('stringValue')=='Идёт обновление каталога. Дождись завершения проверки.')):
+            raise ValueError('Native catalogue search did not calculate')
     actual = read_values(client, f"'_ui_catalog'!A1:R{plan['properties']['gridProperties']['rowCount']}")
     if padded(actual,len(HEADERS)) != plan['rows']:
         raise ValueError('Reader catalogue full readback mismatch')
@@ -85,20 +110,12 @@ def publish_catalogue(client, plan):
             'endRowIndex':props['gridProperties']['rowCount'],
             'startColumnIndex':0,'endColumnIndex':26},
             'rows':[], 'fields':'userEnteredValue'}}]})
-    batch=[]; size=0
-    for i,row in enumerate(plan['rows']):
-        operation={'updateCells':{'start':{'sheetId':sid,'rowIndex':i,'columnIndex':0},
-                    'rows':[{'values':[literal(v) for v in row]}], 'fields':'userEnteredValue'}}
-        weight=len(json.dumps(operation,ensure_ascii=False).encode())
-        if batch and size+weight>800000:
-            client.request('POST',':batchUpdate',json={'requests':batch})
-            batch=[];size=0
-        batch.append(operation);size+=weight
-    if batch:client.request('POST',':batchUpdate',json={'requests':batch})
+    post_batches(client, ({'updateCells':{'start':{'sheetId':sid,'rowIndex':i,'columnIndex':0},
+        'rows':[{'values':[literal(v) for v in row]}], 'fields':'userEnteredValue'}} for i,row in enumerate(plan['rows'])))
     client.request('POST',':batchUpdate',json={'requests':[{
         'updateCells':{'start':{'sheetId':sid,'rowIndex':0,'columnIndex':24},
             'rows':[{'values':[literal(v) for v in row]} for row in plan['state']],
             'fields':'userEnteredValue'}}]})
     from ui_freshness import apply_ui
     apply_ui(client,plan.get('ui'),read_values)
-    verify_catalogue(client,plan)
+    verify_catalogue(client,plan,publishing=True)

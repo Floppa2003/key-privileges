@@ -10,6 +10,44 @@ from urllib.parse import quote
 import requests
 from model import cell, make_record, is_offer, plan_rows, verify_rows
 
+MAX_BATCH_BYTES = 1_800_000
+WORKBOOK_CELL_LIMIT = 10_000_000
+
+
+def post_batches(client, operations):
+    batch = []; size = len('{"requests": []}')
+    for operation in operations:
+        # requests posts JSON using ASCII escaping. Counting UTF-8 before that
+        # encoding underestimates payloads containing non-ASCII source text.
+        weight = len(json.dumps(operation)) + 2
+        if weight + len('{"requests": []}') > MAX_BATCH_BYTES:
+            raise ValueError('Individual Sheets operation exceeds the request byte bound')
+        if batch and size + weight > MAX_BATCH_BYTES:
+            client.request('POST', ':batchUpdate', json={'requests':batch})
+            batch = []; size = len('{"requests": []}')
+        batch.append(operation); size += weight
+    if batch:
+        client.request('POST', ':batchUpdate', json={'requests':batch})
+
+
+def verify_workbook_capacity(metadata, added_cells):
+    allocated = sum(p['gridProperties']['rowCount'] * p['gridProperties']['columnCount']
+                    for p in metadata.values() if 'gridProperties' in p)
+    if allocated + added_cells > WORKBOOK_CELL_LIMIT:
+        raise ValueError('Projected workbook exceeds the safe cell bound')
+
+
+def paced_request(client, send, clock):
+    # Only explicit quota rejections can safely retry a write.
+    for attempt in range(3):
+        wait=getattr(client,'_next_request_at',0)-clock.monotonic()
+        if wait>0:clock.sleep(wait)
+        client._next_request_at=clock.monotonic()+1.1
+        try:return send()
+        except RuntimeError as exc:
+            if str(exc)!='Google Sheets HTTP 429' or attempt==2:raise
+            clock.sleep(30*(attempt+1))
+
 SCHEMAS = {
     'parser_inbox': ['ID', 'Источник', 'Заголовок страницы', 'Ссылка на карточку',
                      'Текст страницы — требует разбора', 'Статус', 'Получено UTC', 'SHA256 текста', 'Запуск'],
@@ -56,6 +94,9 @@ class Sheets:
     schemas = SCHEMAS
     max_rows = 5000
 
+    def row_limit(self, title):
+        return self.max_rows
+
     def __init__(self, spreadsheet_id: str, token: str):
         if not spreadsheet_id or not token or any(x not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for x in spreadsheet_id):
             raise ValueError('Missing/invalid spreadsheet ID or Google access token')
@@ -80,8 +121,11 @@ class Sheets:
     def values(self, title: str, props: dict) -> list[list]:
         n = props['gridProperties']['rowCount']
         width = len(self.schemas[title])
-        if n > self.max_rows or props['gridProperties']['columnCount'] < width:
+        if n > self.row_limit(title) or props['gridProperties']['columnCount'] < width:
             raise ValueError('Managed sheet outside safe dimensions')
+        return self.read_columns(title,n,width)
+
+    def read_columns(self, title, n, width):
         col, index = "", width
         while index:
             index, remainder = divmod(index-1,26)
@@ -117,39 +161,61 @@ class Sheets:
                 raise ValueError('Header creation readback failed')
         return props
 
+    def before_upsert(self, title, metadata):
+        """Take a read-only snapshot, including absent or uninitialized tabs."""
+        props = metadata.get(title)
+        before = self.values(title, props) if props is not None else []
+        if before and before[0] != self.schemas[title]:
+            raise ValueError('Existing parser sheet has an unexpected schema; refusing overwrite')
+        return before
+
+    def projected_cells(self, title, props, before, incoming):
+        width = len(self.schemas[title])
+        planned = plan_rows(before or [self.schemas[title]], incoming, width)
+        end = max((i + 1 for i,_ in planned), default=len(before))
+        if end > self.row_limit(title):
+            raise ValueError('Managed sheet row bound exceeded')
+        if props is None:
+            return max(1000, end) * (width + 1)
+        grid = props['gridProperties']
+        return max(0, end - grid['rowCount']) * grid['columnCount']
+
+    def filter_before(self, title, props):
+        return None
+
+    def update_basic_filter(self, title, props, prior_filter, before_count, end):
+        self.request('POST', ':batchUpdate', json={'requests':[{'setBasicFilter': {'filter': {'range': {
+            'sheetId':props['sheetId'],'startRowIndex':0,'endRowIndex':max(before_count,end),
+            'startColumnIndex':0,'endColumnIndex':len(self.schemas[title])+1}}}}]})
+
     def upsert(self, title: str, incoming: list[list[str]], *, expected_before=None) -> int:
         props = self.ensure_tab(title)
         width = len(self.schemas[title])
         before = self.values(title, props)
-        if expected_before is not None and before != expected_before:
+        if expected_before is not None and before != (expected_before or [self.schemas[title]]):
             raise ValueError('Concurrent edit detected before reconciliation write')
         changes = plan_rows(before, incoming, width)
         if not changes:
             return 0
         end = max(n for n, _ in changes) + 1
-        if end > self.max_rows:
+        if end > self.row_limit(title):
             raise ValueError('Managed sheet row bound exceeded')
         if self.values(title, props) != before:
             raise ValueError('Concurrent edit detected; refusing stale write')
+        prior_filter = self.filter_before(title, props)
         if end > props['gridProperties']['rowCount']:
             self.request('POST', ':batchUpdate', json={'requests':[{'appendDimension': {'sheetId':props['sheetId'],'dimension':'ROWS','length':end-props['gridProperties']['rowCount']}}]})
-            props = self.metadata()[title]
+            grown = self.metadata()[title]
+            if (grown['sheetId'] != props['sheetId'] or grown['gridProperties']['columnCount'] != props['gridProperties']['columnCount']
+                    or not end <= grown['gridProperties']['rowCount'] <= self.row_limit(title)):
+                raise ValueError('Unexpected managed sheet dimensions after append')
+            props = grown
         # Bounded requests; never clear/delete or write to the trailing manual column.
-        batch, size = [], 0
-        for n, row in changes:
-            req = {'updateCells': {'range': {'sheetId':props['sheetId'],'startRowIndex':n,'endRowIndex':n+1,'startColumnIndex':0,'endColumnIndex':width},
-                                   'rows':[{'values':[cell(x) for x in row]}], 'fields':'userEnteredValue'}}
-            weight = len(json.dumps(req, ensure_ascii=False).encode())
-            if batch and size + weight > 1000000:
-                self.request('POST', ':batchUpdate', json={'requests':batch})
-                batch, size = [], 0
-            batch.append(req)
-            size += weight
-        if batch:
-            self.request('POST', ':batchUpdate', json={'requests':batch})
+        post_batches(self, ({'updateCells': {'range': {'sheetId':props['sheetId'],'startRowIndex':n,'endRowIndex':n+1,
+                'startColumnIndex':0,'endColumnIndex':width}, 'rows':[{'values':[cell(x) for x in row]}],
+                'fields':'userEnteredValue'}} for n,row in changes))
         verify_rows(self.values(title, props), changes, width)
-        self.request('POST', ':batchUpdate', json={'requests':[{'setBasicFilter': {'filter': {'range': {
-            'sheetId':props['sheetId'],'startRowIndex':0,'endRowIndex':max(len(before),end),'startColumnIndex':0,'endColumnIndex':width+1}}}}]})
+        self.update_basic_filter(title, props, prior_filter, len(before), end)
         # Final value readback after the last material operation.
         verify_rows(self.values(title, props), changes, width)
         return len(changes)

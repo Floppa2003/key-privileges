@@ -1,14 +1,19 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
-import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  APP_BASE, HOTEL_CATALOG_URL, HOTEL_DETAILS_URL, OFFER_DETAILS_URL, PUBLIC_OFFERS_URL, collectHotelCollection,
+} from './hotel-collection.mjs';
 
-export const APP_BASE = 'https://traveltg-bot.netlify.app';
+export { APP_BASE };
 export const DATA_URL = `${APP_BASE}/lib/data.js`;
 export const CONTRACT_URL = `${APP_BASE}/lib/content/contract.js`;
 export const SUPABASE_CONFIG_URL = `${APP_BASE}/lib/supabase.js`;
 export const MINIAPP_CONTENT_URL = 'https://qymhzqkenzsgszogkcdq.supabase.co/functions/v1/miniapp-content?locale=ru&environment=production';
 
+const SNAPSHOT_SCHEMA_VERSION = 2;
 const MIN_PARTNERS = 20;
 const FETCH_TIMEOUT_MS = 20_000;
 const MAX_TEXT_BYTES = 2_000_000;
@@ -228,8 +233,8 @@ export function normalizePartners(basePartners, contentIds = [], remoteSnapshot 
   });
 }
 
-async function fetchText(url, headers = {}) {
-  const response = await fetch(url, {
+async function fetchText(url, headers, fetchImpl) {
+  const response = await fetchImpl(url, {
     headers: {
       Accept: '*/*',
       'User-Agent': 'key-privileges-refresh/1.0 (+https://github.com/Floppa2003/key-privileges)',
@@ -248,8 +253,8 @@ async function fetchText(url, headers = {}) {
   return body;
 }
 
-async function fetchJson(url, headers = {}) {
-  const body = await fetchText(url, { Accept: 'application/json', ...headers });
+async function fetchJson(url, headers, fetchImpl) {
+  const body = await fetchText(url, { Accept: 'application/json', ...headers }, fetchImpl);
   try {
     return JSON.parse(body);
   } catch {
@@ -257,17 +262,17 @@ async function fetchJson(url, headers = {}) {
   }
 }
 
-async function tryRemoteSnapshot(warnings) {
+async function tryRemoteSnapshot(warnings, fetchImpl) {
   let anonKey = '';
   try {
-    anonKey = extractSupabaseAnonKey(await fetchText(SUPABASE_CONFIG_URL));
+    anonKey = extractSupabaseAnonKey(await fetchText(SUPABASE_CONFIG_URL, {}, fetchImpl));
     if (!anonKey) warnings.push('Supabase anon key was not found in public app config; trying endpoint without it.');
   } catch (error) {
     warnings.push(`Could not read public Supabase config: ${error.message}`);
   }
 
   try {
-    const snapshot = extractRemoteSnapshot(await fetchJson(MINIAPP_CONTENT_URL, anonKey ? { apikey: anonKey } : {}));
+    const snapshot = extractRemoteSnapshot(await fetchJson(MINIAPP_CONTENT_URL, anonKey ? { apikey: anonKey } : {}, fetchImpl));
     if (!snapshot) throw new Error('response did not contain a recognizable snapshot');
     return { snapshot, ok: true };
   } catch (error) {
@@ -288,17 +293,16 @@ async function requestIdForEvent() {
   }
 }
 
-export async function buildSnapshot() {
+export async function buildSnapshot({ fetchImpl = fetch, fetchedAt = new Date().toISOString() } = {}) {
   const warnings = [];
-  const fetchedAt = new Date().toISOString();
-  const { partners: basePartners, specialOffers } = parseAppData(await fetchText(DATA_URL));
+  const { partners: basePartners, specialOffers } = parseAppData(await fetchText(DATA_URL, {}, fetchImpl));
   if (basePartners.length < MIN_PARTNERS) {
     throw new Error(`Refusing to publish: recovered only ${basePartners.length} partners (<${MIN_PARTNERS})`);
   }
 
   let contentIds = [];
   try {
-    contentIds = extractPartnerContentIds(await fetchText(CONTRACT_URL));
+    contentIds = extractPartnerContentIds(await fetchText(CONTRACT_URL, {}, fetchImpl));
     if (contentIds.length !== basePartners.length) {
       warnings.push(`Partner content ID count ${contentIds.length} does not match partner count ${basePartners.length}; remote card overrides disabled.`);
     }
@@ -306,23 +310,36 @@ export async function buildSnapshot() {
     warnings.push(`Could not read partner content IDs: ${error.message}`);
   }
 
-  const remote = await tryRemoteSnapshot(warnings);
+  const remote = await tryRemoteSnapshot(warnings, fetchImpl);
   const remoteOk = remote.ok && contentIds.length === basePartners.length;
   const partners = normalizePartners(basePartners, contentIds, remoteOk ? remote.snapshot : null);
   const special = { ru: strings(specialOffers.ru), en: strings(specialOffers.en) };
   const contentCore = { partners, special_offers: special };
-  const contentHash = stableHash(contentCore);
+  const hotelCollection = await collectHotelCollection({ fetchImpl, fetchedAt });
+  const { provenance: hotelProvenance, ...hotelContent } = hotelCollection;
+  const offerCoverage = hotelContent.coverage.public_offers;
+  const { succeeded_ids: succeededIds, ...offerStatus } = offerCoverage;
+  if (!offerCoverage.complete) {
+    warnings.push(`Public hotel offers incomplete: ${offerCoverage.succeeded}/${offerCoverage.planned} property slices verified (${offerCoverage.failed} failed, ${offerCoverage.not_attempted} not attempted).`);
+  }
+  const contentHash = stableHash({ ...contentCore, hotel_collection: hotelContent });
+  const completedAt = new Date().toISOString();
   const sourceMode = remoteOk ? 'netlify+supabase' : 'netlify';
 
   const catalog = {
-    schema_version: 1,
+    schema_version: SNAPSHOT_SCHEMA_VERSION,
     fetched_at: fetchedAt,
+    completed_at: completedAt,
     source_mode: sourceMode,
     remote_ok: remoteOk,
     source_urls: {
       base_catalog: DATA_URL,
       content_contract: CONTRACT_URL,
       remote_content: MINIAPP_CONTENT_URL,
+      hotel_collection: HOTEL_CATALOG_URL,
+      hotel_detail_prefix: HOTEL_DETAILS_URL,
+      hotel_offer_endpoint: PUBLIC_OFFERS_URL,
+      hotel_offer_detail_prefix: OFFER_DETAILS_URL,
     },
     remote_snapshot: remoteOk ? {
       version: remote.snapshot?.version ?? null,
@@ -331,14 +348,16 @@ export async function buildSnapshot() {
     } : null,
     content_sha256: contentHash,
     ...contentCore,
+    hotel_collection: hotelCollection,
   };
 
   return {
     catalog,
     status: {
-      schema_version: 1,
-      ok: true,
+      schema_version: SNAPSHOT_SCHEMA_VERSION,
+      ok: offerCoverage.complete,
       fetched_at: fetchedAt,
+      completed_at: completedAt,
       request_id: await requestIdForEvent(),
       triggered_by: process.env.GITHUB_EVENT_NAME || 'local',
       partner_count: partners.length,
@@ -346,17 +365,41 @@ export async function buildSnapshot() {
       remote_ok: remoteOk,
       source_mode: sourceMode,
       content_sha256: contentHash,
+      hotel_collection_coverage: { ...hotelContent.coverage, public_offers: offerStatus },
+      hotel_collection_provenance: {
+        fetched_at: hotelProvenance.fetched_at,
+        catalog_sha256: hotelProvenance.catalog_sha256,
+        verified_receipt_count: succeededIds.length,
+      },
       warnings,
     },
   };
 }
 
+export async function refresh(outputDirectory = fileURLToPath(new URL('./', import.meta.url)), options) {
+  const { catalog, status } = await buildSnapshot(options);
+  const output = [
+    { name: 'catalog.json', value: catalog },
+    { name: 'status.json', value: status },
+  ].map(file => ({ ...file, path: join(outputDirectory, file.name), tempPath: join(outputDirectory, `.${file.name}.${crypto.randomUUID()}.tmp`) }));
+  try {
+    for (const file of output) {
+      await fs.writeFile(file.tempPath, `${JSON.stringify(file.value, null, 2)}\n`, { flag: 'wx' });
+    }
+    // Install status last so readers can compare its content hash with the installed catalogue.
+    for (const file of output) await fs.rename(file.tempPath, file.path);
+  } finally {
+    await Promise.all(output.map(file => fs.rm(file.tempPath, { force: true })));
+  }
+  return status;
+}
+
 async function main() {
-  const { catalog, status } = await buildSnapshot();
-  await Promise.all([
-    fs.writeFile(new URL('./catalog.json', import.meta.url), `${JSON.stringify(catalog, null, 2)}\n`),
-    fs.writeFile(new URL('./status.json', import.meta.url), `${JSON.stringify(status, null, 2)}\n`),
-  ]);
+  const args = process.argv.slice(2);
+  if (args.length && (args.length !== 2 || args[0] !== '--output-dir' || !args[1])) {
+    throw new Error('Usage: node key/refresh.mjs [--output-dir DIRECTORY]');
+  }
+  const status = await refresh(args[1]);
   console.log(JSON.stringify(status, null, 2));
 }
 
