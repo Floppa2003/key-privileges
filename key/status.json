@@ -1,13 +1,48 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "ok": true,
-  "fetched_at": "2026-11-30T08:16:37.620Z",
+  "fetched_at": "2026-11-30T21:02:49.716Z",
+  "completed_at": "2026-11-30T21:06:33.859Z",
   "request_id": null,
-  "triggered_by": "schedule",
+  "triggered_by": "workflow_dispatch",
   "partner_count": 23,
   "special_offer_count": 5,
   "remote_ok": true,
   "source_mode": "netlify+supabase",
-  "content_sha256": "b8f4ee655740b2198774f35b6ff29e97ca844abe5b020743f3edd05184fa6556",
+  "content_sha256": "c911547e44bb693434de99866e989d45c393b83235199d7303a63b8b78e41ffa",
+  "hotel_collection_coverage": {
+    "hotel_index": {
+      "complete": true,
+      "cities": 48,
+      "destinations": 2047,
+      "hotels": 5578,
+      "hotels_without_programmes": 35,
+      "programme_links": 10056,
+      "programme_links_with_terms": 8485,
+      "programme_links_without_terms": 1571,
+      "unique_hotel_programmes": 10052,
+      "duplicate_programme_links": 4
+    },
+    "public_offers": {
+      "scope": "public-property",
+      "as_of_date": "2026-11-30",
+      "complete": true,
+      "planned": 878,
+      "succeeded": 878,
+      "failed": 0,
+      "not_attempted": 0,
+      "failed_properties": [],
+      "not_attempted_properties": [],
+      "active_offer_count": 1330,
+      "receipt_budget_bytes": 20000000,
+      "receipt_bytes_charged": 550083
+    },
+    "private_content_collected": false
+  },
+  "hotel_collection_provenance": {
+    "fetched_at": "2026-11-30T21:02:49.716Z",
+    "catalog_sha256": "912389359b21611191cb7c3c82ba7968dcefd901b67ee308fe4d643ed44e239b",
+    "verified_receipt_count": 878
+  },
   "warnings": []
 }
