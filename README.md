@@ -14,6 +14,8 @@ Public machine-readable snapshot of the KEY concierge Telegram Mini App privileg
 
 The scraper reads only public KEY resources: Netlify `data.js` for the base catalog, the public content contract for stable partner IDs, public Supabase configuration for the anon key when needed, and the production `miniapp-content` Supabase Edge Function for current Russian overrides.
 
+Snapshot schema v2 adds the public hotel catalogue at `/assets/collection/catalog.json` and anonymous `public-property` receipts from the collection's public offers function. The snapshot keeps the exact hotel and programme links, referenced benefit clauses and separate active hotel campaigns. `fetched_at` is the run's source observation start, `completed_at` is when the validated snapshot was assembled, and catalogue `asOf` is the source's edition date. See [the normalized pipeline](loyalty/NORMALIZED.md) for lookup and reconciliation rules.
+
 No Telegram token, browser cookie, Telegram `initData`, user session, or private KEY data is required or stored. Remote JavaScript is treated as untrusted input and is not executed wholesale: only required data literals are isolated, executable constructs rejected, evaluated in a restricted short-lived VM, and normalized output validated before writing.
 
 ## Refresh
@@ -41,3 +43,5 @@ Changing the trigger alone does not prove refresh completion.
 ## Failure policy
 
 If the required Netlify base cannot be fetched, parsed, or validated, refresh fails and the previous committed snapshot remains untouched. Supabase override failure is non-fatal and recorded in `status.json`.
+
+A failed or invalid hotel catalogue also leaves the prior snapshot untouched. If some public property receipts fail, a valid hotel index and accepted offers are saved with `ok: false` and separate candidate, success, failure and unattempted counts. Previous campaigns retain their own expiry and hold rules in the Sheet.

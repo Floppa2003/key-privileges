@@ -314,6 +314,9 @@ def key_catalog(data,observed_at):
         records.append(make_offer('key',native,'KEY',None,offer,url,observed_at,
           record_kind='campaign',link_kind='api_record',locator='specialOffers.ru: '+offer,
           warnings=['special_offer_has_no_native_id_text_based_identity']))
+    if 'hotel_collection' in data or data.get('schema_version') == 2:
+        from key_hotels import hotel_catalog
+        records.extend(hotel_catalog(data, observed_at))
     return records
 
 

@@ -185,6 +185,8 @@ def make_input(raw):
             if r[dest] is None and value is not None and (not isinstance(value,str) or value.strip()):
                 raise ValueError('Invalid structured source date: '+col)
         r['category']=_text(raw,'Категория') or None
+        from key_hotels import check_record as check_key_hotel_record
+        check_key_hotel_record(r, stored=True)
     elif origin=='parser_inbox':
         r.update(program=_text(raw,'Источник'),title=_text(raw,'Заголовок страницы'),kind='raw_page',
                  benefit=_text(raw,'Текст страницы — требует разбора'),source_url=_text(raw,'Ссылка на карточку'),
@@ -1282,6 +1284,18 @@ def normalize_record(raw, *, as_of):
            quality={'level':'partial','verification':'source_snapshot' if raw['origin']=='parser_offers' else 'legacy_not_reverified',
                     'issues':list(raw.get('source_warnings',[])),'unparsed_clause_count':0,'semantic_completeness':'not_certified'},
            relationships=[])
+    from key_hotels import owned as key_hotel_binding, offer_availability
+    key_hotel = key_hotel_binding(raw.get('details', {}))
+    if key_hotel is not None:
+        if key_hotel['scope'] == 'public_offer':
+            status = offer_availability(key_hotel, as_of)
+            n['availability'] = {'booking_blackout': status == 'booking_blackout'}
+            n['validity']['status'] = 'within_stated_period' if status == 'booking_blackout' else status
+        n['quality']['level'] = 'evidence_only'
+        n['quality']['issues'].append('KEY_hotel_literal_source_scope')
+        n['content_sha256'] = digest(n)
+        validate_normalized(n)
+        return n
     from owned_offer_dates import project_retained_validity, retained_mir_start_conflict, MIR_START_CONFLICT
     project_retained_validity(raw,n['validity'])
     if n['validity']['until']:n['validity']['status']='expired' if n['validity']['until']<as_of else 'within_stated_period'
@@ -2069,8 +2083,9 @@ def normalize_inputs(inputs, *, as_of, public_only=False):
     # Candidate relations are explicit and non-destructive; no rate/condition is
     # copied between sources, including old manual records and newer observations.
     groups=defaultdict(list)
+    from key_hotels import owned as key_hotel_binding
     for n in records:
-        if n['partner']['search_key'] and n['provenance']['source_url']:
+        if n['partner']['search_key'] and n['provenance']['source_url'] and key_hotel_binding(n['raw']['details']) is None:
             groups[(n['program']['key'],n['partner']['search_key'],url_key(n['provenance']['source_url']))].append(n)
     for group in groups.values():
         for n in group:

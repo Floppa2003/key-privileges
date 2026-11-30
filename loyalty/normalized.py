@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from html_text import html_text
 from model import clean_url
+from key_hotels import owned as key_hotel_binding, check_record as check_key_hotel_record
 from promo_codes import extract_promocodes
 from table_benefits import extract_table_benefits
 from recovered_contract import SOURCES as RECOVERED_SOURCES, http_url, validate_recovered
@@ -730,13 +731,15 @@ def make_offer(source_id: str, native_id: str, program: str, partner_name: str |
         validity = 'not_started'
     if valid_from and valid_until and valid_from>valid_until:
         raise ValueError('Reversed validity interval')
-    benefit,conditions,redemption = (text(v, markup=False) for v in (benefit,conditions,redemption))
-    if not benefit and not conditions and not (record_kind=='source_observation'
+    literal_key = key_hotel_binding(details or {}) is not None
+    if not literal_key:
+        benefit,conditions,redemption = (text(v, markup=False) for v in (benefit,conditions,redemption))
+    if not literal_key and not benefit and not conditions and not (record_kind=='source_observation'
             and (details or {}).get('extraction_method')=='source_pdf_original_only'):
         raise ValueError('An offer needs source evidence')
     if any(len(s)>40000 for s in (benefit,conditions,redemption)):
         raise ValueError('Oversized text; refusing to truncate conditions')
-    all_text = source_extraction_text(source_id,benefit,conditions,redemption,details)
+    all_text = '' if literal_key else source_extraction_text(source_id,benefit,conditions,redemption,details)
     if source_id=='hse_alumni':
         from hse_alumni import hse_codes
         promo=hse_codes(all_text,tables,preview=record_kind=='source_observation')
@@ -746,12 +749,12 @@ def make_offer(source_id: str, native_id: str, program: str, partner_name: str |
     r = {'schema_version':2,'adapter_version':VERSION,
          'id':hashlib.sha256((source_id+'\n'+native_id).encode()).hexdigest(),
          'source_id':source_id,'native_id':native_id,'program':text(program, markup=False),
-         'record_kind':record_kind,'partner_name':text(partner_name, markup=False) or None,
-         'title':text(title, markup=False) or text(partner_name, markup=False) or native_id,
+         'record_kind':record_kind,'partner_name':partner_name if literal_key else text(partner_name, markup=False) or None,
+         'title':title if literal_key else text(title, markup=False) or text(partner_name, markup=False) or native_id,
          'category':text(category, markup=False) or None,
          'benefit_text':benefit,'conditions_text':conditions,'redemption_text':redemption,
-         'benefit_types':[k for k,p in TYPES.items() if re.search(p,benefit,re.I)],
-         'rates':offer_rates(source_id,benefit),'promo_codes':codes,
+         'benefit_types':[] if literal_key else [k for k,p in TYPES.items() if re.search(p,benefit,re.I)],
+         'rates':[] if literal_key else offer_rates(source_id,benefit),'promo_codes':codes,
          'valid_from':valid_from,'valid_until':valid_until,'validity_status':validity,
          'source_status':source_status,'source_url':url,
          'benefit_url':url if link_kind in ('detail_page','page_anchor') else None,
@@ -796,9 +799,11 @@ def validate_offer(r: dict) -> None:
         raise ValueError('Stable ID mismatch')
     if r.get('content_sha256')!=content_hash(r):
         raise ValueError('Evidence hash mismatch')
-    if r.get('rates')!=offer_rates(r['source_id'],r.get('benefit_text','')):
+    check_key_hotel_record(r)
+    literal_key = key_hotel_binding(r['details']) is not None
+    if r.get('rates')!=([] if literal_key else offer_rates(r['source_id'],r.get('benefit_text',''))):
         raise ValueError('Rate evidence mismatch')
-    all_text=source_extraction_text(r['source_id'],r.get('benefit_text',''),r.get('conditions_text',''),
+    all_text='' if literal_key else source_extraction_text(r['source_id'],r.get('benefit_text',''),r.get('conditions_text',''),
                                     r.get('redemption_text',''),r.get('details',{}))
     if r['source_id']=='hse_alumni':
         from hse_alumni import hse_codes

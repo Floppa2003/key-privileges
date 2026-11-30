@@ -175,6 +175,27 @@ class DocumentRetentionTests(unittest.TestCase):
                 reader = publication.NormalizedSheets('fixture-sheet', 'fixture-token')
                 return build_documents(read_archived_documents(reader))
 
+    def test_mixed_key_and_pdf_growth_is_checked_before_archive_write(self):
+        from test_key_hotel_pipeline import bundle as key_bundle, snapshot
+        memory=WorkbookHTTP()
+        for name in ('parser_offers','parser_coverage',ARCHIVE):
+            memory.tabs[name]['properties']['gridProperties']['rowCount']=1
+        payload=key_bundle(snapshot())
+        pdf=copy.deepcopy(self.bundle)
+        for row in pdf['records']+pdf['sources']:
+            row['observed_at']=payload['observed_at']
+        parser_added=len(payload['records'])*26
+        payload['records'].extend(pdf['records'])
+        payload['sources'].extend(pdf['sources'])
+        allocated=sum(t['properties']['gridProperties']['rowCount']*t['properties']['gridProperties']['columnCount']
+                      for t in memory.tabs.values())
+        # The parser and two coverage rows fit exactly, but the verified new PDF archive rows also need cells.
+        with patch('sheets_sync.WORKBOOK_CELL_LIMIT',allocated+parser_added+2*15), \
+             patch('sheets_normalized.time.sleep'):
+            with self.assertRaisesRegex(ValueError,'Projected workbook'):
+                self.publish(memory,payload)
+        self.assertEqual(memory.writes,[])
+
     def test_real_bulk_pdf_remains_in_document_catalogue_after_offer_scope_filters_it(self):
         memory = WorkbookHTTP()
         manual = [''] * 25 + ['Архивная заметка владельца']

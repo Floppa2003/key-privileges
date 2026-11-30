@@ -13,7 +13,7 @@ import json
 
 from document_catalogue import ARCHIVE_TAB, document_sources, _time
 from model import cell
-from sheets_sync import Sheets
+from sheets_sync import Sheets, verify_workbook_capacity
 from unified_inputs import HEADERS
 
 ARCHIVE_HEADERS = HEADERS['parser_offers'] + [
@@ -57,7 +57,7 @@ def metadata_row(row, source_row, stamp):
     return (padded[0], source['sha256']), result
 
 
-def retain_documents(client, before_offers, incoming):
+def retain_documents(client, before_offers, incoming, *, pending_grid_cells=None):
     """Verify immutable identities and current metadata before offer overwrite."""
     stamp = datetime.now(timezone.utc).isoformat()
     candidates = [item for item in
@@ -77,9 +77,9 @@ def retain_documents(client, before_offers, incoming):
         rows = client.values(ARCHIVE_TAB, props)
         if not rows or rows[0] != ARCHIVE_HEADERS:
             raise ValueError('Document source archive header changed')
-        return props, rows
+        return props, rows, meta
 
-    props, before = snapshot()
+    props, before, _ = snapshot()
     managed = {}
     for number, row in enumerate(before[1:], 1):
         item = metadata_row(row, '', stamp)
@@ -110,13 +110,17 @@ def retain_documents(client, before_offers, incoming):
     end = len(before) + len(appended)
     if end > 5000:
         raise ValueError('Document source archive capacity exceeded')
-    current_props, current = snapshot()
+    current_props, current, meta = snapshot()
     if current_props != props or current != before:
         raise ValueError('Concurrent archive edit; refusing stale append')
+    grid = props['gridProperties']
+    growth = max(0, end-grid['rowCount'])
+    if pending_grid_cells is not None:
+        verify_workbook_capacity(meta, pending_grid_cells+growth*grid['columnCount'])
     requests = []
-    if end > props['gridProperties']['rowCount']:
+    if growth:
         requests.append({'appendDimension': {'sheetId': props['sheetId'],
-            'dimension': 'ROWS', 'length': end - props['gridProperties']['rowCount']}})
+            'dimension': 'ROWS', 'length': growth}})
     for number, row in updated:
         requests.append({'updateCells': {'start': {'sheetId': props['sheetId'],
             'rowIndex': number, 'columnIndex': 0},
@@ -130,7 +134,7 @@ def retain_documents(client, before_offers, incoming):
     if len(json.dumps(requests, ensure_ascii=False).encode()) > 8000000:
         raise ValueError('Document source archive append exceeds safe request size')
     client.request('POST', ':batchUpdate', json={'requests': requests})
-    after_props, after = snapshot()
+    after_props, after, _ = snapshot()
     expected_props = dict(props, gridProperties=dict(props['gridProperties'],
         rowCount=max(end, props['gridProperties']['rowCount'])))
     padded = lambda rows: [(row + [''] * 28)[:28] for row in rows]

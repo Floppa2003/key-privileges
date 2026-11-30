@@ -69,9 +69,11 @@ async def collect_batch(configs, run_source, budget_for, save, observed_at,
             started.add(i); admitted = time.monotonic()
             try:
                 report, rows = await asyncio.wait_for(run_source(cfg), timeout=budgets[i])
+                from key_hotels import observation_time
+                observed = observation_time(report)
                 if (report['source_id']!=cfg['id'] or report['observed_at']!=observed_at
                         or report['normalized']!=len(rows)
-                        or any(r['source_id']!=cfg['id'] or r['observed_at']!=observed_at for r in rows)):
+                        or any(r['source_id']!=cfg['id'] or r['observed_at']!=observed for r in rows)):
                     raise ValueError('collection_result_identity')
                 report = dict(report, collection_state='finished')
             except asyncio.TimeoutError:

@@ -4,6 +4,11 @@ import copy
 import re
 from decimal import Decimal
 from unified_normalization import INPUT_TABS, make_input, digest
+from key_hotels import PARSER_ROW_LIMIT
+
+
+def input_row_limit(name):
+    return PARSER_ROW_LIMIT if name=='parser_offers' else 5000
 
 HEADERS = {
  'parser_offers':['ID','Программа','Партнёр','Заголовок','Категория','Тип записи','Типы выгод','Выгода','Условия','Как получить','Промокоды JSON','Ставки JSON','Начало','Окончание','Статус сроков','Статус источника','Ссылка на бенефит','Источник','Тип ссылки','Локатор','Детали JSON','Ограничения JSON','Получено UTC','SHA256','Запуск','Ручной комментарий'],
@@ -98,7 +103,7 @@ def inputs_from_tables(tables, public_records=None):
         if name not in tables:raise ValueError('Required source sheet missing: '+name)
         rows=list(tables[name])
         while len(rows)>header and not any(_cell_has_content(c) for c in rows[-1]):rows.pop()
-        if len(rows)>5000:raise ValueError('Source row bound exceeded')
+        if len(rows)>input_row_limit(name):raise ValueError('Source row bound exceeded')
         if any(_cell_has_content(c) for row in rows for c in row[width:]):
             raise ValueError('Unmapped populated source column')
         actual=[c.get('value','') for c in rows[header-1][:width]]
@@ -152,20 +157,25 @@ def read_tables(client):
     for name,(header,width) in INPUT_TABS.items():
         if name not in meta:raise ValueError('Missing input tab')
         grid=meta[name]['gridProperties'];n=grid['rowCount']
-        if not header<=n<=5000 or not width<=grid['columnCount']<=128:raise ValueError('Input dimensions changed')
+        if not header<=n<=input_row_limit(name) or not width<=grid['columnCount']<=128:raise ValueError('Input dimensions changed')
         col='';x=grid['columnCount']
         while x:x,r=divmod(x-1,26);col=chr(65+r)+col
-        data=client.request('GET',params={'ranges':f"'{name}'!A1:{col}{n}",'includeGridData':'true',
-            'fields':'sheets(properties(title),data(startRow,startColumn,rowData.values(userEnteredValue,effectiveValue,userEnteredFormat.numberFormat,effectiveFormat.numberFormat)))'})
-        sheet=data.get('sheets',[])
-        if len(sheet)!=1 or sheet[0]['properties']['title']!=name:raise ValueError('Wrong source sheet response')
         rows=[]
-        for block in sheet[0].get('data',[]):
-            start=block.get('startRow',0)
-            if block.get('startColumn',0)!=0:raise ValueError('Unexpected source column offset')
-            while len(rows)<start:rows.append([])
-            for j,row in enumerate(block.get('rowData',[]),start):
-                while len(rows)<=j:rows.append([])
-                rows[j]=[atom_from_cell(c) for c in row.get('values',[])]
+        step=2500 if name=='parser_offers' and n>5000 else n
+        for offset in range(0,n,step):
+            end=min(n,offset+step)
+            data=client.request('GET',params={'ranges':f"'{name}'!A{offset+1}:{col}{end}",'includeGridData':'true',
+                'fields':'sheets(properties(title),data(startRow,startColumn,rowData.values(userEnteredValue,effectiveValue,userEnteredFormat.numberFormat,effectiveFormat.numberFormat)))'})
+            sheet=data.get('sheets',[])
+            if len(sheet)!=1 or sheet[0]['properties']['title']!=name:raise ValueError('Wrong source sheet response')
+            blocks=sheet[0].get('data',[])
+            if len(blocks)>1:raise ValueError('Unexpected multiple source blocks')
+            for block in blocks:
+                start=block.get('startRow',0); data_rows=block.get('rowData',[])
+                if block.get('startColumn',0)!=0 or start!=offset or len(data_rows)>end-offset:
+                    raise ValueError('Unexpected source grid offset or size')
+                if data_rows:
+                    rows.extend([[]]*(start-len(rows)))
+                    rows.extend([atom_from_cell(c) for c in row.get('values',[])] for row in data_rows)
         tables[name]=rows
     return tables

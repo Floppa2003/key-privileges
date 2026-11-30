@@ -1,13 +1,14 @@
 """Reversible source holds, justified by a complete same-source inventory.
 
 Last successful offer text/time stay intact. Failed reads never retire records.
-These policies apply only to the three reviewed public reward integrations.
+Only sources with an explicit reviewed reconciliation policy can hold rows.
 """
 from __future__ import annotations
 import copy
 import hashlib
 import json
 from datetime import date, datetime
+from key_hotels import owned as key_hotel_binding
 
 LIMITS = {'backit_public': 2000, 'club_avolta_public': 80}
 from expansion_common import SOURCES as EXPANSION_SOURCES, EXCLUSIONS as EXPANSION_EXCLUSIONS
@@ -73,6 +74,12 @@ def validate_inventories(bundle):
             if current is not None:
                 result['mantera_moments'] = current
             continue
+        if report['source_id'] == 'key':
+            from key_hotel_lifecycle import snapshot
+            current = snapshot(report, [r for r in bundle['records'] if r['source_id']=='key'], bundle['observed_at'])
+            if current is not None:
+                result['key'] = current
+            continue
         snap = report.get('inventory_v1')
         if snap is None:
             continue
@@ -109,6 +116,10 @@ def reconcile_rows(bundle, existing, incoming):
                 last = max(_stamp(prev[22]), _stamp(d.get('_lifecycle', {}).get('checked_at', prev[22])))
                 if last > now:
                     continue
+            if key_hotel_binding(d) is not None:
+                last = max(_stamp(prev[22]), _stamp(d.get('_lifecycle', {}).get('checked_at', prev[22])))
+                if last > _stamp(row[22]):
+                    continue
         output.append(row)
         accepted.add(row[0])
     for original in existing[1:]:
@@ -116,15 +127,19 @@ def reconcile_rows(bundle, existing, incoming):
             continue
         row = (original[:25] + [''] * 25)[:25]
         d = json.loads(row[20] or '{}')
-        sid = d.get('public_reward_source')
+        sid = 'key' if key_hotel_binding(d) is not None else d.get('public_reward_source')
         if sid not in snapshots:
             continue
         snap = snapshots[sid]
+        checked_at = snap['checked_at'] if sid == 'key' else bundle['observed_at']
         if sid in EXPANSION_SOURCES:
             from expansion_common import hold_reason
             reason = hold_reason(row, d, snap)
         elif sid == 'mantera_moments':
             from mantera_lifecycle import hold_reason
+            reason = hold_reason(row, d, snap)
+        elif sid == 'key':
+            from key_hotel_lifecycle import hold_reason
             reason = hold_reason(row, d, snap)
         else:
             u = _url(sid, row[17])
@@ -137,13 +152,13 @@ def reconcile_rows(bundle, existing, incoming):
             if u not in snap['urls']:
                 reason = 'not_in_complete_inventory'
         last = max(_stamp(row[22]), _stamp(d.get('_lifecycle', {}).get('checked_at', row[22])))
-        if last > now:
+        if last > _stamp(checked_at):
             continue
         if reason is None:
             continue
         d = copy.deepcopy(d)
         d['_lifecycle'] = {'version': 1, 'state': 'withheld', 'source_id': sid,
-                           'reason': reason, 'checked_at': bundle['observed_at'],
+                           'reason': reason, 'checked_at': checked_at,
                            'run_id': bundle['run_id'], 'last_offer_observed_at': row[22]}
         row[20] = json.dumps(d, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
         output.append(row)
@@ -151,8 +166,8 @@ def reconcile_rows(bundle, existing, incoming):
 
 def reader_hold(raw, as_of):
     d = raw.get('details', {})
-    sid = d.get('public_reward_source')
-    if sid not in FRESHNESS_DAYS:
+    sid = 'key' if key_hotel_binding(d) is not None else d.get('public_reward_source')
+    if sid not in FRESHNESS_DAYS and sid != 'key':
         return None
     state = d.get('_lifecycle')
     if state:
@@ -161,6 +176,8 @@ def reader_hold(raw, as_of):
                 or _stamp(state['checked_at']) < _stamp(raw['observed_at'])):
             raise ValueError('invalid_stored_lifecycle_metadata')
         return 'источник отключил или не подтвердил предложение'
+    if sid == 'key':
+        return None
     observed = _stamp(raw['observed_at']).date()
     age = (date.fromisoformat(as_of) - observed).days
     if age < 0:
