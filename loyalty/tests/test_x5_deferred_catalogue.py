@@ -61,7 +61,7 @@ class DeferredCatalogue(unittest.TestCase):
         # Unmapped live numeric rows may have changed both their URL and headline.
         unresolved = next(item['evidence'] for item in json.loads(
             (FIXTURES/'observed-x5-magnit-rewards-20261114.json').read_text())['records']
-            if item['source']==x5.SOURCE and '50 ОК' in item['evidence']['heading'])
+            if item['source']==x5.SOURCE and item['evidence']['native']=='230')
         previous += prepare(bundle(x5.SOURCE,[unresolved],now=DATE))['parser_offers']
         self.assertEqual([r[0] for r in reconcile_rows(partial,previous,incoming)],[mapped['id']])
         complete = bundle(x5.SOURCE,new_e,now=DATE)

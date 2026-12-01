@@ -15,7 +15,8 @@ from urllib.parse import urljoin,urlsplit,urlencode
 from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright, TimeoutError as BrowserTimeout
 from adapters import extract,next_state,s7_catalog,s7_detail,mir_detail,PROGRAMS,node_text,ural_catalog,key_catalog,mir_page_url
-from normalized import VERSION,make_offer,content_hash,validate_offer,text
+from normalized import VERSION,make_offer,content_hash,validate_offer,text,canonical_url
+from partner_pages import CONFIG as PARTNER_PAGES
 from public_transport import PublicSource
 from source_selection import select_sources
 from neva_mir import collect as collect_neva_mir
@@ -178,6 +179,35 @@ async def collect_key(report):
     return records
 
 
+async def read_html_page(client, cfg, report):
+    url = cfg['url']
+    render = cfg.get('render', True)
+    readiness = {'ready_selector': cfg['ready_selector']} if cfg.get('ready_selector') else {}
+    if cfg['id'] != 'af_galladance':
+        return await client.read(url, render=render, **readiness)
+    if url != PARTNER_PAGES['af_galladance']['url'] or render or readiness:
+        raise ValueError('galladance_unreviewed_route')
+
+    async def attempt(render_page):
+        entry = {'method': 'browser_navigation' if render_page else 'static_http'}
+        report.setdefault('read_attempts', []).append(entry)
+        try:
+            body = await client.read(url, render=render_page)
+            if render_page and canonical_url(client.page.url) != canonical_url(url):
+                raise ValueError('galladance_article_redirected')
+        except Exception as exc:
+            entry.update(status='failed', error=error_record(exc, 'page_read', url))
+            raise
+        entry['status'] = 'received'
+        return body
+
+    try:
+        return await attempt(False)
+    except (BrowserTimeout, TimeoutError):
+        # Only a transport timeout on this static GET permits the other public read.
+        return await attempt(True)
+
+
 async def one(browser,cfg,now,limit):
     report={'source_id':cfg['id'],'name':cfg['name'],'root':cfg['url'],'status':'failed',
             'discovered':0,'normalized':0,'failed':0,'coverage':'not_collected',
@@ -225,12 +255,10 @@ async def one(browser,cfg,now,limit):
                 elif mode=='known_rules':records=await collect_known_rules(client,cfg,report,now,limit)
                 elif mode=='utair_documents':records=await collect_documents(client,cfg,report,now,limit)
                 elif mode=='html':
-                    render=cfg.get('render',True)
-                    readiness={'ready_selector':cfg['ready_selector']} if cfg.get('ready_selector') else {}
-                    raw=await client.read(cfg['url'],render=render,**readiness)
+                    raw=await read_html_page(client,cfg,report)
                     records=extract(cfg['id'],raw,cfg['url'],now)
                     if not records:
-                        raw=await client.read(cfg['url'],render=render,**readiness)
+                        raw=await read_html_page(client,cfg,report)
                         records=extract(cfg['id'],raw,cfg['url'],now)
                     if not records:raise RuntimeError('no_offer_blocks_found')
                     report['discovered']=len(records);report['coverage']=cfg.get('coverage_scope','all_matched_blocks_on_public_page')

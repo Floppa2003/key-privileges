@@ -186,32 +186,57 @@ def detail(raw,card,category,now):
 UUID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
 # Historical row keys survive the publisher's switch to UUID paths. Each
 # pair was corroborated by both published offers' own route state.
-LEGACY_IDS = {pair['uuid']:pair['legacy'] for pair in json.loads(
-    Path(__file__).with_name('x5_legacy_ids.json').read_text())['pairs']}
+LEGACY_PAIRS = json.loads(Path(__file__).with_name('x5_legacy_ids.json').read_text())['pairs']
+LEGACY_IDS = {p['uuid']:p['legacy'] for p in LEGACY_PAIRS}
+PUBLISHED_UUID_HASHES = {p['uuid']:p['published_uuid_text_sha256'] for p in LEGACY_PAIRS
+                         if 'published_uuid_text_sha256' in p}
 
 
 def stable_native(uuid):
     return LEGACY_IDS.get(uuid,uuid)
 
 
-def partial_migration_holds(bundle, existing, complete):
-    """Keep new unmatched rows from duplicating an unresolved live legacy offer."""
-    if complete:return set()
-    candidates={r['id'] for r in bundle['records'] if r['source_id']==SOURCE
-                and UUID.fullmatch(r['native_id'])}
-    if not candidates:return set()
+def migration_holds(bundle, existing_by_id, complete):
+    """Coordinate a stored UUID and its canonical numeric ID across partial/replayed runs."""
+    records=[r for r in bundle['records'] if r['source_id']==SOURCE]
+    if not records:return set()
     from source_lifecycle import reader_hold
-    for row in existing[1:]:
-        if len(row)<23 or not row[17].startswith(ROOT+'/'):continue
-        native=row[17][len(ROOT)+1:]
-        if not native.isdecimal() or native in LEGACY_IDS.values():continue
+    as_of=bundle['observed_at'][:10]
+
+    def visible(row):
         details=json.loads(row[20] or '{}')
-        if details.get('public_reward_source')!=SOURCE:continue
-        as_of=bundle['observed_at'][:10]
-        if (row[13] and row[13]<as_of) or reader_hold({'details':details,'observed_at':row[22]},as_of):
-            continue
-        return candidates
-    return set()
+        # Later observations can be present when an older bundle is replayed.
+        day=max(as_of,row[22][:10])
+        return not (row[13] and row[13]<day) and not reader_hold(
+            {'details':details,'observed_at':row[22]},day)
+
+    held=set()
+    for r in records:
+        evidence=r['details']['public_reward_evidence']
+        uuid=evidence.get('card',{}).get('id')
+        if uuid not in PUBLISHED_UUID_HASHES:continue
+        canonical_id=sha(SOURCE+'\n'+stable_native(uuid))
+        former_id=sha(SOURCE+'\n'+uuid)
+        canonical=existing_by_id.get(canonical_id)
+        former=existing_by_id.get(former_id)
+        if r['id']==former_id and canonical and canonical[17]==ROOT+'/'+uuid:
+            # A post-migration canonical row must survive a historical UUID bundle,
+            # including a repeat at the same timestamp.
+            held.update((canonical_id,former_id))
+        elif not complete and r['id']==canonical_id and former and visible(former):
+            held.add(canonical_id)
+    if complete:return held
+
+    candidates={r['id'] for r in records if UUID.fullmatch(r['native_id']) and r['id'] not in existing_by_id}
+    if candidates:
+        for row in existing_by_id.values():
+            if len(row)<23 or not row[17].startswith(ROOT+'/'):continue
+            native=row[17][len(ROOT)+1:]
+            if not native.isdecimal() or native in LEGACY_IDS.values():continue
+            if json.loads(row[20] or '{}').get('public_reward_source')==SOURCE and visible(row):
+                held.update(candidates)
+                break
+    return held
 
 
 MECHANICS = {'promocode':'purchased', 'scores_exchange':'exchange',
@@ -243,7 +268,9 @@ def current_cards(data, limit):
 def current_fields(e):
     card=e['card'];native=e['native'];title=compact(e['heading']);partner=compact(e['partner'])
     uuid=card['id']
-    if not UUID.fullmatch(uuid) or stable_native(uuid)!=native or card['link']!='/partners/'+uuid or e['url']!=ROOT+'/'+uuid:
+    published_uuid=(native==uuid and uuid in PUBLISHED_UUID_HASHES
+                    and e['page_sha256']==PUBLISHED_UUID_HASHES[uuid])
+    if not UUID.fullmatch(uuid) or (stable_native(uuid)!=native and not published_uuid) or card['link']!='/partners/'+uuid or e['url']!=ROOT+'/'+uuid:
         raise ValueError('x5_offer_url')
     if title!=compact(card['title']) or not title:raise ValueError('x5_detail_heading_drift')
     if partner!=compact(card['partnerName']) or not partner:raise ValueError('x5_partner_identity')

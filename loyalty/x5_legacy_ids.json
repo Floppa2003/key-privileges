@@ -146,6 +146,14 @@
       "uuid": "01a0d310-1814-748b-87a8-ac4ced41563c",
       "legacy_sha256": "75b0ab8a876156330c7ff5d3ccada4af8a787062242174e3b0bf018274f68bbf",
       "uuid_sha256": "9bc416f817cba14964107d1edfeadcb21a3a576716133a1d49d4657ab6fc2a7e"
+    },
+    {
+      "legacy": "124",
+      "uuid": "01a0ce71-4b02-734b-b5c4-327ba809783c",
+      "legacy_sha256": "609a4bd0763ff69e3720bf152263a1cc7677c884ecbc472ab8c56617bb1ecc6e",
+      "published_uuid_text_sha256": "a69bbd63a6301aaf337f63adf749290583e7abf8dd9a36f7b2bb720f6dca76da",
+      "published_run": "46676734497:1",
+      "proof": "The existing numeric URL returned the same owned idOffer and nameOffer as the published UUID record. Its earlier recorded title and points cost also match. The published UUID digest covers the collector-decoded UTF-8 page."
     }
   ]
 }
