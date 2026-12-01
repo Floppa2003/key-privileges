@@ -56,7 +56,7 @@ jobs:
             curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
               --retry 2 --max-time 45 --output "$file" "https://mirrors.edge.kernel.org/ubuntu/pool/universe/t/tesseract-lang/$deb"
             printf '%s  %s\n' a41091fb50a4f24e6f56119218c8688443b69e4bca6f3e4c6be82568eb436e53 "$file" | sha256sum --check --strict -
-            sudo apt-get install -y "$file"
+            sudo dpkg --install "$file"
           fi
           tesseract --list-langs | grep -Fx rus
       - run: python -m unittest discover -s loyalty/tests -v
