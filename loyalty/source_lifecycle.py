@@ -108,12 +108,12 @@ def reconcile_rows(bundle, existing, incoming):
     now = _stamp(bundle['observed_at'])
     existing_by_id = {r[0]: r for r in existing[1:] if r and r[0]}
     from neva_mir import CAMPAIGN_ID as neva_mir_id
-    from x5_partners import partial_migration_holds
-    held_new_ids = partial_migration_holds(bundle, existing, 'x5_partners_public' in snapshots)
+    from x5_partners import migration_holds
+    protected_ids = migration_holds(bundle, existing_by_id, 'x5_partners_public' in snapshots)
     output, accepted = [], set()
     for row in incoming:
         prev = existing_by_id.get(row[0])
-        if prev is None and row[0] in held_new_ids:
+        if row[0] in protected_ids:
             continue
         if prev:
             if row[0] == neva_mir_id:
@@ -133,7 +133,7 @@ def reconcile_rows(bundle, existing, incoming):
         output.append(row)
         accepted.add(row[0])
     for original in existing[1:]:
-        if not original or not original[0] or original[0] in accepted:
+        if not original or not original[0] or original[0] in accepted or original[0] in protected_ids:
             continue
         row = (original[:25] + [''] * 25)[:25]
         d = json.loads(row[20] or '{}')
