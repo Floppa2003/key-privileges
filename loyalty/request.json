@@ -1,5 +1,5 @@
 {
-  "request_id": "2026-12-01-verify-repaired-14-sources",
+  "request_id": "2026-12-01-verify-14-with-working-ocr",
   "source_ids": [
     "s7",
     "ural",
@@ -16,6 +16,6 @@
     "gorod_public",
     "tsvetnoy_public"
   ],
-  "reason": "Verify the December fixes for all 14 originally blocked sources and publish reviewed records and catalogue.",
+  "reason": "Run the repaired December collectors for the approved 14 sources and verify Sheets after restoring the required Ubuntu package.",
   "publish": true
 }
