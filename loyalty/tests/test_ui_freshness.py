@@ -3,9 +3,30 @@ import sys, unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parents[1]))
 import ui_freshness as u
-from test_document_ui_migration import NativeUI
+from test_document_ui_migration import LIVE, NativeUI
 F='=ARRAYFORMULA(LET(d;FILTER(\'_ui_catalog\'!A2:Q;1);keep;hits*IF($B$4="";1;1);FILTER(d;keep)))'
 class NativeFreshnessTests(unittest.TestCase):
+    # Formula verified in Google Sheets on Dec 1, when 33 KEY booking windows had closed.
+    live_key_formula = (Path(__file__).parent / 'fixtures_live' /
+                        'catalogue-native-formula-2026-12-01.txt').read_text().strip()
+
+    def test_restored_and_current_workbooks_converge_on_verified_key_date_guard(self):
+        for formula in (LIVE['formula'], u.upgrade_document_formula(LIVE['formula']), self.live_key_formula):
+            with self.subTest(columns='A2:R' if 'A2:R' in formula else 'A2:Q'):
+                self.assertEqual(u.upgrade_document_formula(u.upgrade_formula(formula)), self.live_key_formula)
+
+    def test_partial_or_altered_key_date_guard_is_rejected(self):
+        for original, replacement in (
+            ('*keyOpen*', '*'),
+            ('bookStartOK*bookEndOK*stayEndOK*bookable', 'bookStartOK*bookEndOK'),
+            ('keyOpen*IF($B$4', 'keyOpen*keyOpen*IF($B$4'),
+        ):
+            with self.subTest(original=original):
+                edited = self.live_key_formula.replace(original, replacement)
+                self.assertNotEqual(edited, self.live_key_formula)
+                with self.assertRaises(ValueError):
+                    u.upgrade_formula(edited)
+
     def test_only_keep_predicate_is_extended_and_existing_search_preserved(self):
         new=u.upgrade_formula(F)
         self.assertIn('TODAY()-7',new)

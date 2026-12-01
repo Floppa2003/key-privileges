@@ -24,6 +24,39 @@ NOTE = ('Предложения с условиями и справочные к
         'это предел свежести проверки, а не срок самой акции. '
         'Исходные PDF и документы без разобранных условий — на листе «Документы».')
 
+# Compare ISO dates as text so Sheets' locale cannot reinterpret the dates.
+# A stay blackout restricts travel dates, not the ability to book today.
+KEY_BOOKING_WINDOW = (
+    'keyDay;"d"&TEXT(TODAY();"yyyy-mm-dd");'
+    'keyOpen;MAP(INDEX(d;0;2);INDEX(d;0;12);INDEX(d;0;6);INDEX(d;0;7);'
+    'LAMBDA(prog;kind;terms;bookPeriod;IF(AND(prog="KEY";kind="Публичная акция отеля");IFERROR(LET('
+    'bookStartOK;IF(LEFT(bookPeriod;3)="до ";TRUE;("d"&LEFT(bookPeriod;10))<=keyDay);'
+    'bookEndOK;("d"&RIGHT(bookPeriod;10))>=keyDay;'
+    r'stayPeriod;REGEXEXTRACT(terms;"(?m)^Проживание: ([^\n]+)");'
+    'stayEndOK;IF(OR(LEFT(stayPeriod;2)="с ";stayPeriod="не указано");TRUE;'
+    '("d"&RIGHT(stayPeriod;10))>=keyDay);'
+    r'blocks;IFNA(REGEXEXTRACT(terms;"(?m)^Исключения для бронирования: ([^\n]+)");"");'
+    'bookable;IF(blocks="";TRUE;SUM(MAP(SPLIT(blocks;", ";FALSE;TRUE);'
+    'LAMBDA(span;(("d"&LEFT(span;10))<=keyDay)*(("d"&RIGHT(span;10))>=keyDay))))=0);'
+    'bookStartOK*bookEndOK*stayEndOK*bookable);0);1)));'
+)
+
+
+def _upgrade_key_window(formula, rewards_clause):
+    old = rewards_clause + 'IF($B$4'
+    updated = KEY_BOOKING_WINDOW + rewards_clause + 'keyOpen*IF($B$4'
+    # Replace only a complete known clause. A half-installed or edited guard
+    # must never be silently accepted, duplicated, or overwritten.
+    rest = formula.replace(updated, '', 1)
+    if 'keyDay' in rest or 'keyOpen' in rest:
+        raise ValueError('native_key_booking_window_changed')
+    if rest != formula:
+        return formula
+    if formula.count(old) != 1:
+        raise ValueError('native_search_layout_changed')
+    return formula.replace(old, updated)
+
+
 def upgrade_formula(formula):
     if not isinstance(formula, str) or not formula.startswith('=ARRAYFORMULA('):
         raise ValueError('unexpected_native_search_formula')
@@ -37,7 +70,7 @@ def upgrade_formula(formula):
               'keep;hits*freshRewards*')
     if 'freshRewards;' in formula:
         if formula.count(clause) == 1:
-            return formula
+            return _upgrade_key_window(formula, clause)
         # Recognize only the two previously deployed exact programme lists.
         prior = (LEGACY_PROGRAMMES, LEGACY_PROGRAMMES + (
             'X5 Клуб — партнёры', 'Магнит Плюс — партнёры', 'Город / Тройка',
@@ -46,11 +79,11 @@ def upgrade_formula(formula):
             legacy_names = '{'+';'.join(chr(34)+p+chr(34) for p in programmes)+'}'
             legacy_clause = clause.replace(names, legacy_names)
             if formula.count(legacy_clause) == 1:
-                return formula.replace(legacy_clause, clause)
+                return _upgrade_key_window(formula.replace(legacy_clause, clause), clause)
         raise ValueError('native_freshness_policy_changed')
     if formula.count('keep;hits*') != 1 or not any(r in formula for r in ("'_ui_catalog'!A2:Q","'_ui_catalog'!A2:R")):
         raise ValueError('native_search_layout_changed')
-    return formula.replace('keep;hits*', clause)
+    return _upgrade_key_window(formula.replace('keep;hits*', clause), clause)
 
 
 def upgrade_document_formula(formula):
