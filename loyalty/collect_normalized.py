@@ -18,9 +18,11 @@ from adapters import extract,next_state,s7_catalog,s7_detail,mir_detail,PROGRAMS
 from normalized import VERSION,make_offer,content_hash,validate_offer,text
 from public_transport import PublicSource
 from source_selection import select_sources
+from neva_mir import collect as collect_neva_mir
 from mir_regions import collect_mir
 from reviewed_pdf import extract_rgo_pdf
 from t2_regions import collect_t2
+from t2_source import closed_powerbank_report, is_closed_powerbank_report
 from ural_ui import collect_ural
 from announcements import collect_announcements
 from selection_source import collect_selection
@@ -185,6 +187,8 @@ async def one(browser,cfg,now,limit):
     deadline=time.monotonic()+source_budget(cfg)
     try:
         if cfg['mode']=='key':records=await collect_key(report)
+        elif cfg['mode']=='retired_campaign' and cfg['id']=='t2_powerbank':
+            closed_powerbank_report(report, now)
         elif cfg['mode']=='recovered':records=await collect_recovered(cfg,report,now,limit)
         elif cfg['id']=='utair':records=await collect_utair(cfg,report,now,limit)
         elif cfg['id']=='alfa_only_partner_offers':await collect_alfa_access(cfg,report)
@@ -209,6 +213,9 @@ async def one(browser,cfg,now,limit):
                 elif mode=='s7':records=await collect_s7(client,cfg,report,now,limit)
                 elif mode=='ural':records=await collect_ural(client,cfg,report,now,limit)
                 elif mode=='rgo':records=await collect_rgo(client,cfg,report,now,limit)
+                elif mode=='neva_mir':
+                    records, metrics = await collect_neva_mir(client, cfg, now)
+                    report.update(metrics)
                 elif mode=='mir':records=await collect_mir(client,cfg,report,now,limit)
                 elif mode=='t2':records=await collect_t2(client,cfg,report,now,limit)
                 elif mode=='announcements':records=await collect_announcements(client,cfg,report,now,limit)
@@ -240,7 +247,8 @@ async def one(browser,cfg,now,limit):
         report['discovered_items']=report['discovered']
         report['discovered']=max(report['discovered'],len(records))
         report['normalized']=len(records)
-        report['status']=final_status(records,report['errors'])
+        if not is_closed_powerbank_report(report):
+            report['status']=final_status(records,report['errors'])
     except Exception as exc:
         phase='source'
         report['errors'].append(error_record(exc,phase,cfg['url']))

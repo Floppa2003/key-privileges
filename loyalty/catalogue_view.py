@@ -12,6 +12,17 @@ from catalogue_clauses import (VERSION, HEADERS, NOISE_KIND, TECHNICAL, DEAD,
     benefit_claim, meaningful_claim, full_code_display)
 
 
+# Hotel's published Wings rules URL returned HTTP 404 on 30 Nov and 1 Dec.
+# The three retained observations have different identities and owners; the
+# same hotel's separate EKP benefit is independently sourced.
+TRIANGLE_WINGS_OBSERVATIONS = {
+    '6bff31dd537ca7cb43646355209ee70864357e906bfe8ab9e23dbb596df3b2ac',  # airline
+    '91b5ffa1eedda8953ca2c3d6d7ac77d8cd8ba1de256e379e39d0a7cb8188a460',  # manual
+    'b3c9ad2e643f65823a96ec06ff5b10f6e54b2c07eb39fe77a6960119790c28af',  # hotel
+}
+TRIANGLE_TERMS_CHECKED = '2026-12-01'
+
+
 def owned_source_text(raw):
     """Separate actual offer panels from publisher boilerplate, without a fetch."""
     raw=dict(raw);d=raw.get("details",{})
@@ -278,6 +289,13 @@ def record_row(n, as_of):
         comments="\n".join(filter(None,[text(comments),"В периоде акции год не написан; использован текущий месяц и год заголовка страницы."]))
     if "partial_restaurant_reward_only" in warn:
         status="Только ресторанная скидка"
+    if (raw["id"] in TRIANGLE_WINGS_OBSERVATIONS
+            and raw.get("program") == "Уральские авиалинии — «Крылья»"
+            and (raw.get("observed_at") or "")[:10] < TRIANGLE_TERMS_CHECKED <= as_of):
+        status="Условия требуют подтверждения"
+        notice=("1 декабря 2026 года страница отеля с условиями программы «Крылья» "
+                "возвращала ошибку 404. Уточните скидку у отеля перед бронированием.")
+        comments="\n".join(filter(None, [text(comments), notice]))
     from document_catalogue import document_digest
     from pdf_archive import archive_url
     row=[name,raw.get("program") or "",headline,code,activation,terms,period or "",

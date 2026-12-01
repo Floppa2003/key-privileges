@@ -47,6 +47,27 @@ class AllRouteHealthTests(unittest.TestCase):
             self.assertEqual(row['route_kind'],'collector')
             self.assertEqual(row['extraction_state'],'failed')
 
+    def test_retirement_is_specific_to_the_verified_historical_t2_campaign(self):
+        from t2_source import URLS, closed_powerbank_report
+        bundle = payload(kuper())
+        now = '2026-12-01T16:00:00+00:00'
+        report = dict(self.report('t2_powerbank', errors=[]), observed_at=now,
+                      root=URLS['t2_powerbank'], failed=0)
+        closed_powerbank_report(report, now)
+        bundle['sources'].append(report)
+        result = health_summary(bundle)[-1]
+        self.assertFalse(result['blocking'])
+        self.assertFalse(result['healthy'])
+        self.assertEqual(result['route_kind'], 'ended_campaign')
+        report['retirement']['valid_until'] = '2030-01-01'
+        self.assertTrue(health_summary(bundle)[-1]['blocking'])
+
+    def test_archived_neva_row_cannot_clear_failure_to_check_current_catalogue(self):
+        bundle = payload(kuper())
+        bundle['sources'].append(self.report('mir_neva', status='partial', count=1))
+        bundle['records'].append(dict(source_id='mir_neva', source_status='archived'))
+        self.assertTrue(health_summary(bundle)[-1]['blocking'])
+
     def test_healthy_lifecycle_inventory_contract_is_preserved(self):
         b=payload(kuper());r=health_summary(b)[0]
         self.assertTrue(r['healthy'])

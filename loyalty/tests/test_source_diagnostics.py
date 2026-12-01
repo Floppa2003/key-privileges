@@ -31,6 +31,27 @@ class DiagnosticsTests(unittest.TestCase):
     def test_network_and_tls_are_not_parser_errors(self):
         for reason,expected in [('source_connection_failed','transport'),('source_timeout','timeout'),('ERR_CERT_AUTHORITY_INVALID','tls_verification'),('http_403','access_denied'),('robots_not_readable','robots_unavailable'),('authentication_redirect','authentication_required')]:
             with self.subTest(reason=reason):self.assertEqual(category(reason),expected)
+    def test_public_request_dns_errors_keep_only_known_transport_code(self):
+        from playwright.async_api import Error
+        from public_transport import retryable_read_error
+        exc = Error('APIRequestContext.fetch: getaddrinfo EAI_AGAIN example.test/private?token=SECRET')
+        self.assertTrue(retryable_read_error(exc))
+        self.assertFalse(retryable_read_error(Error('APIRequestContext.fetch: getaddrinfo ENOTFOUND example.test')))
+        row = error_record(exc, 'source')
+        self.assertEqual((row['reason'], row['category']), ('dns_temporary_failure', 'transport'))
+        self.assertNotIn('example.test', json.dumps(row))
+        self.assertNotIn('SECRET', json.dumps(row))
+
+    def test_access_refusal_with_success_http_status(self):
+        from public_transport import check_response
+        raw = '<title>Request Rejected</title><p>The requested URL was rejected. Reference SECRET.</p>'
+        with self.assertRaises(ReadError) as caught:
+            check_response(200, raw)
+        row = error_record(caught.exception, 'detail')
+        self.assertEqual((row['category'], row['http_status']), ('access_denied', 200))
+        self.assertNotIn('SECRET', json.dumps(row))
+        check_response(200, '<title>Partner</title><p>The requested URL was rejected yesterday.</p>')
+
     def test_status_reflects_actual_successful_results(self):
         self.assertEqual(final_status([],['error']),'failed')
         self.assertEqual(final_status([{}],['error']),'partial')
