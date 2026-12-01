@@ -1,8 +1,21 @@
 {
-  "request_id": "2026-12-01-key-december-offers",
+  "request_id": "2026-12-01-recheck-14-blocking-sources",
   "source_ids": [
-    "key"
+    "s7",
+    "ural",
+    "mir",
+    "mir_neva",
+    "t2_powerbank",
+    "loyals",
+    "af_galladance",
+    "ural_tiers",
+    "af_x5_rules",
+    "ural_ramada_rules",
+    "ural_triangle_rules",
+    "x5_partners_public",
+    "gorod_public",
+    "tsvetnoy_public"
   ],
-  "reason": "Refresh the KEY hotel catalogue in Sheets after the December change of booking windows.",
+  "reason": "Recheck the 14 blocking sources from scheduled run 46469548458 against current published sources. Publish only verified records and preserve prior evidence for failed sources.",
   "publish": true
 }
