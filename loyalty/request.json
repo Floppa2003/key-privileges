@@ -1,5 +1,5 @@
 {
-  "request_id": "2026-12-01-verify-14-with-working-ocr",
+  "request_id": "2026-12-01-publish-14-after-verified-ocr-install",
   "source_ids": [
     "s7",
     "ural",
@@ -16,6 +16,6 @@
     "gorod_public",
     "tsvetnoy_public"
   ],
-  "reason": "Run the repaired December collectors for the approved 14 sources and verify Sheets after restoring the required Ubuntu package.",
+  "reason": "Verify the fourteen December sources and publish their records after the tested local installation of the authentic OCR package.",
   "publish": true
 }
