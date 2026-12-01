@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 from collections import Counter
 from datetime import date
 from partner_pages import MONTHS
+from x5_reader_rate import partner_exchange_headline, rules_exchange_headline, reconcile_exchange
 from key_hotels import owned as key_hotel_binding, display as key_hotel_row, offer_availability
 from catalogue_clauses import (VERSION, HEADERS, NOISE_KIND, TECHNICAL, DEAD,
     ROLE, RULE, ACTION, MARKETING, DESCRIPTIVE, text, compact, key, clause_key,
@@ -248,7 +249,7 @@ def record_row(n, as_of):
     if key(activation)==key(conditions) or key(raw.get("activation"))==key(raw.get("conditions")):activation=""
     extra=practical_terms(raw.get("benefit",""),labels=(name,raw.get("title","")))
     terms="\n".join(dict.fromkeys(x for x in (conditions,extra) if x))
-    headline=meaningful_claim(raw,terms)
+    headline=partner_exchange_headline(n) or rules_exchange_headline(n,as_of) or meaningful_claim(raw,terms)
     if not headline:return None,"нет конкретной выгоды"
     if re.fullmatch(r"(?:Привилегия|Подробнее|Подарочный сертификат|Дебетовая карта|"
                     r"Доступ к эксклюзивным предложениям и (?:закрытым )?распродажам)",headline,re.I):
@@ -314,6 +315,7 @@ def build_catalogue(records, *, as_of):
         if key_hotel_binding(n["raw"].get("details",{})) is not None:key_ids.add(row[13])
         if compact(row[2])!=compact(n["raw"].get("benefit","")) or compact(row[5])!=compact(n["raw"].get("conditions","")):rewritten+=1
         rows.append(row)
+    rows=reconcile_exchange(rows,records,removed,as_of)
     seen={};unique=[]
     for row in rows:
         signature=(row[13],) if row[13] in key_ids else tuple(key(row[j]) for j in (0,1,2,3,4,5,6,7,9,10,11,12,17))
