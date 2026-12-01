@@ -17,10 +17,15 @@ CONTENT_READY_JS = "selectors => (Array.isArray(selectors) ? selectors : [select
 
 def retryable_read_error(exc: Exception) -> bool:
     """Transient transport failures only; never authentication, TLS or policy errors."""
-    return isinstance(exc, (TimeoutError, BrowserTimeout)) or (
-        isinstance(exc, BrowserError) and bool(re.search(
-            r"net::ERR_(?:CONNECTION_TIMED_OUT|CONNECTION_RESET|NETWORK_CHANGED|EMPTY_RESPONSE)(?:\b|$)",
-            str(exc))))
+    if isinstance(exc, (TimeoutError, BrowserTimeout)):
+        return True
+    if not isinstance(exc, BrowserError):
+        return False
+    message = str(exc)
+    if message.startswith('APIRequestContext.') and re.search(r'\bgetaddrinfo EAI_AGAIN\b', message):
+        return True
+    return bool(re.search(r"net::ERR_(?:CONNECTION_TIMED_OUT|CONNECTION_RESET|NETWORK_CHANGED|EMPTY_RESPONSE)\b",
+                          message))
 
 
 def allowed_request(url: str, host: str) -> bool:
@@ -39,6 +44,8 @@ def check_response(status: int, body: str) -> None:
     soup=BeautifulSoup(body,'html.parser') if body.lstrip().startswith('<') else None
     headline=soup.title.get_text(' ',strip=True) if soup and soup.title else ''
     leading=soup.get_text(' ',strip=True)[:350] if soup else body[:350]
+    if headline.casefold() == 'request rejected' and 'the requested url was rejected' in leading.casefold():
+        raise ReadError('access_challenge', status=status, body=body)
     if BLOCKED.search(headline) or BLOCKED.search(leading) or re.search(
             r'доступ.{0,90}ограничен.{0,40}владельцем|доступ.{0,90}запрещ[её]н.{0,40}владельцем',
             leading, re.I):

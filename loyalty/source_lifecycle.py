@@ -107,10 +107,20 @@ def reconcile_rows(bundle, existing, incoming):
     snapshots = validate_inventories(bundle)
     now = _stamp(bundle['observed_at'])
     existing_by_id = {r[0]: r for r in existing[1:] if r and r[0]}
+    from neva_mir import CAMPAIGN_ID as neva_mir_id
+    from x5_partners import partial_migration_holds
+    held_new_ids = partial_migration_holds(bundle, existing, 'x5_partners_public' in snapshots)
     output, accepted = [], set()
     for row in incoming:
         prev = existing_by_id.get(row[0])
+        if prev is None and row[0] in held_new_ids:
+            continue
         if prev:
+            if row[0] == neva_mir_id:
+                stored, incoming_time = _stamp(prev[22]), _stamp(row[22])
+                if stored > incoming_time or (stored == incoming_time and prev[15] == 'archived'
+                                               and row[15] != 'archived'):
+                    continue
             d = json.loads(prev[20] or '{}')
             if d.get('public_reward_source') in FRESHNESS_DAYS:
                 last = max(_stamp(prev[22]), _stamp(d.get('_lifecycle', {}).get('checked_at', prev[22])))
@@ -191,6 +201,7 @@ def health_summary(bundle, *, expected_sources=None):
     from collections import Counter
     from pathlib import Path
     from source_diagnostics import category
+    from t2_source import is_closed_powerbank_report
     configs={c['id']:c for c in json.loads(Path(__file__).with_name('sources_normalized.json').read_text())}
     report_ids = [r['source_id'] for r in bundle['sources']]
     if len(report_ids) != len(set(report_ids)):
@@ -203,9 +214,12 @@ def health_summary(bundle, *, expected_sources=None):
         errors=r['errors'];count=r['normalized'];inventory=sid in FRESHNESS_DAYS
         complete=sid in snapshots if inventory else None
         categories=sorted({category(e.get('reason','unknown')) for e in errors})
+        retired = (configs.get(sid, {}).get('mode') == 'retired_campaign'
+                   and is_closed_powerbank_report(r))
         if probe:state='not_implemented_in_this_route'
         elif counts[sid]!=count:state='record_count_mismatch'
         elif errors:state='partial' if count else 'failed'
+        elif retired:state='publisher_confirmed_campaign_ended'
         elif r['status']=='ok' and count:state='complete_reported_scope'
         elif complete:state='complete_inventory_no_offers'
         else:state='not_established'
@@ -213,9 +227,13 @@ def health_summary(bundle, *, expected_sources=None):
                  (complete if inventory else state=='complete_reported_scope'))
         # Optional probes and incomplete inventories are diagnostic, not a veto
         # on usable extracted records. Count mismatches still mean corrupt data.
-        blocking=not probe and (counts[sid]!=count or (count==0 and not complete))
+        blocking=not probe and (counts[sid]!=count or (count==0 and not complete and not retired))
+        if sid == 'mir_neva' and errors:
+            # Its single archived row says nothing about the current inventory.
+            blocking = True
+        route_kind = 'ended_campaign' if retired else ('access_probe' if probe else 'collector')
         health.append({'blocking':bool(blocking),'source_id':sid,'healthy':bool(healthy),'status':r['status'],
-                       'records':count,'errors':len(errors),'route_kind':'access_probe' if probe else 'collector',
+                       'records':count,'errors':len(errors),'route_kind':route_kind,
                        'extraction_state':state,'inventory_complete':complete,'error_categories':categories})
     if expected_sources is not None:
         if not set(expected_sources)<=set(configs):raise ValueError('unsupported_expected_health_source')

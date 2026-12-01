@@ -26,6 +26,48 @@ URLS={
  't2_powerbank':'https://msk.t2.ru/promotions/article/bezlimitnaya-arenda-powerbank'}
 
 
+# One dated campaign only. Its original Moscow record stays in parser_offers
+# with its genuine acquisition time, without recopying it as fresh data.
+POWERBANK_CLOSURE = {
+    'campaign_url': URLS['t2_powerbank'],
+    'closure_notice_url': 'https://ekt.t2.ru/about/news-list/2026/07/28/informacionnoe-soobshchenie',
+    'valid_until': '2026-07-28',
+    'closed_from': '2026-07-29',
+    'native_id': 'stayin-touch-2025-2026',
+    'offer_id': 'c63904f630671ed34b1d292b3a9f5e43794fd8d103832a6dcfc0d9aa089dd7fc',
+    'last_verified_live_observation': '2026-12-01T14:34:28.817057+00:00',
+    'verified_run_id': '46667592594:2',
+}
+
+
+def is_closed_powerbank_report(report):
+    try:
+        observed_at = parse_iso_datetime(report['observed_at'])
+        last_live = parse_iso_datetime(POWERBANK_CLOSURE['last_verified_live_observation'])
+        return (observed_at >= last_live
+                and report.get('source_id') == 't2_powerbank'
+                and report.get('root') == URLS['t2_powerbank']
+                and report.get('status') == 'retired'
+                and report.get('route_kind') == 'ended_campaign'
+                and report.get('coverage') == 'publisher_confirmed_campaign_ended'
+                and report.get('retirement') == POWERBANK_CLOSURE
+                and report.get('errors') == []
+                and all(type(report.get(k)) is int and report[k] == 0
+                        for k in ('normalized', 'discovered', 'failed')))
+    except (TypeError, KeyError, ValueError):
+        return False
+
+
+def closed_powerbank_report(report, now):
+    """Record the publisher's dated closure. No new source row is acquired."""
+    fields = dict(status='retired', route_kind='ended_campaign',
+                  coverage='publisher_confirmed_campaign_ended', retirement=POWERBANK_CLOSURE.copy())
+    candidate = dict(report, **fields)
+    if now != report.get('observed_at') or not is_closed_powerbank_report(candidate):
+        raise ValueError('invalid_powerbank_retirement_report')
+    report.update(fields)
+
+
 def catalog_records(data,observed_at,*,region_key='msk'):
     if region_key not in REGIONS:raise ValueError('unknown_t2_region')
     region=REGIONS[region_key]

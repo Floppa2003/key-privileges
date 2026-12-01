@@ -1,6 +1,7 @@
 """X5's anonymous route loader inventory and source-owned offer details."""
 from __future__ import annotations
 import json,math,re
+from pathlib import Path
 from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 from normalized import number,NUMERIC_TOKEN,literal_number,number_starts_here,normalize_rates
@@ -11,9 +12,8 @@ SOURCE='x5_partners_public';ROOT='https://x5club.ru/partners'
 ROUTE='routes/_unauth.partners._index'
 
 def decode_loader(raw):
-    # Only the first resolved, anonymous catalogue frame. Deferred wheel/game
-    # promises are not catalogue evidence and are never traversed.
-    values=json.loads(raw.splitlines()[0])
+    lines=raw.splitlines()
+    values=json.loads(lines[0])
     if not isinstance(values,list) or not 1<=len(values)<=30000:raise ValueError('x5_loader_bound')
     cache={}
     def read(i,trail=()):
@@ -28,18 +28,33 @@ def decode_loader(raw):
         elif isinstance(v,list):
             if v and isinstance(v[0],str):
                 if v[0]!='P':raise ValueError('x5_unreviewed_loader_tag')
-                out=None
+                out=tuple(v)
             else:out=[read(ref,path) for ref in v]
         else:out=v
         cache[i]=out;return out
     result=read(0)
     if not isinstance(result,dict) or set(result)!={ROUTE}:raise ValueError('x5_loader_route')
     d=result[ROUTE]['data']
+    if 'offersPromise' in d:
+        promise=d['offersPromise']
+        if (not isinstance(promise,tuple) or len(promise)!=2 or type(promise[1]) is not int
+                or len(lines)<2 or not lines[1].startswith(f'P{promise[1]}:')):
+            raise ValueError('x5_catalogue_promise_unresolved')
+        # Reference offsets continue from the first frame. Follow only the
+        # declared catalogue promise, never account or game promises.
+        frame=json.loads(lines[1].split(':',1)[1]);offset=len(values)
+        if not isinstance(frame,list) or not frame or len(frame)+offset>30000:
+            raise ValueError('x5_loader_bound')
+        values.extend(frame)
+        d=read(offset)
+        if not isinstance(d,dict) or 'offers' not in d:
+            raise ValueError('x5_catalogue_promise_shape')
     if d.get('partnerOffersError'):raise ValueError('x5_loader_reported_error')
     return d
 
 def page_data(raw,index):
-    d=decode_loader(raw);p=d['partnerOffers']
+    d=decode_loader(raw);p=d.get('partnerOffers')
+    if not isinstance(p,dict):raise ValueError('x5_catalogue_shape')
     if p['page']!=index or type(p['pageTotal']) is not int or not 1<=p['pageTotal']<=40 or not isinstance(p['partnerOffers'],list):
         raise ValueError('x5_pagination_contract')
     return d
@@ -64,6 +79,8 @@ def owned_reward_terms(e,title,benefit,access):
         'Юрент':(r'бонусов «МТС Юрент»','MTS_Urent_bonus_not_cash'),
         'Яндекс Плюс':(r'баллов Яндекс Плюс','Yandex_Plus_points_not_cash'),
     }
+    if e.get('projection_version')==2:
+        targets['Вкусно - и точка']=(r'бонусов во «Вкусно - и точка»','Vkusno_i_tochka_bonus_not_cash')
     target=targets.get(compact(e['partner']))
     if target and card['type']=='purchased':
         award=re.search(r'(?<!\S)('+NUMERIC_TOKEN+r')\s+'+target[0]
@@ -100,6 +117,8 @@ def action_end_conflicts(body,end):
 
 def source_fields(e):
     identity(e,SOURCE)
+    if e.get('projection_version')==2:
+        return current_fields(e)
     if not re.fullmatch(r'\d+',e['native']) or e['url']!=ROOT+'/'+e['native']:raise ValueError('x5_offer_url')
     card=e['card'];title=compact(e['heading'])
     if card['idOffer']!=int(e['native']) or title!=compact(card['nameOffer']):raise ValueError('x5_detail_heading_drift')
@@ -164,14 +183,174 @@ def detail(raw,card,category,now):
     check_period(iso(card.get('startDate')),iso(card.get('endDate')),now)
     return make_record(SOURCE,e,now)
 
+UUID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
+# Historical row keys survive the publisher's switch to UUID paths. Each
+# pair was corroborated by both published offers' own route state.
+LEGACY_IDS = {pair['uuid']:pair['legacy'] for pair in json.loads(
+    Path(__file__).with_name('x5_legacy_ids.json').read_text())['pairs']}
+
+
+def stable_native(uuid):
+    return LEGACY_IDS.get(uuid,uuid)
+
+
+def partial_migration_holds(bundle, existing, complete):
+    """Keep new unmatched rows from duplicating an unresolved live legacy offer."""
+    if complete:return set()
+    candidates={r['id'] for r in bundle['records'] if r['source_id']==SOURCE
+                and UUID.fullmatch(r['native_id'])}
+    if not candidates:return set()
+    from source_lifecycle import reader_hold
+    for row in existing[1:]:
+        if len(row)<23 or not row[17].startswith(ROOT+'/'):continue
+        native=row[17][len(ROOT)+1:]
+        if not native.isdecimal() or native in LEGACY_IDS.values():continue
+        details=json.loads(row[20] or '{}')
+        if details.get('public_reward_source')!=SOURCE:continue
+        as_of=bundle['observed_at'][:10]
+        if (row[13] and row[13]<as_of) or reader_hold({'details':details,'observed_at':row[22]},as_of):
+            continue
+        return candidates
+    return set()
+
+
+MECHANICS = {'promocode':'purchased', 'scores_exchange':'exchange',
+             'partner_mechanic_info':'quest', 'reward_for_partner_target_action':'quest'}
+
+
+def current_cards(data, limit):
+    offers=data.get('offers');carousel=data.get('carousel')
+    if not isinstance(offers,list) or not 1<=len(offers)<=limit or not isinstance(carousel,list):
+        raise ValueError('x5_catalogue_inventory')
+    if any('pag' in k.lower() or 'cursor' in k.lower() for k in data):
+        raise ValueError('x5_unreviewed_pagination')
+    cards={}
+    for card in offers:
+        native=card['id']
+        if (not UUID.fullmatch(native) or card['link']!='/partners/'+native or native in cards
+                or not compact(card['partnerName']) or not compact(card['title'])):
+            raise ValueError('x5_catalogue_card_identity')
+        cards[native]=card
+    for promoted in carousel:
+        if not promoted['link'].startswith('/partners/'):
+            continue
+        card=cards.get(promoted['id'])
+        if not card or any(card.get(k)!=promoted.get(k) for k in ('link','title','points','discountPoints','desc')):
+            raise ValueError('x5_promoted_card_drift')
+    return cards
+
+
+def current_fields(e):
+    card=e['card'];native=e['native'];title=compact(e['heading']);partner=compact(e['partner'])
+    uuid=card['id']
+    if not UUID.fullmatch(uuid) or stable_native(uuid)!=native or card['link']!='/partners/'+uuid or e['url']!=ROOT+'/'+uuid:
+        raise ValueError('x5_offer_url')
+    if title!=compact(card['title']) or not title:raise ValueError('x5_detail_heading_drift')
+    if partner!=compact(card['partnerName']) or not partner:raise ValueError('x5_partner_identity')
+    if e['route']['id']!=uuid or compact(e['route']['title'])!=title:raise ValueError('x5_detail_route_identity')
+    period=compact(e['period'])
+    match=re.fullmatch(r'Доступно до (\d{2}\.\d{2}\.\d{4})',period)
+    if not match or period!=compact(card['desc']):raise ValueError('x5_catalogue_detail_period_drift')
+    end=iso(match[1]);typ=MECHANICS.get(card['mechanicType']);cost=card['points']
+    if card['discountPoints'] is not None or card['limitsReached'] is not False:
+        raise ValueError('x5_unreviewed_discount_or_limit')
+    if typ=='quest' and cost is None:
+        access='Предложение партнёра. Стоимость получения в баллах X5 не указана.'
+    elif typ in ('exchange','purchased') and type(cost) is int and cost>=0:
+        access=(f'Получение: {cost} баллов X5 Клуба.' if typ=='purchased'
+                else 'Обмен баллов X5; курс и единицы обмена определяются условиями ниже.')
+    else:raise ValueError('x5_cost_type')
+    if not e['activation'] or not e['conditions']:raise ValueError('x5_missing_detail_terms')
+    benefit=title+('\n'+e['exchange_terms'] if typ=='exchange' and e.get('exchange_terms') else '')
+    terms,condition_terms=owned_reward_terms({**e,'card':{'type':typ,'cost':cost}},title,benefit,access)
+    return dict(native=native,program=PROGRAMS[SOURCE],partner=partner,title=title,benefit=benefit,
+        url=e['url'],conditions='\n'.join([access,period,e['conditions']]),activation=e['activation'],
+        valid_from=None,valid_until=end,category=compact(card['category'].get('text')) or 'Партнёры',
+        locator='main; own title and deadline, partner heading and offer sections',
+        terms=terms,condition_terms=condition_terms,date_conflict_evidence=action_end_conflicts(e['conditions'],end),
+        scope={'X5_membership_required':True,'individual_code_not_issued':True},
+        warnings=['X5_points_cost_not_cash_discount'])
+
+
+def detail_route(soup):
+    """Follow only the published partner detail's own SSR state references."""
+    prefix='window.__reactRouterContext.streamController.enqueue('
+    for script in soup.find_all('script'):
+        text=str(script.string or '').strip()
+        if not text.startswith(prefix) or not text.endswith(');'):continue
+        frame=json.loads(text[len(prefix):-2])
+        if not isinstance(frame,str) or not frame.startswith('['):continue
+        values=json.loads(frame)
+        if not isinstance(values,list) or not 1<=len(values)<=30000:raise ValueError('x5_loader_bound')
+        def deref(ref):
+            if type(ref) is not int or not 0<=ref<len(values):raise ValueError('x5_detail_route_reference')
+            return values[ref]
+        def field(obj,key):
+            if not isinstance(obj,dict):raise ValueError('x5_detail_route_shape')
+            refs=[ref for name,ref in obj.items() if re.fullmatch(r'_\d+',name) and deref(int(name[1:]))==key]
+            if len(refs)!=1:raise ValueError('x5_detail_route_shape')
+            return deref(refs[0])
+        route=field(field(values[0],'loaderData'),'routes/_unauth.partners.$partnerId')
+        if field(route,'status')!=200:raise ValueError('x5_detail_route_status')
+        offer=field(route,'offer')
+        return {'id':field(offer,'idOffer'),'title':field(offer,'nameOffer')}
+    raise ValueError('x5_detail_route_missing')
+
+
+def current_detail(raw,card,now):
+    soup=BeautifulSoup(raw,'html.parser');root=one(soup,'main')
+    headings=root.find_all('h2')
+    if len(headings)<4:raise ValueError('x5_detail_missing_heading')
+    def section(label):
+        nodes=[n for n in headings if compact(plain(n)).rstrip(':')==label]
+        if len(nodes)!=1:raise ValueError('x5_owned_section_missing:'+label)
+        content=[]
+        for sibling in nodes[0].find_next_siblings():
+            if sibling.name in ('h1','h2','h3'):break
+            content.append(plain(sibling))
+        return nodes[0],'\n'.join(content).strip()
+    activation_heading,activation=section('Как воспользоваться?')
+    conditions_heading,conditions=section('Условия предложения')
+    if activation_heading.parent is not conditions_heading.parent:
+        raise ValueError('x5_owned_section_boundary')
+    keys=('id','link','title','desc','partnerName','category','points','discountPoints','mechanicType','limitsReached')
+    e=dict(projection_version=2,native=stable_native(card['id']),url=ROOT+'/'+card['id'],card={k:card[k] for k in keys},
+           heading=plain(headings[0]),period=plain(one(headings[0].parent,'p')),partner=plain(headings[1]),route=detail_route(soup),
+           activation=activation,conditions=conditions,page_sha256=sha(raw))
+    if card['mechanicType']=='scores_exchange':
+        preceding=list(reversed(activation_heading.find_previous_siblings()))
+        lines=('\n'.join(plain(n) for n in preceding)+'\n'+activation).splitlines()
+        e['exchange_terms']='\n'.join(line for line in lines if exchange_line(line))
+    fields=current_fields(e)
+    check_period(None,fields['valid_until'],now)
+    return make_record(SOURCE,e,now)
+
+
 async def collect(client,cfg,report,now,limit):
     from read_budget import within_source_budget,stops_catalog
     if cfg['id']!=SOURCE or cfg['url']!=ROOT:raise ValueError('x5_config')
     async def read(u):return await within_source_budget(client,lambda:client.read(u))
+    page_zero=await read(ROOT+'.data?'+urlencode({'page':0,'_routes':ROUTE}))
+    first=decode_loader(page_zero)
+    if 'offers' in first:
+        cards=current_cards(first,limit);rows=[];excluded={}
+        for uuid,card in cards.items():
+            native=stable_native(uuid)
+            why=exclusion(card['title'])
+            if why:excluded[native]=why;continue
+            try:
+                rows.append(current_detail(await read(ROOT+'/'+uuid),card,now))
+            except ExcludedOffer as exc:excluded[native]=str(exc)
+            except Exception as exc:
+                add_error(report,exc,native)
+                if stops_catalog(exc):break
+        reported(report,rows,[stable_native(uuid) for uuid in cards],excluded,pages=[{'page':0,'sha256':sha(page_zero)}],
+                 scope='anonymous_deferred_offers_and_linked_promoted_partners')
+        return rows
     cards={};categories={};total=None;page_hashes=[]
     for page in range(41):
         u=ROOT+'.data?'+urlencode({'page':page,'_routes':ROUTE})
-        raw=await read(u);d=page_data(raw,page);p=d['partnerOffers']
+        raw=page_zero if page==0 else await read(u);d=page_data(raw,page);p=d['partnerOffers']
         if total is None:total=p['pageTotal']
         if p['pageTotal']!=total:raise ValueError('x5_page_total_changed')
         page_hashes.append({'page':page,'sha256':sha(raw)})

@@ -245,8 +245,15 @@ def scoped(source,raw,url):
                if 'Comfort Pass стал партнером программы' in flat(html_text(n))]
         if len(nodes)!=1:raise ValueError('comfort_base_news_not_unique')
     if handler=='x5':
-        headings=[flat(html_text(n.select_one('h2'))) for n in nodes]
-        if sorted(headings)!=sorted(['О партнёре','Как воспользоваться?','Условия предложения']):
+        headings=[flat(html_text(h)) for node in nodes for h in node.select('h2')]
+        shared_headings=['Как воспользоваться?', 'Условия предложения']
+        if len(nodes)==1 and nodes[0].name=='section':
+            expected=['Аэрофлот Бонус', *shared_headings]
+        elif len(nodes)==3 and all(n.name=='div' for n in nodes):
+            expected=['О партнёре', *shared_headings]
+        else:
+            raise ValueError('x5_rule_sections_changed')
+        if sorted(headings)!=sorted(expected):
             raise ValueError('x5_rule_sections_changed')
     if handler=='gpb':
         products=[n for n in nodes if any(re.fullmatch(r'TariffsMsbItemContent_root__(?!.*__)[A-Za-z0-9_-]+',c) for c in n.get('class',[]))]

@@ -69,7 +69,7 @@
     "partner": "X5 Клуб",
     "title": "Обмен баллов X5 на мили",
     "selectors": [
-      "main div.w-full:has(>h2)"
+      "main div.w-full:has(>h2), main section.flex:has(> div.w-full)"
     ],
     "required": [
       "Аэрофлот Бонус",
@@ -78,7 +78,8 @@
     ],
     "record_kind": "program_rules",
     "handler": "x5",
-    "single_selectors": false
+    "single_selectors": false,
+    "render": false
   },
   "af_tripster_rules": {
     "url": "https://tripster.atlassian.net/wiki/spaces/affiliates/pages/3979739137",
@@ -454,7 +455,7 @@
     "record_kind": "program_rules"
   },
   "ural_ramada_rules": {
-    "url": "https://ramadayekaterinburg.com/wings/",
+    "url": "https://ramadayekaterinburg.com/special/wings/",
     "program": "Уральские авиалинии — «Крылья»",
     "partner": "Рамада Екатеринбург",
     "title": "Рамада Екатеринбург — подробные условия «Крыльев»",
@@ -468,7 +469,8 @@
     "record_kind": "program_rules",
     "supplements": [
       "ural"
-    ]
+    ],
+    "render": false
   },
   "ural_seagalaxy_rules": {
     "url": "https://seagalaxy.com/spec/programma-loyalnosti-krylya-offer",

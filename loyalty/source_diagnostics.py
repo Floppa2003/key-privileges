@@ -57,6 +57,8 @@ def category(reason):
         return 'timeout'
     if re.search(r'http_5\d\d\b', reason):
         return 'upstream_unavailable'
+    if reason.startswith('dns_'):
+        return 'transport'
     if any(v in reason.lower() for v in ('transport','connection','name_not_resolved','empty_response','network_changed')):
         return 'transport'
     return 'extraction'
@@ -68,6 +70,10 @@ def error_record(exc, phase, url=''):
     marker = _MARKER.search(value)
     if marker:
         reason = marker[0]
+    elif value.startswith('APIRequestContext.') and re.search(r'\bgetaddrinfo EAI_AGAIN\b', value):
+        reason = 'dns_temporary_failure'
+    elif value.startswith('APIRequestContext.') and re.search(r'\bgetaddrinfo ENOTFOUND\b', value):
+        reason = 'dns_name_not_found'
     result = {'phase':phase, 'path':urlsplit(url).path, 'reason':reason,
               'error_type':type(exc).__name__, 'category':category(reason)}
     result.update(getattr(exc, 'diagnostic', {}))
