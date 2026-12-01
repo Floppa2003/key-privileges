@@ -1,5 +1,5 @@
 {
-  "request_id": "2026-12-01-recheck-14-blocking-sources",
+  "request_id": "2026-12-01-verify-repaired-14-sources",
   "source_ids": [
     "s7",
     "ural",
@@ -16,6 +16,6 @@
     "gorod_public",
     "tsvetnoy_public"
   ],
-  "reason": "Recheck the 14 blocking sources from scheduled run 46469548458 against current published sources. Publish only verified records and preserve prior evidence for failed sources.",
+  "reason": "Verify the December fixes for all 14 originally blocked sources and publish reviewed records and catalogue.",
   "publish": true
 }
