@@ -1,21 +1,9 @@
 {
-  "request_id": "2026-12-01-publish-14-after-verified-ocr-install",
+  "request_id": "2026-12-01-verify-galladance-x5-final",
   "source_ids": [
-    "s7",
-    "ural",
-    "mir",
-    "mir_neva",
-    "t2_powerbank",
-    "loyals",
     "af_galladance",
-    "ural_tiers",
-    "af_x5_rules",
-    "ural_ramada_rules",
-    "ural_triangle_rules",
-    "x5_partners_public",
-    "gorod_public",
-    "tsvetnoy_public"
+    "x5_partners_public"
   ],
-  "reason": "Verify the fourteen December sources and publish their records after the tested local installation of the authentic OCR package.",
+  "reason": "Publish and verify the final GallaDance article read and X5 identity reconciliation after the complete fourteen-source collection.",
   "publish": true
 }
