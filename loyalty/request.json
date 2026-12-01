@@ -1,13 +1,8 @@
 {
-  "request_id": "2026-11-15-preserve-public-pdf-originals",
+  "request_id": "2026-12-01-key-december-offers",
   "source_ids": [
-    "rgo",
-    "rzd_finuslugi_rules",
-    "af_primbank_rules",
-    "utair_rule_documents",
-    "af_vtb_rules",
-    "uralsib_rzd_rules"
+    "key"
   ],
-  "reason": "Preserve original public PDF bytes before parsing and recover known document versions through the existing registered collectors. Archive immutable content-addressed copies to main and verify remote bytes before serialized Sheets publication. Retain historical hashes, explicitly report unavailable originals, and keep unparsed documents searchable without inventing benefits. Existing access policies and source budgets apply.",
+  "reason": "Refresh the KEY hotel catalogue in Sheets after the December change of booking windows.",
   "publish": true
 }
