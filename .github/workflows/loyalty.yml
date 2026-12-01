@@ -42,7 +42,23 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r loyalty/requirements.txt
       - name: Install generic image-PDF OCR fallback
-        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-rus
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils tesseract-ocr
+          if sudo apt-get --download-only install -y tesseract-ocr-rus; then
+            sudo apt-get --no-download install -y tesseract-ocr-rus
+          else
+            # Noble universe, authenticated by Ubuntu's signed package index.
+            candidate=$(LC_ALL=C apt-cache policy tesseract-ocr-rus | awk '$1 == "Candidate:" {print $2}')
+            [[ "$candidate" == '1:4.1.0-2' ]] || { echo "No verified fallback for candidate $candidate" >&2; exit 1; }
+            deb=tesseract-ocr-rus_4.1.0-2_all.deb
+            file="$RUNNER_TEMP/$deb"
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --retry 2 --max-time 45 --output "$file" "https://mirrors.edge.kernel.org/ubuntu/pool/universe/t/tesseract-lang/$deb"
+            printf '%s  %s\n' a41091fb50a4f24e6f56119218c8688443b69e4bca6f3e4c6be82568eb436e53 "$file" | sha256sum --check --strict -
+            sudo apt-get install -y "$file"
+          fi
+          tesseract --list-langs | grep -Fx rus
       - run: python -m unittest discover -s loyalty/tests -v
       - run: node --test key/refresh.test.mjs
       - run: python -m playwright install --with-deps chromium
