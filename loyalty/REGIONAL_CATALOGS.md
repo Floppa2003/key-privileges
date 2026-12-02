@@ -33,3 +33,26 @@ The complete local suite after this fix has 257 Python tests plus 7 unchanged KE
 Three cold GitHub discovery trials34772857216 tried the already-observed EKP public endpoint and explicit catalog page. All three timed out on both reads, with no native JSON objects captured. The earlier successful diagnostic saved paths/short excerpts, not a complete payload contract. No speculative EKP mapper was registered. The eight known inaccessible primary URLs remain separate from alternative sources and these regional expansions.
 
 Google WIF, permissions, disabled periodic schedule, stable IDs, curated tabs and manually edited columns remain unchanged. Only parser_offers A:Y and parser_coverage A:N are managed; Z/O remain manual. Missing previous observations are not deleted or relabelled freshly observed. Public repository/artifacts contain no private spreadsheet export, destination ID or credentials. Temporary discovery/review workflows are removed from the production diff before merge.
+
+## Build the supplementary Мир and СБП listing sheet
+
+Save one JSON snapshot per payment tab from the ordinary public catalogue at
+`https://vamprivet.ru/promo/`. Capture each visible card's exact absolute `url`
+and full displayed `text`, keeping its line breaks, under `regions["Москва и МО"]`
+or `regions["Санкт-Петербург и ЛО"]`. Each file also carries `source_url`,
+`selected_payment` (`Мир` or `СБП`) and an ISO `observed_at` with timezone.
+Record both regions' totals independently from the catalogue UI.
+
+Example for the 3 December 2026 snapshot:
+
+```sh
+python loyalty/mir_listing_sheet.py --mir mir.json --sbp sbp.json \
+  --mir-totals 258 250 --sbp-totals 103 98 --output listing-values.json
+```
+
+The command validates counts and unique links in each of the four lists before
+replacing the output. Each output row identifies exactly which lists displayed
+the card. Different texts for a shared URL carry the relevant list labels.
+Write the values as literal strings to the separate listing tab and read the
+published rectangle back against the file. Full terms and personal eligibility
+require separate evidence. This command has no network or spreadsheet writes.
