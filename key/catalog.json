@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-01T01:58:26.534Z",
-  "completed_at": "2026-12-01T02:02:04.347Z",
+  "fetched_at": "2026-12-02T02:22:07.336Z",
+  "completed_at": "2026-12-02T02:25:45.288Z",
   "source_mode": "netlify+supabase",
   "remote_ok": true,
   "source_urls": {
@@ -18,7 +18,7 @@
     "published_at": null,
     "schema_version": 1
   },
-  "content_sha256": "d1930cd5f778d0aef54840e8edd2bd0e9d8a99aec22d5349cfb10ab5ff20a7e3",
+  "content_sha256": "a879b3962c46f6a55f5658225ff4d3c2ba6bc89906fd59b778007c652d312d32",
   "partners": [
     {
       "id": "four-seasons",
@@ -177747,24 +177747,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "019be8ab-78eb-7cd2-8b3a-e57140e3152e",
-        "hotel": "778f988c-5310-4ed6-9cf0-fd84e3b25d30",
-        "title": "Семейный люкс с кредитом $100",
-        "terms": [
-          "Только в люксах — размещение одного ребёнка до 12 лет включительно, завтрак и $100 на еду и напитки."
-        ],
-        "book": [
-          "2026-01-07",
-          "2026-12-01"
-        ],
-        "stay": [
-          "2026-01-07",
-          "2026-12-01"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
         "id": "01a08c06-5054-7770-a8ad-719077a28f88",
         "hotel": "7795c6df-9790-444c-a9cc-c8bcaeca75ff",
         "title": "Скидка 15% на проживание",
@@ -191530,7 +191512,7 @@
       },
       "public_offers": {
         "scope": "public-property",
-        "as_of_date": "2026-12-01",
+        "as_of_date": "2026-12-02",
         "complete": true,
         "planned": 861,
         "succeeded": 861,
@@ -192401,14 +192383,14 @@
         ],
         "failed_properties": [],
         "not_attempted_properties": [],
-        "active_offer_count": 1298,
+        "active_offer_count": 1297,
         "receipt_budget_bytes": 20000000,
-        "receipt_bytes_charged": 537030
+        "receipt_bytes_charged": 536579
       },
       "private_content_collected": false
     },
     "provenance": {
-      "fetched_at": "2026-12-01T01:58:26.534Z",
+      "fetched_at": "2026-12-02T02:22:07.336Z",
       "catalog_sha256": "912389359b21611191cb7c3c82ba7968dcefd901b67ee308fe4d643ed44e239b",
       "public_offer_receipt_sha256": {
         "002af3a5-8e8f-4cce-a964-7b9c5cb3bc0f": "74a2c5c87e13eac2654b11005f71cc15f77c412e3b93f142aaa523315742c14f",
@@ -192810,7 +192792,7 @@
         "759d9ffd-71f8-4975-a0c0-3c8cdfd35564": "36176555bdada95209ed71adc43caab603c779c1706dbec493d8681d536e59ef",
         "76ce945d-b871-46e4-be2d-543bb991e9b4": "47280d299cb023725feb5981250c7f534b6626f20d9d73a95fb922c9eb451358",
         "7713ed8d-909c-402f-a82a-be353c4dfd6e": "d227834a4c95ff87b891d6ffda3d97207511b54617fd763f0b2966618eee1aa9",
-        "778f988c-5310-4ed6-9cf0-fd84e3b25d30": "6f820d079eb91cfd9cc7306680eb554c38cffc7b919b5d4dce508307f2cf3ff9",
+        "778f988c-5310-4ed6-9cf0-fd84e3b25d30": "78cbe691967ef75e7d650de66abbe265aaf6f503befbeebe2687d40197dc68f5",
         "7795c6df-9790-444c-a9cc-c8bcaeca75ff": "4db4ed6344cf58c803d2f4ab39e79b8ddd025b46ef7a0e35e3ffbc4088a351f5",
         "77ff77ce-3522-44b4-b7fd-9a78bbdb1db3": "9a3a800861a389ea1e993a25cb1481ab1766c344d3b273b78d68f51e81864d3b",
         "788bff64-7641-481c-8ec1-a430ece633b5": "51733cce2a7ad167431eb678fe04c456daa5c1193d27c3f5165da4877caf81c9",
