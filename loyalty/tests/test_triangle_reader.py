@@ -62,8 +62,39 @@ class TriangleReaderTests(unittest.TestCase):
         self.assertEqual({r["id"]: r["same_as"] for r in result["removed"]}, {HOTEL:AIRLINE, MANUAL:AIRLINE})
         self.assertEqual(data, original)
 
-    def test_missing_stale_future_or_conflicting_evidence_does_not_replace_independent_sources(self):
-        for scenario in ("missing", "stale", "future", "other_code", "other_rate", "changed_restriction"):
+    def test_a_later_reader_date_keeps_both_actual_dates_and_does_not_refresh_either(self):
+        for hotel_renewed in (False, True):
+            with self.subTest(hotel_renewed=hotel_renewed):
+                data = current()
+                if hotel_renewed:
+                    data[1]["raw"]["observed_at"] = "2027-01-12T08:00:00+00:00"
+                    data[1]["raw"]["details"]["stay"] = "Дата заезда 12 января 2027. Дата выезда 13 января 2027."
+                for day in ("2027-01-13", "2027-02-15"):
+                    rows = {r[13]: r for r in build_catalogue(data, as_of=day)["rows"]}
+                    self.assertEqual(set(rows), {AIRLINE, EKP})
+                    self.assertIn("Условия авиакомпании проверены 03.12.2026", rows[AIRLINE][10])
+                    hotel_day = "12.01.2027" if hotel_renewed else "03.12.2026"
+                    self.assertEqual(rows[AIRLINE][12], "Последняя успешная проверка промокода " + hotel_day)
+                    self.assertIn("Промокод принят формой отеля " + hotel_day, rows[AIRLINE][10])
+                    self.assertIn(data[1]["raw"]["details"]["stay"], rows[AIRLINE][10])
+
+    def test_conditions_that_have_ended_or_changed_do_not_suppress_independent_sources(self):
+        for scenario in ("ended", "future_start", "extra_rate", "withdrawn", "future_utc"):
+            with self.subTest(scenario=scenario):
+                data = current()
+                if scenario == "ended": data[1]["validity"]["until"] = "2026-12-31"
+                if scenario == "future_start": data[1]["validity"]["from"] = "2027-02-01"
+                if scenario == "extra_rate": data[0]["raw"]["conditions"] += " Теперь скидка 10%."
+                if scenario == "withdrawn": data[0]["raw"]["conditions"] += " Акция завершена."
+                if scenario == "future_utc": data[0]["raw"]["observed_at"] = "2027-01-12T23:40:00-04:00"
+                rows = {r[13]: r for r in build_catalogue(data, as_of="2027-01-12")["rows"]}
+                self.assertIn(MANUAL, rows)
+                self.assertIn(EKP, rows)
+                if AIRLINE in rows:
+                    self.assertNotIn("Последняя успешная проверка промокода", rows[AIRLINE][12])
+
+    def test_missing_future_or_conflicting_evidence_does_not_replace_independent_sources(self):
+        for scenario in ("missing", "future", "other_code", "other_rate", "changed_restriction"):
             with self.subTest(scenario=scenario):
                 data = current()
                 if scenario == "missing": data.pop(1)
@@ -71,7 +102,7 @@ class TriangleReaderTests(unittest.TestCase):
                 if scenario == "other_rate": data[1]["raw"]["details"]["applied_discount"] = "10% Отменить промокод"
                 if scenario == "changed_restriction":
                     data[0]["raw"]["conditions"] = data[0]["raw"]["conditions"].replace("невозвратным", "")
-                day = {"stale":"2026-12-20", "future":"2026-11-30"}.get(scenario, "2026-12-03")
+                day = {"future":"2026-11-30"}.get(scenario, "2026-12-03")
                 rows = {r[13]: r for r in build_catalogue(data, as_of=day)["rows"]}
                 self.assertIn(MANUAL, rows)
                 self.assertNotIn("Промокод принят формой отеля", rows[AIRLINE][10])

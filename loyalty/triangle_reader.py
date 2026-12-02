@@ -1,4 +1,4 @@
-"""Reconcile the two current Wings sources for this hotel and its older manual row."""
+"""Present agreeing Wings observations with their actual verification dates."""
 from datetime import date, datetime, timedelta, timezone
 import re
 
@@ -12,18 +12,23 @@ PROGRAM = "Уральские авиалинии — «Крылья»"
 MOSCOW = timezone(timedelta(hours=3))
 
 
-def verification_date(raw, as_of):
+def verification_date(record, as_of):
+    raw = record["raw"]
+    period = record.get("validity", {})
+    from_date = period.get("from") or raw.get("valid_from")
+    until = period.get("until") or raw.get("valid_until")
+    if (period.get("status") in ("expired", "not_started", "source_date_conflict")
+            or (from_date and from_date > as_of.isoformat()) or (until and until < as_of.isoformat())):
+        return None
     try:
         observation = datetime.fromisoformat(raw["observed_at"])
     except (KeyError, TypeError, ValueError):
         return None
-    if not observation.tzinfo:
+    # Normalization's as-of day is UTC. Both public verification dates are
+    # displayed in Moscow time, including when a later refresh is unavailable.
+    if not observation.tzinfo or observation.astimezone(timezone.utc).date() > as_of:
         return None
-    # A dated example may justify a current headnote for one weekly cycle.
-    age = (as_of - observation.date()).days
-    if 0 <= age <= 7:
-        return observation.astimezone(MOSCOW).strftime("%d.%m.%Y")
-    return None
+    return observation.astimezone(MOSCOW).strftime("%d.%m.%Y")
 
 
 def reconcile_triangle(rows, records, removed, as_of):
@@ -31,14 +36,14 @@ def reconcile_triangle(rows, records, removed, as_of):
     visible = {row[13]: row for row in rows if row[13] in relevant}
     if not {AIRLINE, HOTEL}.issubset(visible):
         return rows
-    raw = {n["id"]: n["raw"] for n in records if n["id"] in relevant}
-    air, hotel = raw[AIRLINE], raw[HOTEL]
+    observations = {n["id"]: n for n in records if n["id"] in relevant}
+    air, hotel = observations[AIRLINE]["raw"], observations[HOTEL]["raw"]
     if (air["origin"] != "parser_offers" or hotel["origin"] != "parser_offers"
             or air["source_url"] != AIRLINE_URL or hotel["source_url"] != BOOKING
             or air["program"] != PROGRAM or hotel["program"] != PROGRAM):
         return rows
     day = date.fromisoformat(as_of)
-    air_date, hotel_date = verification_date(air, day), verification_date(hotel, day)
+    air_date, hotel_date = verification_date(observations[AIRLINE], day), verification_date(observations[HOTEL], day)
     details = hotel.get("details", {})
     applied = APPLIED.fullmatch(details.get("applied_discount", ""))
     stay = details.get("stay", "")
@@ -50,7 +55,11 @@ def reconcile_triangle(rows, records, removed, as_of):
         return rows
     rate = applied[1]
     terms = " ".join(air["conditions"].lower().split())
-    # Each displayed restriction must still be present on the airline's current card.
+    # A changed rate, code, condition or recorded end may no longer support the old common offer.
+    if (set(re.findall(r"(?<![\w.,])(\d+(?:[.,]\d+)?)\s*%", terms)) != {rate}
+            or re.search(r"(?:акция|предложение)\s+(?:заверш[её]н[ао]?|закрыт[ао]?|(?:больше|уже)\s+не действует)\b", terms)):
+        return rows
+    # Each displayed restriction must still be present on the airline's published card.
     clauses = (
         f"единую скидку {rate}% для всех держателей карт (синего, серебряного и золотого уровня)",
         "от стандартного тарифа и сезонной акции с соответствующей политикой аннуляции",
@@ -66,14 +75,14 @@ def reconcile_triangle(rows, records, removed, as_of):
     canonical[2] = f"Скидка {rate}% на проживание для синего, серебряного и золотого уровней «Крыльев»."
     canonical[4] = (f"Бронировать напрямую у отеля на сайте или по телефону с промокодом {CODE}. "
                     "При заезде предъявить карту участника или виртуальную карту в приложении.")
-    canonical[5] = ("Действует на стандартный тариф и сезонную акцию с их условиями отмены. "
+    canonical[5] = ("По условиям авиакомпании скидка распространяется на стандартный тариф и сезонную акцию с их условиями отмены. "
                     "Невозвратный тариф исключён. С другими скидками не суммируется.")
     notes = [canonical[10], visible[HOTEL][10],
              f"Условия авиакомпании проверены {air_date}. Промокод принят формой отеля {hotel_date}. "
              f"{stay} Для других дат ставку можно проверить при выборе номера. {BOOKING}"]
-    canonical[12] = f"Промокод проверен {hotel_date}"
+    canonical[12] = f"Последняя успешная проверка промокода {hotel_date}"
     suppressed = {HOTEL}
-    manual = raw.get(MANUAL)
+    manual = observations.get(MANUAL, {}).get("raw")
     if (MANUAL in visible and manual["origin"] == "loyalty_partner_benefits"
             and manual["source_url"] == ARTICLE and manual["program"] == PROGRAM
             and visible[MANUAL][3] in ("", "Код: " + CODE)
