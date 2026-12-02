@@ -525,6 +525,11 @@ async def read_public_product(client,url):
 
 async def collect_known_rules(client,cfg,report,now,limit):
     settings=CONFIG[cfg['id']]
+    if cfg['id']=='ural_triangle_rules':
+        from triangle_booking import collect_triangle
+        row=await collect_triangle(client,cfg,settings,report,now,parse_known_rule)
+        report['discovered']=int(row is not None)
+        return [row][:limit] if row is not None else []
     if settings.get('format')=='pdf':
         from known_pdf import collect_pdf_rule
         rows=await collect_pdf_rule(client,cfg,now)

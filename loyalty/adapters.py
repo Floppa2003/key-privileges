@@ -10,6 +10,7 @@ from html_text import html_text
 from normalized import make_offer, text, BLOCKED
 from partner_pages import CONFIG as PARTNER_PAGES,extract_partner_page,utair_partners,content as block_content
 from t2_source import page_records as t2_page_records,URLS as T2_URLS
+from ural_partner_terms import coupon_list_terms
 from owned_offer_dates import numbered_discount_end, mir_start_conflict, MIR_START_CONFLICT
 
 PROGRAMS = {'moskvich':'Карта «Москвича»','noname':'No Name Card','s7':'S7 Priority',
@@ -164,10 +165,11 @@ def extract(source: str,raw: str,url: str,observed_at: str) -> list[dict]:
             claims=[node_text(x) for x in terms.select('p,li,tr') if re.search(r'%|скидк|подар|мил[ьяию]|бонус',node_text(x),re.I)]
             benefit='\n'.join(dict.fromkeys(claims)) or node_text(intro) or node_text(terms)
             out_url=urlsplit(url)._replace(query='',fragment=card['id']).geturl()
+            coupon_steps,coupon_end=coupon_list_terms(terms,card['id'])
             result.append(make_offer(source,card['id'],PROGRAMS[source],name,benefit,out_url,observed_at,
                           conditions=node_text(terms),tables=tables_in(terms),
-                          valid_until=numbered_discount_end(benefit,node_text(terms)),
-                          redemption='\n'.join(node_text(x) for x in terms.select('ol')),
+                          valid_until=numbered_discount_end(benefit,node_text(terms)) or coupon_end,
+                          redemption='\n'.join([*(node_text(x) for x in terms.select('ol')),*coupon_steps]),
                           link_kind='page_anchor',locator='#'+card['id']))
     elif source=='rgo':
         name=node_text(soup.select_one('h1'))
@@ -293,10 +295,11 @@ def ural_catalog(data,url,observed_at):
         benefit='\n'.join(dict.fromkeys(claims)) or text(raw)
         native='partner_'+str(p['id'])
         target='https://www.uralairlines.ru/partners/#'+native
+        coupon_steps,coupon_end=coupon_list_terms(detail,native)
         records.append(make_offer('ural',native,PROGRAMS['ural'],p['name'],benefit,target,observed_at,
           conditions=text(raw)+'\n'+text(category.get('text')),category=category.get('name'),tables=tables_in(detail),
-          valid_until=numbered_discount_end(benefit,text(raw)),
-          redemption='\n'.join(node_text(x) for x in detail.select('ol')),
+          valid_until=numbered_discount_end(benefit,text(raw)) or coupon_end,
+          redemption='\n'.join([*(node_text(x) for x in detail.select('ol')),*coupon_steps]),
           details={'city_ids':p.get('city',[]),'retrieval_url':url,'preview':text(p.get('text',{}).get('preview'))},
           link_kind='page_anchor',locator='#'+native))
     return records
