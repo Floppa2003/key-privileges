@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 from collections import Counter
 from datetime import date
 from partner_pages import MONTHS
+from loyals_redemption import historical_spring_card, redeemable_post
 from x5_reader_rate import partner_exchange_headline, rules_exchange_headline, reconcile_exchange
 from key_hotels import owned as key_hotel_binding, display as key_hotel_row, offer_availability
 from catalogue_clauses import (VERSION, HEADERS, NOISE_KIND, TECHNICAL, DEAD,
@@ -198,7 +199,11 @@ def record_row(n, as_of):
     from source_lifecycle import reader_hold
     hold=reader_hold(raw,as_of)
     if hold:return None,hold
-    if kind=="announcement":return None,"анонс без проверенных условий"
+    if kind=="announcement":
+        row=redeemable_post(raw,as_of)
+        return (row,None) if row is not None else (None,"анонс без проверенных условий")
+    if historical_spring_card(raw,as_of):
+        return None,"архивная весенняя акция Loyals из публикации 2023 года"
     if kind in NOISE_KIND and binding is None:return None,"неразобранный источник"
     if raw.get("source_status")=="archived":return None,"архив источника"
     if (raw.get("source_status") in ("cancelled","finished","disabled")
@@ -316,6 +321,8 @@ def build_catalogue(records, *, as_of):
         if compact(row[2])!=compact(n["raw"].get("benefit","")) or compact(row[5])!=compact(n["raw"].get("conditions","")):rewritten+=1
         rows.append(row)
     rows=reconcile_exchange(rows,records,removed,as_of)
+    from triangle_reader import reconcile_triangle
+    rows=reconcile_triangle(rows,records,removed,as_of)
     seen={};unique=[]
     for row in rows:
         signature=(row[13],) if row[13] in key_ids else tuple(key(row[j]) for j in (0,1,2,3,4,5,6,7,9,10,11,12,17))

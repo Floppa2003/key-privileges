@@ -68,11 +68,15 @@ HOSTS['coral']=['coralbonus.ru']
 HOSTS['coral_promo']=['coralbonus.ru']
 HOSTS['coral_rule_documents']=['coralbonus.ru']
 HOSTS['coral_pdf_documents']=['coralbonus.ru']
-HOSTS['ekp_announcements']=['t.me']
-HOSTS['rzd_announcements']=['t.me']
-HOSTS['mir_announcements']=['t.me']
-HOSTS['bspb_announcements']=['t.me']
-HOSTS['alfa_only_announcements']=['t.me']
+ANNOUNCEMENT_CHANNELS = {
+    'ekp_announcements': 'ekpcard',
+    'rzd_announcements': 'fpcrussia',
+    'mir_announcements': 'promomir',
+    'bspb_announcements': 'mybspb',
+    'alfa_only_announcements': 'aaa_only',
+    'loyals_announcements': 'loyalsrussia',
+}
+HOSTS.update({source_id: ['t.me'] for source_id in ANNOUNCEMENT_CHANNELS})
 for _source in ('t2_bolshe','t2_mixx','t2_selection','t2_mixx_s','t2_powerbank'):
     HOSTS[_source]=['msk.t2.ru']
 HOSTS['t2_bolshe'].append('spb.t2.ru')
@@ -880,14 +884,18 @@ def validate_offer(r: dict) -> None:
     if r['source_id'] in KNOWN_RULES:
         cfg=KNOWN_RULES[r['source_id']]
         allowed_kinds=('program_rules','membership_plan') if r['source_id']=='smartavia_rules' else ('program_rules',)
-        if (r['record_kind'] not in allowed_kinds or canonical_url(r['source_url'])!=canonical_url(cfg['url'])
+        reviewed_url = canonical_url(r['source_url']) == canonical_url(cfg['url'])
+        if not reviewed_url and r['source_id'] == 'ural_triangle_rules':
+            from triangle_booking import verified_booking_rule
+            reviewed_url = verified_booking_rule(r)
+        if (r['record_kind'] not in allowed_kinds or not reviewed_url
             or r['details'].get('evidence_role')!='supplementary_rules_not_incremental_discount'):
             raise ValueError('Known rules cannot be relabelled as new verified partner offers')
     if r['source_id']=='t2_selection_public':
         if r['record_kind']!='tier_benefit' or r['link_kind']!='page_block' or r['source_status']!='public_preview_requires_login' or r['benefit_url'] is not None or urlsplit(r['source_url']).path!='/bolshe/selection':
             raise ValueError('Selection preview cannot certify private catalogue eligibility')
-    if r['source_id'] in ('ekp_announcements','rzd_announcements','mir_announcements','bspb_announcements','alfa_only_announcements') or r['link_kind']=='source_post':
-        channel={'ekp_announcements':'ekpcard','rzd_announcements':'fpcrussia','mir_announcements':'promomir','bspb_announcements':'mybspb','alfa_only_announcements':'aaa_only'}.get(r['source_id'])
+    if r['source_id'] in ANNOUNCEMENT_CHANNELS or r['link_kind']=='source_post':
+        channel=ANNOUNCEMENT_CHANNELS.get(r['source_id'])
         if r['link_kind']!='source_post' or not channel or not re.fullmatch('/'+channel+r'/[0-9]+',urlsplit(r['source_url']).path) or r['benefit_url'] is not None or r['record_kind']!='announcement' or r['source_status']!='announced_unverified':
             raise ValueError('Invalid announcement identity or evidence status')
     if r['link_kind']=='page_block' and r['benefit_url'] is not None:

@@ -11,10 +11,8 @@ from urllib.parse import urljoin, urlsplit, parse_qs
 from bs4 import BeautifulSoup
 from html_text import html_text
 from iso_datetime import parse_iso_datetime
-from normalized import canonical_url, make_offer
+from normalized import ANNOUNCEMENT_CHANNELS as CHANNELS, canonical_url, make_offer
 
-CHANNELS = {'ekp_announcements':'ekpcard', 'rzd_announcements':'fpcrussia',
-            'mir_announcements':'promomir', 'bspb_announcements':'mybspb', 'alfa_only_announcements':'aaa_only'}
 LOYALTY = re.compile(r'\bЕКП\b|един\w*\s+карт\w*\s+петербуржц', re.I)
 RZD = re.compile(r'РЖД[\s«»"-]*Бонус', re.I)
 NUMERIC_BENEFIT = re.compile(r'\d\s*%|промокод|скидк\w*\s+(?:до\s+)?\d|\d+\s+(?:бонус\w*|балл\w*|мил[ьяиюе]\w*)', re.I)
@@ -42,6 +40,13 @@ def relevant(body, cfg, cards):
         context = re.search(r'Alfa\s+Only|Альфа[ -]Тревел', body, re.I)
         reward = re.search(r'скидк|к[еэ]шб[еэ]к|промокод|комплимент', body, re.I)
         return bool(context and reward and (NUMERIC_BENEFIT.search(body) or re.search(r'комплимент', body, re.I)))
+    if cfg['id'] == 'loyals_announcements':
+        # The channel also posts restaurant and cultural news without a Loyals benefit.
+        for clause in re.split(r'[.!?;\n]', body):
+            loyalty_access = re.search(r'карт\w*\s+Loyals\b|промокод\w*\s+Loyals[\w-]*', clause, re.I)
+            if loyalty_access and re.search(r'скидк\w*', clause, re.I) and re.search(r'\d\s*%', clause):
+                return True
+        return False
     if cfg['id'] == 'rzd_announcements':
         without_footer = GENERIC_RZD_FOOTER.sub('', body)
         return bool(RZD.search(without_footer) and NUMERIC_BENEFIT.search(without_footer))
@@ -177,6 +182,8 @@ def parse_feed(html: str, cfg: dict, observed_at: str) -> dict:
                 'feed_url':cfg['url'], 'outgoing_links':outgoing, 'linked_cards':cards,
                 'scope':'one_public_announcement', 'message_parts':part_texts,
                 'text_extraction':'owned_caption_or_permalink_identified_album', 'validity_extraction':'not_inferred_from_publication_date'}
+        if cfg['id'] == 'loyals_announcements':
+            detail['_source'] = {'source_id': cfg['id']}
         result['records'].append(make_offer(cfg['id'],native,cfg['name'],None,body,
             'https://t.me/'+native,observed_at,title=next((line.strip() for line in body.split('\n') if len(re.findall(r'[A-Za-zА-Яа-яЁё]',line))>=5),body)[:300],
             record_kind='announcement',link_kind='source_post',locator='data-post='+native,

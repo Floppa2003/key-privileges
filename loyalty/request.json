@@ -1,9 +1,9 @@
 {
-  "request_id": "2026-12-01-verify-galladance-x5-final",
+  "request_id": "2026-12-03-verified-hotel-and-loyals",
   "source_ids": [
-    "af_galladance",
-    "x5_partners_public"
+    "ural_triangle_rules",
+    "loyals_announcements"
   ],
-  "reason": "Publish and verify the final GallaDance article read and X5 identity reconciliation after the complete fourteen-source collection.",
+  "reason": "Refresh publicly verified hotel booking and Loyals publisher evidence; regional and airline browser snapshots are independently dated.",
   "publish": true
 }
