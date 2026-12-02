@@ -1,9 +1,9 @@
 {
-  "request_id": "2026-12-03-verified-hotel-and-loyals",
+  "request_id": "2026-12-03-verify-publisher-deadline",
   "source_ids": [
     "ural_triangle_rules",
     "loyals_announcements"
   ],
-  "reason": "Refresh publicly verified hotel booking and Loyals publisher evidence; regional and airline browser snapshots are independently dated.",
+  "reason": "Recheck the two recovered sources and the complete Sheets publication on the corrected job deadline.",
   "publish": true
 }
