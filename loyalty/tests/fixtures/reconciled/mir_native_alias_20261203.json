@@ -1,0 +1,75 @@
+{
+  "observed_at": "2026-12-03T12:19:15.258Z",
+  "data": {
+    "content": {
+      "promoDetail": {
+        "promo": {
+          "promoAction": {
+            "xml_id": "6d48c32e-76ca-44ee-819c-fb16c20a31ec",
+            "url": "/promo/raznoe/samoe-to-dlya-avto-5/",
+            "name": "Самое то для авто",
+            "owner": {
+              "logo": [],
+              "name": "Сравни.ру",
+              "brandImage": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/29a6742ae2df49029684b577c959f03d"
+            },
+            "templates": [
+              {
+                "templateId": 1,
+                "templateName": "period",
+                "templateTitle": "Срок проведения",
+                "templateText": "с 2 января 2026 по 1 января 2027",
+                "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/51db1dfc97494a93b11ac75651e60b9f"
+              },
+              {
+                "templateId": 2,
+                "templateName": "conditions",
+                "templateTitle": "Условия акции",
+                "templateText": "<p>– Зарегистрируйтесь в Программе лояльности на<a href=\"https://vamprivet.ru\"> vamprivet.ru</a> или в приложении «Привет!» и нажмите на кнопку «Получить промокод»<br>– Ваш промокод будет отображаться в Личном кабинете на <a href=\"https://vamprivet.ru/\">vamprivet.ru</a> и в приложении «Привет!» в разделе «Промокоды и подарки». Успейте получить его до 1 января 2027, а активировать до 1 февраля 2027<br>– Перейдите на сайт <a href=\"https://go.sravni.ru/aff_c?aff_id=8011&amp;offer_id=1064&amp;source=7112&amp;out=https%3A%2F%2Fwww.sravni.ru%2Fosago%2F%3F\" target=\"_blank\">Сравни.ру</a> и заполните данные для договора ОСАГО<br>– В появившемся поле укажите ваш промокод, чтобы получить бонус <br>– Оплатите покупку на сайте <a href=\"https://go.sravni.ru/aff_c?aff_id=8011&amp;offer_id=1064&amp;source=7112&amp;out=https%3A%2F%2Fwww.sravni.ru%2Fosago%2F%3F\" target=\"_blank\">Сравни.ру</a> и получите 10% бонусами от стоимости полиса<br><strong style=\"font-weight:normal;\" id=\"docs-internal-guid-589bd5ad-7fff-638b-02e5-044891e82736\">– Максимальный размер начисления бонусов – 1000 бонусов за период акции</strong></p><br/><p>Важно:<br>– Промокод можно использовать только один раз<br>– Бонусы могут быть конвертированы в рубли в <a href=\"https://go.sravni.ru/aff_c?aff_id=8011&amp;offer_id=1064&amp;source=7112&amp;out=https%3A%2F%2Fwww.sravni.ru%2Fosago%2F%3F\" target=\"_blank\">личном кабинете</a> пользователя сервиса Сравни.ру<br>– Бонусы не начисляются автоматически. Инструкция по получению бонусов отобразится сразу после оплаты и будет дополнительно отправлена на электронную почту, которую пользователь оставил в анкете<br>– Данные для договора ОСАГО заполняются только на сайте <a href=\"https://www.sravni.ru/osago/?&amp;aff_id=8011&amp;offer_id=1064&amp;aff_sub=&amp;aff_sub2=&amp;aff_sub3=&amp;aff_sub4=&amp;aff_sub5=&amp;source=7112&amp;transaction_id=1021413f7516199b42ac42170d1a1b\" target=\"_blank\">Сравни.ру<br></a>– Информация о начислении бонусов отображается в <a href=\"https://go.sravni.ru/aff_c?aff_id=8011&amp;offer_id=1064&amp;source=7112&amp;out=https%3A%2F%2Fwww.sravni.ru%2Fosago%2F%3F\" target=\"_blank\">личном кабинете</a> пользователя сервиса Сравни.ру</p>",
+                "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/b325886dc4de4db7beaff893aff619e6"
+              },
+              {
+                "templateId": 8,
+                "templateName": "site",
+                "templateTitle": "",
+                "templateText": "<a href=\"https://www.sravni.ru\" target=\"_blank\" rel=\"nofollow\">Сайт партнёра</a>",
+                "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/1ed634528711496e965ab2bbfa4324fc"
+              },
+              {
+                "templateId": 9,
+                "templateName": "disclamer",
+                "templateTitle": null,
+                "templateText": "<p>Акция действует с &laquo;02&raquo; января 2026 г. по &laquo;01&raquo; января 2027 г. Срок применения промокода: с &laquo;02&raquo; января 2026 г. по &laquo;01&raquo; февраля 2027 г. Промокод является уникальным и применяется один раз. Сведения об Организаторе Акции, о правилах её проведения, размере бонуса и условиях его получения доступны на <a href=\"https://www.sravni.ru/osago/propositions\" target=\"_blank\">сайте</a></p>",
+                "templateIcon": ""
+              }
+            ],
+            "desc": {
+              "number": {
+                "PREFIX": "",
+                "AMOUNT": "10% бонусами"
+              },
+              "text": "<p>за покупку полиса ОСАГО на сайте по промокоду</p>"
+            },
+            "short_desc": "Финансовый маркетплейс",
+            "startDate": "02.01.2026",
+            "endDate": "01.01.2027",
+            "promoBadges": [],
+            "promoIsCancelled": false,
+            "promoIsFinished": false,
+            "promoIsStarted": true,
+            "status": "active",
+            "perPromoActionLimit": 1,
+            "clientTimeLimit": null,
+            "prizeIsSuspended": false
+          }
+        }
+      }
+    }
+  },
+  "source_url": "https://vamprivet.ru/promo/avtovladelycam/samoe-to-dlya-avto-5/",
+  "canonical_url": "https://vamprivet.ru/promo/raznoe/samoe-to-dlya-avto-5/",
+  "region_key": "msk",
+  "ui_region": "Москва и МО",
+  "heading": "Самое то для авто",
+  "browser_url": "https://vamprivet.ru/promo/avtovladelycam/samoe-to-dlya-avto-5/"
+}

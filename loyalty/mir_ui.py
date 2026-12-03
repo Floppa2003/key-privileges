@@ -25,7 +25,7 @@ def public_detail_envelope(payload):
     return {'data':{'content':{'promoDetail':{'promo':{'promoAction':public}}}}}
 
 
-def catalog_snapshot(payload, payment, number):
+def catalog_snapshot(payload, payment, number, *, response_path=None):
     if payment not in ('sbp','mir') or not isinstance(number,int) or not 1 <= number <= 100:
         raise ValueError('unexpected_catalog_profile')
     if not payload.get('success'):
@@ -40,7 +40,10 @@ def catalog_snapshot(payload, payment, number):
         if not item.get('xml_id') or parts.scheme or parts.netloc or not parts.path.startswith('/promo/') or parts.query:
             raise ValueError('invalid_catalog_item')
         safe.append({k:item.get(k) for k in ('xml_id','url','name')})
-    return {'payment_type':payment,'page':number,'items':safe,'expected':count,'page_title':data.get('pageTitle')}
+    result = {'payment_type':payment,'page':number,'items':safe,'expected':count,'page_title':data.get('pageTitle')}
+    if response_path is not None:
+        result['response_path'] = response_path
+    return result
 
 
 CARDS = 'main [class*="__promos__"] a.promo-card-v2__link'
@@ -115,7 +118,8 @@ class BrowserResponses:
             payload=json.loads(raw)
             if urlsplit(response.url).path.endswith('/promo/filter-json'):
                 body=json.loads(response.request.post_data or '{}')
-                self.catalogs.append(catalog_snapshot(payload,body.get('paymentType'),body.get('page')))
+                self.catalogs.append(catalog_snapshot(payload,body.get('paymentType'),body.get('page'),
+                                                     response_path=urlsplit(response.url).path))
             else:
                 public=public_detail_envelope(payload)
                 if public:self.details.append(public)
@@ -188,8 +192,10 @@ async def read_matching_detail(client, captured, url, now, *, expected_id=None,
 
 
 LISTING_REGIONS = {
-    'msk': {'label':'Москва и МО','title_suffix':'в Москве и МО'},
-    'spb': {'label':'Санкт-Петербург и ЛО','title_suffix':'в Санкт-Петербурге и ЛО'},
+    'msk': {'label':'Москва и МО','title_suffix':'в Москве и МО',
+            'response_path':'/api/moskva-i-mo/promo/filter-json'},
+    'spb': {'label':'Санкт-Петербург и ЛО','title_suffix':'в Санкт-Петербурге и ЛО',
+            'response_path':'/api/sankt-peterburg-i-lo/promo/filter-json'},
 }
 
 
@@ -198,6 +204,8 @@ async def select_listing_region(page,captured,first,key):
     if key not in LISTING_REGIONS:raise ValueError('unknown_mir_region')
     region=LISTING_REGIONS[key]
     def matches(item):
+        if 'response_path' in item:
+            return item['page']==1 and item['response_path']==region['response_path']
         return item['page']==1 and str(item.get('page_title','')).endswith(region['title_suffix'])
     selected=(await page.locator('.region-button__title').inner_text()).strip()
     if selected==region['label']:
@@ -231,6 +239,10 @@ async def collect_mir(client,cfg,report,now,limit):
                 try:
                     await label.click(timeout=5000)
                     first=await captured.wait(captured.catalogs,offset,lambda x:x['payment_type']==payment and x['page']==1)
+                    if cfg.get('listing_region'):
+                        first=await select_listing_region(page,captured,first,cfg['listing_region'])
+                    if first['payment_type']!=payment:
+                        raise RuntimeError('unexpected_page_or_payment_response')
                 except Exception as exc:
                     report['errors'].append({'phase':'catalog_profile','reason':str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__})
                     continue

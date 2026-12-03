@@ -22,17 +22,21 @@ Partial source failures must remain explicit and must not prevent usable records
 
 GitHub's schedule is best-effort: a future cron run is not certified by a manual test. Verify the actual run, source coverage and publication result. The user explicitly prohibits rental/subscription payments, server administration and an always-on laptop. Free API accounts are allowed; no repository/server purchase or paid external service is authorized.
 
-## Mac collection for Wings — 2026-12-03
+## Mac collection — 2026-12-03
 
 The user authorized a local collector using the same macOS scheduling pattern as the investment collector. `mac_ural_capture.mjs` reads the public partner catalogue and complete Wings rules in an isolated ordinary Chrome profile. The observed catalogue IDs must match the rendered cards. The existing Python adapters parse the captured terms.
 
 `mac_ural_job.py` runs as `local.loyalty.ural-collector`. It checks every quarter hour and when loaded, with one successful daily capture starting at 05:00 Moscow time. A sleeping Mac can catch up after waking, and a powered-off Mac after the user logs in. Delayed availability delays the source observation. The task requires the signed-in macOS user session, installed Chrome, Node and existing GitHub CLI authorization.
 
-Install both scripts together under `~/Library/Application Support/loyalty-ural/bin/`, then run `/usr/bin/python3 mac_ural_job.py --install` from that directory. The private parent directory contains the pending payload, lock, logs and `receipt.json`. A complete receipt requires the exact GitHub run and its `publish` job to succeed. Failed jobs have two bounded retries after at least 30 minutes. Repeated collection attempts are spaced at least 45 minutes apart.
+Install both scripts together under `~/Library/Application Support/loyalty-ural/bin/`, then run `/usr/bin/python3 mac_ural_job.py --install` from that directory. The private parent directory contains the pending payload, lock, logs and `receipt.json`. A complete receipt requires the exact GitHub run and its `publish` job to succeed. A failed workflow has two bounded whole-run retries after at least 30 minutes, regenerating the current attempt's artifacts. Repeated collection attempts are spaced at least 45 minutes apart.
 
 The public payload goes to `ural.json` on `loyalty-mac-data`. The normal daily workflow accepts observations from the current Moscow date. A device dispatch additionally binds the exact Git blob through `mac_capture_sha`. Both paths preserve the source observation time. GitHub performs the existing Sheets publication and readback. A stale or invalid optional snapshot falls through to the existing source reader, and a rejected explicitly requested snapshot fails the source check.
 
 Pause the Mac task with `launchctl bootout gui/$(id -u)/local.loyalty.ural-collector`. Its installation command registers it again.
+
+The Mir preset uses the same scheduler with `--source-set mir`, its own `local.loyalty.mir-collector` LaunchAgent, and `~/Library/Application Support/loyalty-mir/`. Install `mac_ural_job.py` alongside `mac_mir_capture.mjs` in that directory's `bin/`, then run `/usr/bin/python3 mac_ural_job.py --source-set mir --install`. It follows the same daily Moscow-time schedule. Collection can run for up to 40 minutes. A partial checkpoint stays in `capture.json.partial`, and the collector resumes eligible observations from the current Moscow day.
+
+Mir captures all four payment/region listings and reads each card independently in every listed region. An official native ID binds observed category-URL aliases. Records preserve individual observation times and the actual listing, browser and canonical addresses. The importer compares regional terms before merging shared cards. A complete capture is delivered as `mir.json` on the same data branch, with `mac_capture_source=mir` and its exact `mac_capture_sha`. A partial or contradictory imported result produces a failing source-health report. Pause this preset with `launchctl bootout gui/$(id -u)/local.loyalty.mir-collector`.
 
 ## Authorized account sources — scope extension, not a deployed adapter
 

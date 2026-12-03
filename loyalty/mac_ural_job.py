@@ -1,8 +1,9 @@
-"""Daily public Ural capture on the Mac and verified delivery to the existing GitHub workflow."""
+"""Daily public loyalty capture on the Mac and verified delivery to the existing GitHub workflow."""
 from __future__ import annotations
 
 import argparse
 import base64
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 import fcntl
 import hashlib
@@ -18,12 +19,18 @@ import tempfile
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
-LABEL = 'local.loyalty.ural-collector'
 REPO = 'Floppa2003/key-privileges'
 BRANCH = 'loyalty-mac-data'
-FILE = 'ural.json'
 WORKFLOW = 'loyalty.yml'
-STATE = Path.home() / 'Library' / 'Application Support' / 'loyalty-ural'
+STATE_ROOT = Path.home() / 'Library' / 'Application Support'
+SOURCE_SETS = {
+    'ural': {'label': 'local.loyalty.ural-collector', 'directory': 'loyalty-ural',
+             'file': 'ural.json', 'collector': 'mac_ural_capture.mjs', 'timeout': 200,
+             'sources': 'ural,ural_tiers', 'title': 'Ural Mac ', 'name': 'Ural'},
+    'mir': {'label': 'local.loyalty.mir-collector', 'directory': 'loyalty-mir',
+            'file': 'mir.json', 'collector': 'mac_mir_capture.mjs', 'timeout': 2400,
+            'sources': 'mir', 'title': 'Mir Mac ', 'name': 'Mir'},
+}
 SOURCES = {'partners': 'https://www.uralairlines.ru/partners/',
            'rules': 'https://www.uralairlines.ru/wings_rules/'}
 MOSCOW = ZoneInfo('Europe/Moscow')
@@ -62,10 +69,45 @@ def stamp(value):
     return observed
 
 
-def observations(raw):
+def mir_observations(data):
+    fields = {'schema_version', 'started_at', 'completed_at', 'status', 'catalog_complete', 'scopes', 'details', 'errors'}
+    if (set(data) != fields or type(data['schema_version']) is not int or data['schema_version'] != 1 or
+            data['status'] != 'complete' or data['catalog_complete'] is not True or data['errors']):
+        raise ValueError('Incomplete public Mir capture')
+    scopes = data['scopes']
+    expected = {(region, payment) for region in ('Москва и МО', 'Санкт-Петербург и ЛО') for payment in ('mir', 'sbp')}
+    if len(scopes) != 4 or {(s['region'], s['payment']) for s in scopes} != expected:
+        raise ValueError('Missing Mir catalogue scope')
+    region_keys = {'Москва и МО': 'msk', 'Санкт-Петербург и ЛО': 'spb'}
+    pairs = set()
+    for scope in scopes:
+        items = scope['items']
+        if type(scope['total']) is not int or not 1 <= scope['total'] == len(items) <= 10000:
+            raise ValueError('Incomplete Mir catalogue')
+        links = {item['url'] for item in items}
+        if len(links) != len(items) or any(not re.fullmatch(r'/promo/[a-z0-9_-]+/[a-z0-9_-]+/', url) for url in links):
+            raise ValueError('Unexpected public Mir catalogue URL')
+        pairs.update((region_keys[scope['region']], 'https://vamprivet.ru' + url) for url in links)
+    details = data['details']
+    if len(details) != len(pairs) or {(d['region_key'], d['source_url']) for d in details} != pairs:
+        raise ValueError('Mir regional detail inventory differs from catalogues')
+    if any(region_keys.get(d['ui_region']) != d['region_key'] for d in details):
+        raise ValueError('Mir detail browser region differs from its capture scope')
+    times = (data['started_at'], data['completed_at'], *(s['observed_at'] for s in scopes),
+             *(d['observed_at'] for d in details))
+    observed = tuple(stamp(value) for value in times)
+    started, completed = observed[:2]
+    if completed < started or any(t < started or t > completed for t in observed):
+        raise ValueError('Mir observations outside their capture interval')
+    return observed
+
+
+def observations(raw, source_set='ural'):
     if not 0 < len(raw) <= MAX_BYTES:
         raise ValueError('Unexpected capture size')
     data = json.loads(raw)
+    if source_set == 'mir':
+        return mir_observations(data)
     if set(data) != {'schema_version', *SOURCES} or data['schema_version'] != 1:
         raise ValueError('Unsupported public capture')
     if set(data['partners']) != {'source_url', 'observed_at', 'cards', 'catalog'}:
@@ -84,8 +126,10 @@ def blob_id(raw):
 
 
 class Github:
-    def __init__(self, exe):
+    def __init__(self, exe, source_set='ural'):
         self.exe = exe
+        self.source_set = source_set
+        self.profile = SOURCE_SETS[source_set]
 
     def api(self, path, method='GET', body=None, *, absent_ok=False, raw=False):
         args = [str(self.exe), 'api', '--hostname', 'github.com', '--method', method]
@@ -109,11 +153,13 @@ class Github:
         return json.loads(proc.stdout) if proc.stdout.strip() else {}
 
     def file(self):
-        return self.api('contents/' + FILE + '?' + urlencode({'ref': BRANCH}), absent_ok=True)
+        return self.api('contents/' + self.profile['file'] + '?' + urlencode({'ref': BRANCH}), absent_ok=True)
 
     def upload(self, raw, now):
         local_sha = blob_id(raw)
-        times = observations(raw)
+        times = observations(raw, self.source_set)
+        if self.source_set == 'mir':
+            times = times[:2]  # Completed capture interval is stable when the catalogue changes size or order.
         remote = self.file()
         if remote:
             remote_sha = remote['sha']
@@ -124,18 +170,20 @@ class Github:
             previous = self.api('git/blobs/' + remote_sha, raw=True)
             if blob_id(previous) != remote_sha:
                 raise ValueError('Stored snapshot readback mismatch')
-            previous_times = observations(previous)
+            previous_times = observations(previous, self.source_set)
+            if self.source_set == 'mir':
+                previous_times = previous_times[:2]
             if any(t > now + timedelta(minutes=5) for t in previous_times):
                 raise ValueError('Stored observation is dated in the future')
             if all(p >= t for p, t in zip(previous_times, times)):
                 return remote_sha
             if any(p > t for p, t in zip(previous_times, times)):
                 raise ValueError('Refusing to replace a newer source observation')
-        body = {'message': 'Update public Ural offers ' + times[0].astimezone(MOSCOW).date().isoformat(),
+        body = {'message': 'Update public ' + self.profile['name'] + ' offers ' + times[0].astimezone(MOSCOW).date().isoformat(),
                 'branch': BRANCH, 'content': base64.b64encode(raw).decode('ascii')}
         if remote:
             body['sha'] = remote['sha']
-        reply = self.api('contents/' + FILE, method='PUT', body=body)
+        reply = self.api('contents/' + self.profile['file'], method='PUT', body=body)
         if reply['content']['sha'] != local_sha or (self.file() or {}).get('sha') != local_sha:
             raise RuntimeError('Uploaded GitHub blob was not verified')
         return local_sha
@@ -149,22 +197,25 @@ class Github:
             response = self.api(endpoint + urlencode(dict(args, page=page)))
             runs = response['workflow_runs']
             for run in runs:
-                if run.get('display_title') == 'Ural Mac ' + sha:
+                if run.get('display_title') == self.profile['title'] + sha:
                     return run['id']
             if len(runs) < 100:
                 return None
         raise RuntimeError('Could not check all recent workflow dispatches')
 
     def dispatch(self, sha):
+        inputs = {'sources': self.profile['sources'], 'publish': 'true', 'mac_capture_sha': sha}
+        if self.source_set == 'mir':
+            inputs['mac_capture_source'] = 'mir'
         self.api('actions/workflows/' + WORKFLOW + '/dispatches', method='POST', body={
-            'ref': 'main', 'inputs': {'sources': 'ural,ural_tiers', 'publish': 'true', 'mac_capture_sha': sha}})
+            'ref': 'main', 'inputs': inputs})
 
     def run(self, run_id, sha):
         run = self.api('actions/runs/' + str(run_id))
         if (run.get('id') != run_id or run.get('repository', {}).get('full_name') != REPO or
                 run.get('event') != 'workflow_dispatch' or run.get('head_branch') != 'main' or
                 run.get('path') != '.github/workflows/' + WORKFLOW or
-                run.get('display_title') != 'Ural Mac ' + sha):
+                run.get('display_title') != self.profile['title'] + sha):
             raise ValueError('Workflow identity does not match the delivered capture')
         return run
 
@@ -183,7 +234,7 @@ def is_recent(value, now, minutes):
 
 
 def follow_run(gh, receipt, path, now):
-    """Poll only the exact dispatched snapshot and bound retries of failed jobs."""
+    """Poll the exact dispatched snapshot and regenerate attempt-scoped artifacts on retry."""
     run_id = receipt.get('run_id') or gh.existing_run(receipt['blob'], receipt['day'])
     if run_id is None:
         return False
@@ -206,16 +257,17 @@ def follow_run(gh, receipt, path, now):
     receipt['rerun_count'] = retry + 1
     receipt['rerun_attempt_at'] = now.isoformat()
     save(path, receipt)
-    gh.api('actions/runs/%s/rerun-failed-jobs' % run_id, method='POST')
-    print(receipt['day'], 'requested failed-job retry:', run_id, retry + 1, flush=True)
+    gh.api('actions/runs/%s/rerun' % run_id, method='POST')
+    print(receipt['day'], 'requested workflow retry:', run_id, retry + 1, flush=True)
     return True
 
 
 def capture(args, destination):
-    argv = [str(args.node), str(Path(__file__).resolve().with_name('mac_ural_capture.mjs')), str(destination)]
+    profile = SOURCE_SETS[args.source_set]
+    argv = [str(args.node), str(Path(__file__).resolve().with_name(profile['collector'])), str(destination)]
     child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, start_new_session=True)
     try:
-        code = child.wait(timeout=200)
+        code = child.wait(timeout=profile['timeout'])
         if code:
             raise RuntimeError('Public Chrome collection failed (exit %s)' % code)
     finally:
@@ -239,24 +291,26 @@ def job(args):
     receipt = load(receipt_path)
     if receipt.get('day') == day and receipt.get('completed'):
         return
-    gh = Github(args.gh)
+    gh = Github(args.gh, args.source_set)
     if receipt.get('day') == day and receipt.get('blob'):
         if follow_run(gh, receipt, receipt_path, now):
             return
     stage = state / 'pending.json'
     raw = stage.read_bytes() if stage.exists() else b''
-    if not raw or any(t.astimezone(MOSCOW).date() != local.date() for t in observations(raw)):
+    if not raw or any(t.astimezone(MOSCOW).date() != local.date() for t in observations(raw, args.source_set)):
         last = load(state / 'capture-attempt.json')
         if last.get('day') == day and is_recent(last.get('at'), now, 45):
             return
         save(state / 'capture-attempt.json', {'day': day, 'at': now.isoformat()})
-        with tempfile.TemporaryDirectory(dir=state) as tmp:
-            dest = Path(tmp) / 'ural.json'
+        workspace = nullcontext(state) if args.source_set == 'mir' else tempfile.TemporaryDirectory(dir=state)
+        with workspace as folder:
+            name = 'capture.json' if args.source_set == 'mir' else SOURCE_SETS[args.source_set]['file']
+            dest = Path(folder) / name
             capture(args, dest)
             if dest.stat().st_size > MAX_BYTES:
                 raise ValueError('Oversized local capture')
             raw = dest.read_bytes()
-            times = observations(raw)
+            times = observations(raw, args.source_set)
             if any(t.astimezone(MOSCOW).date() != local.date() or
                    t > datetime.now(UTC) + timedelta(minutes=5) for t in times):
                 raise ValueError('Local capture date differs from scheduled slot')
@@ -279,11 +333,13 @@ def job(args):
 
 
 def install(args):
-    plist = Path.home() / 'Library' / 'LaunchAgents' / (LABEL + '.plist')
+    label = SOURCE_SETS[args.source_set]['label']
+    plist = Path.home() / 'Library' / 'LaunchAgents' / (label + '.plist')
     plist.parent.mkdir(parents=True, exist_ok=True)
     domain = 'gui/%s' % os.getuid()
-    target = domain + '/' + LABEL
-    task = {'Label': LABEL, 'ProgramArguments': ['/usr/bin/python3', str(Path(__file__).resolve()),
+    target = domain + '/' + label
+    task = {'Label': label, 'ProgramArguments': ['/usr/bin/python3', str(Path(__file__).resolve()),
+            '--source-set', args.source_set,
             '--state', str(args.state), '--node', str(args.node), '--gh', str(args.gh)],
             'RunAtLoad': True, 'StartCalendarInterval': [{'Minute': i} for i in (0, 15, 30, 45)],
             'ProcessType': 'Background', 'LimitLoadToSessionType': 'Aqua',
@@ -298,18 +354,19 @@ def install(args):
     atomic_write(plist, encoded)
     subprocess.run(['/bin/launchctl', 'bootstrap', domain, str(plist)], check=True)
     subprocess.run(['/bin/launchctl', 'print', target], stdout=subprocess.DEVNULL, check=True)
-    print('Registered', LABEL, flush=True)
+    print('Registered', label, flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--install', action='store_true', help='Register the current installed script as a user LaunchAgent')
-    parser.add_argument('--state', type=Path, default=STATE)
+    parser.add_argument('--source-set', choices=SOURCE_SETS, default='ural')
+    parser.add_argument('--state', type=Path)
     parser.add_argument('--node', type=Path, default=Path('/opt/homebrew/bin/node'))
     parser.add_argument('--gh', type=Path, default=Path('/opt/homebrew/bin/gh'))
     args = parser.parse_args()
     os.umask(0o077)
-    args.state = args.state.expanduser().resolve()
+    args.state = (args.state or STATE_ROOT / SOURCE_SETS[args.source_set]['directory']).expanduser().resolve()
     args.state.mkdir(mode=0o700, parents=True, exist_ok=True)
     if args.install:
         install(args)

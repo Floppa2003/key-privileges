@@ -99,15 +99,38 @@ class Capture:
             if predicate(item):return item
         raise RuntimeError('expected_public_response_not_observed')
 class SelectionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_observed_nominative_titles_use_native_region_path(self):
+        for region_name in ('moscow','spb'):
+            observed=json.loads((Path(__file__).parent/f'fixtures/reconciled/mir_{region_name}_region_20261203.json').read_text())
+            page=Page();page.selected=observed['ui_label']
+            capture=Capture(page,observed['catalog'])
+            with self.subTest(region=region_name):
+                result=await mir_ui.select_listing_region(page,capture,observed['catalog'],observed['region_key'])
+                self.assertEqual(result,observed['catalog'])
+                self.assertEqual(page.clicked,[])
+    async def test_foreign_native_path_cannot_be_rescued_by_moscow_title(self):
+        observed=json.loads((Path(__file__).parent/'fixtures/reconciled/mir_moscow_region_20261203.json').read_text())
+        first={**observed['catalog'],'response_path':'/api/another-region/promo/filter-json',
+               'page_title':'Акции СБП в Москве и МО'}
+        page=Page();capture=Capture(page,first)
+        with self.assertRaisesRegex(RuntimeError,'mir_region_response_mismatch'):
+            await mir_ui.select_listing_region(page,capture,first,'msk')
     async def test_selects_actual_ui_and_requires_new_regional_response(self):
         fn=getattr(mir_ui,'select_listing_region',None);self.assertTrue(callable(fn),'No explicit region selector')
-        page=Page();fresh={'page':1,'payment_type':'sbp','page_title':'Акции СБП в Санкт-Петербурге и ЛО'};capture=Capture(page,fresh)
+        fresh=json.loads((Path(__file__).parent/'fixtures/reconciled/mir_spb_region_20261203.json').read_text())['catalog']
+        page=Page();capture=Capture(page,fresh)
         result=await fn(page,capture,capture.catalogs[0],'spb')
         self.assertEqual(result,fresh);self.assertIn(('region','Санкт-Петербург и ЛО'),page.clicked)
     async def test_old_moscow_response_cannot_satisfy_spb_selection(self):
         fn=getattr(mir_ui,'select_listing_region',None);self.assertTrue(callable(fn),'No explicit region selector')
-        page=Page();capture=Capture(page,{'page':1,'payment_type':'sbp','page_title':'Акции СБП в Москве и МО'})
-        with self.assertRaises(RuntimeError):await fn(page,capture,capture.catalogs[0],'spb')
+        for response in (
+            {'page':1,'payment_type':'sbp','page_title':'Акции СБП в Москве и МО'},
+            {'page':1,'payment_type':'sbp','page_title':'Акции СБП в Санкт-Петербурге и ЛО',
+             'response_path':'/api/moskva-i-mo/promo/filter-json'},
+        ):
+            page=Page();capture=Capture(page,response)
+            with self.subTest(response=response),self.assertRaises(RuntimeError):
+                await fn(page,capture,capture.catalogs[0],'spb')
 
 class ProductionRoutingTests(unittest.IsolatedAsyncioTestCase):
     async def test_main_dispatch_uses_both_region_reads_not_compatibility_alias(self):

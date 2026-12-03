@@ -1,5 +1,5 @@
 name: Loyalty normalized catalog and Sheets sync
-run-name: ${{ inputs.mac_capture_sha && format('Ural Mac {0}', inputs.mac_capture_sha) || github.event.head_commit.message || 'Loyalty normalized catalog and Sheets sync' }}
+run-name: ${{ inputs.mac_capture_sha && format('{0} Mac {1}', inputs.mac_capture_source == 'mir' && 'Mir' || 'Ural', inputs.mac_capture_sha) || github.event.head_commit.message || 'Loyalty normalized catalog and Sheets sync' }}
 on:
   push:
     branches: ["loyalty/catalog-probe-and-sheets-sync", "loyalty/normalized-sources", "loyalty/source-expansion", "loyalty/finish-catalogs"]
@@ -19,9 +19,14 @@ on:
         default: false
         type: boolean
       mac_capture_sha:
-        description: Optional exact git blob SHA of today's Mac Ural observations
+        description: Optional exact git blob SHA of today's selected Mac observations
         default: ""
         type: string
+      mac_capture_source:
+        description: Public source captured on the Mac
+        default: ural
+        type: choice
+        options: [ural, mir]
   schedule:
     - cron: "23 5 * * *"
 permissions:
@@ -67,20 +72,35 @@ jobs:
       - run: python -m unittest discover -s loyalty/tests -v
       - run: node --test key/refresh.test.mjs
       - run: python -m playwright install --with-deps chromium
-      - name: Read public Ural snapshot as data from the owner branch
-        if: github.repository == 'Floppa2003/key-privileges' && github.ref == 'refs/heads/main' && (inputs.mac_capture_sha || !inputs.sources || contains(inputs.sources, 'ural'))
+      - name: Read public Mac snapshots as data from the owner branch
+        if: github.repository == 'Floppa2003/key-privileges' && github.ref == 'refs/heads/main' && (inputs.mac_capture_sha || !inputs.sources || contains(inputs.sources, 'ural') || contains(inputs.sources, 'mir'))
         env:
           EXPECTED_BLOB: ${{ inputs.mac_capture_sha }}
+          CAPTURE_SOURCE: ${{ inputs.mac_capture_source || 'ural' }}
           SOURCE_IDS: ${{ inputs.sources }}
         run: |
           set -euo pipefail
           if [[ -n "$EXPECTED_BLOB" ]]; then
-            [[ "$EXPECTED_BLOB" =~ ^[0-9a-f]{40}$ && "$SOURCE_IDS" == "ural,ural_tiers" ]]
+            [[ "$EXPECTED_BLOB" =~ ^[0-9a-f]{40}$ ]]
+            case "$CAPTURE_SOURCE" in
+              ural) [[ "$SOURCE_IDS" == "ural,ural_tiers" ]] ;;
+              mir) [[ "$SOURCE_IDS" == "mir" ]] ;;
+              *) exit 1 ;;
+            esac
           fi
-          if git fetch --no-tags --depth=1 origin refs/heads/loyalty-mac-data && blob=$(git rev-parse --verify FETCH_HEAD:ural.json) &&
-             [[ "$(git cat-file -t "$blob")" == blob && "$(git cat-file -s "$blob")" -le 12000000 ]]; then
-            [[ -z "$EXPECTED_BLOB" || "$blob" == "$EXPECTED_BLOB" ]]
-            git cat-file blob "$blob" > "$RUNNER_TEMP/mac-ural.json"
+          if git fetch --no-tags --depth=1 origin refs/heads/loyalty-mac-data; then
+            for source in ural mir; do
+              if blob=$(git rev-parse --verify "FETCH_HEAD:$source.json" 2>/dev/null) &&
+                 [[ "$(git cat-file -t "$blob")" == blob && "$(git cat-file -s "$blob")" -le 12000000 ]]; then
+                if [[ -n "$EXPECTED_BLOB" && "$source" == "$CAPTURE_SOURCE" ]]; then
+                  [[ "$blob" == "$EXPECTED_BLOB" ]]
+                fi
+                git cat-file blob "$blob" > "$RUNNER_TEMP/mac-$source.json"
+              elif [[ -n "$EXPECTED_BLOB" && "$source" == "$CAPTURE_SOURCE" ]]; then
+                echo "Required Mac snapshot unavailable" >&2
+                exit 1
+              fi
+            done
           elif [[ -n "$EXPECTED_BLOB" ]]; then
             echo "Required Mac snapshot unavailable" >&2
             exit 1
@@ -91,7 +111,9 @@ jobs:
           SOURCE_IDS: ${{ inputs.sources || '' }}
           PDF_CAPTURE_DIR: loyalty-output/source-documents
           MAC_URAL_SNAPSHOT: ${{ runner.temp }}/mac-ural.json
-          MAC_URAL_EXPECT_BLOB: ${{ inputs.mac_capture_sha }}
+          MAC_URAL_EXPECT_BLOB: ${{ inputs.mac_capture_source != 'mir' && inputs.mac_capture_sha || '' }}
+          MAC_MIR_SNAPSHOT: ${{ runner.temp }}/mac-mir.json
+          MAC_MIR_EXPECT_BLOB: ${{ inputs.mac_capture_source == 'mir' && inputs.mac_capture_sha || '' }}
         run: xvfb-run -a python loyalty/collect_normalized.py --limit "$PAGE_LIMIT" --sources "$SOURCE_IDS"
       - name: Validate publication payload without access to Google
         if: always()

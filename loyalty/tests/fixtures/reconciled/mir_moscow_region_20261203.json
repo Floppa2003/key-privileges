@@ -1,0 +1,13 @@
+{
+  "observed_on": "2026-12-03",
+  "source_url": "https://vamprivet.ru/promo/",
+  "region_key": "msk",
+  "ui_label": "Москва и МО",
+  "catalog": {
+    "payment_type": "sbp",
+    "page": 1,
+    "page_title": "Акции СБП в Москва и мо",
+    "response_path": "/api/moskva-i-mo/promo/filter-json",
+    "expected": 103
+  }
+}

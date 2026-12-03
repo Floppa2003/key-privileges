@@ -71,9 +71,13 @@ async def collect_batch(configs, run_source, budget_for, save, observed_at,
                 report, rows = await asyncio.wait_for(run_source(cfg), timeout=budgets[i])
                 from key_hotels import observation_time
                 observed = observation_time(report)
+                if 'mac_mir_snapshot' in report:
+                    from mac_mir_snapshot import validate_report
+                    validate_report(report,rows)
                 if (report['source_id']!=cfg['id'] or report['observed_at']!=observed_at
                         or report['normalized']!=len(rows)
-                        or any(r['source_id']!=cfg['id'] or r['observed_at']!=observed for r in rows)):
+                        or any(r['source_id']!=cfg['id'] or r['observed_at']!=(
+                            observation_time(report,r) if 'mac_mir_snapshot' in report else observed) for r in rows)):
                     raise ValueError('collection_result_identity')
                 report = dict(report, collection_state='finished')
             except asyncio.TimeoutError:

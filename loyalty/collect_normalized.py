@@ -219,6 +219,8 @@ async def one(browser,cfg,now,limit,mac_snapshot=None,mac_blob=''):
         mac_snapshot = mac_snapshot or os.getenv('MAC_URAL_SNAPSHOT')
         mac_blob = mac_blob or os.getenv('MAC_URAL_EXPECT_BLOB','')
         imported = False
+        mir_path = os.getenv('MAC_MIR_SNAPSHOT')
+        mir_blob = os.getenv('MAC_MIR_EXPECT_BLOB','')
         if (mac_snapshot or mac_blob) and cfg['id'] in ('ural','ural_tiers'):
             from mac_ural_snapshot import read_snapshot
             try:
@@ -227,6 +229,17 @@ async def one(browser,cfg,now,limit,mac_snapshot=None,mac_blob=''):
                 report['mac_ural_attempt'] = 'unavailable_or_invalid'
                 if mac_blob:
                     raise ValueError('required_mac_ural_snapshot_rejected') from exc
+            else:
+                report.update(evidence)
+                imported = True
+        if (mir_path or mir_blob) and cfg['id']=='mir':
+            from mac_mir_snapshot import read_snapshot
+            try:
+                records,evidence = read_snapshot(mir_path,now,limit,mir_blob)
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError) as exc:
+                report['mac_mir_attempt'] = 'unavailable_or_invalid'
+                if mir_blob:
+                    raise ValueError('required_mac_mir_snapshot_rejected') from exc
             else:
                 report.update(evidence)
                 imported = True

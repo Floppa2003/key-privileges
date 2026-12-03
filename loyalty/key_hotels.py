@@ -338,12 +338,15 @@ def inventory_digest(ids):
     return hashlib.sha256('\n'.join(sorted(ids)).encode()).hexdigest()
 
 
-def observation_time(report):
+def observation_time(report,record=None):
     if report['source_id'] == 'key' and 'key_hotel_inventory' in report:
         return report['key_hotel_inventory']['completed_at']
     if report['source_id'] in ('ural','ural_tiers') and 'mac_ural_observation' in report:
         from mac_ural_snapshot import validate_time
         return validate_time(report['mac_ural_observation']['observed_at'], report['observed_at'])
+    if report['source_id']=='mir' and 'mac_mir_snapshot' in report:
+        from mac_mir_snapshot import observation_time as mir_observation
+        return mir_observation(report,record)
     return report['observed_at']
 
 

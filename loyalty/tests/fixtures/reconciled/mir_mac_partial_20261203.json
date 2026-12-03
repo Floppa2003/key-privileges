@@ -1,0 +1,3079 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-03T12:06:10.436Z",
+  "completed_at": null,
+  "status": "collecting",
+  "catalog_complete": true,
+  "scopes": [
+    {
+      "region": "Москва и МО",
+      "payment": "sbp",
+      "total": 103,
+      "title": "Акции СБП в Москва и мо",
+      "source_path": "/api/moskva-i-mo/promo/filter-json",
+      "observed_at": "2026-12-03T12:06:42.298Z",
+      "pages": 9,
+      "items": [
+        {
+          "xml_id": "403d5f39-1d22-40b9-98d0-213dce5bbcb0",
+          "url": "/promo/internet-tv-svyazy/svyaz-bez-granits/"
+        },
+        {
+          "xml_id": "19921156-9fbf-4e9f-a7ed-2c7f11bace7f",
+          "url": "/promo/internet-tv-svyazy/rezervnyy-nomer-dlya-vashego-mobilnogo-navsegda/"
+        },
+        {
+          "xml_id": "6d48c32e-76ca-44ee-819c-fb16c20a31ec",
+          "url": "/promo/avtovladelycam/samoe-to-dlya-avto-5/"
+        },
+        {
+          "xml_id": "312a6111-79b7-44ee-939c-2fee16c560d1",
+          "url": "/promo/dlya-detey/odezhda-dlya-aktivnoy-zhizni-1/"
+        },
+        {
+          "xml_id": "2d93d186-bd8b-4a55-8634-71d2812ced16",
+          "url": "/promo/puteshestviya-i-otdyh/avtorskie-ekskursii-ot-opytnykh-gidov-3/"
+        },
+        {
+          "xml_id": "4d488112-4862-4dc9-a892-48819476bd25",
+          "url": "/promo/transport/zakaz-transfera-lyubogo-klassa-so-skidkoy-1/"
+        },
+        {
+          "xml_id": "f5556289-c449-4cd7-a61f-64c1985ad29c",
+          "url": "/promo/razvlecheniya/znakomstvo-s-terrariumnymi-zhivotnymi-2/"
+        },
+        {
+          "xml_id": "cfe29cb2-0dcc-4ac6-af51-e61290c6cf9c",
+          "url": "/promo/transport/komfort-za-rubezhom-1/"
+        },
+        {
+          "xml_id": "42743d9b-677b-4606-bb55-b317996ad23c",
+          "url": "/promo/transport/ekonomte-na-bronirovanii-biznes-zalov-v-rossii-i-za-rubezhom-2/"
+        },
+        {
+          "xml_id": "8286320d-b79c-434c-ba40-66a9ff311f6d",
+          "url": "/promo/dlya-doma-i-sada/vsye-dlya-doma-s-vygodoy-5/"
+        },
+        {
+          "xml_id": "9227557e-c761-41df-b893-80a8f9e0e870",
+          "url": "/promo/yuvelirnye-izdeliya/serebryanye-ukrasheniya-dlya-vas-i-vashikh-blizkikh-1/"
+        },
+        {
+          "xml_id": "b98892ac-f160-421f-989a-c35431ca2aae",
+          "url": "/promo/transport/peremeshchaytes-s-komfortom-v-raznykh-stranakh-mira-3/"
+        },
+        {
+          "xml_id": "a3b5bce2-a2e5-4043-8ae4-eb856bf2a7e3",
+          "url": "/promo/cvety/darite-bolshe-emotsiy-i-poluchayte-vygodu/"
+        },
+        {
+          "xml_id": "1c99a30b-83e3-48b9-997c-e510f7bb41b8",
+          "url": "/promo/cvety/vyberite-podarok-mechty-4/"
+        },
+        {
+          "xml_id": "df8b4aa3-fbe9-460a-9206-f23af16212fc",
+          "url": "/promo/odeghda-obuvy-aksessuary/komfort-i-stil-s-pervykh-dney-1/"
+        },
+        {
+          "xml_id": "85bea842-3d53-4766-87e7-2b3b4380414e",
+          "url": "/promo/puteshestviya-i-otdyh/neobychnye-ekskursii-po-vsemu-miru-1/"
+        },
+        {
+          "xml_id": "5c0081dd-6c56-4fae-8474-de4d4f9ff070",
+          "url": "/promo/razvlecheniya/knizhnye-miry-v-odnoy-podpiske-2/"
+        },
+        {
+          "xml_id": "3a910d81-738e-482b-8ccf-a1c75b454f2a",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-9/"
+        },
+        {
+          "xml_id": "9263812b-e33f-4401-a1ec-1449f47a9d30",
+          "url": "/promo/odeghda-obuvy-aksessuary/zabota-o-vashem-komforte-i-stile-s-34-letney-istoriey-1/"
+        },
+        {
+          "xml_id": "14dfbe9c-c86e-44b6-9fc9-4e2b2911ee95",
+          "url": "/promo/krasota-i-zdorovye/proverte-zdorove-s-vygodoy/"
+        },
+        {
+          "xml_id": "7c6f9912-ef96-4610-8799-ee4bf2cd8536",
+          "url": "/promo/krasota-i-zdorovye/vsye-dlya-vashey-krasoty-2/"
+        },
+        {
+          "xml_id": "4e05bc24-bcb2-4dfe-a42b-1db9d25deed7",
+          "url": "/promo/krasota-i-zdorovye/davines-dlya-khoroshey-zhizni/"
+        },
+        {
+          "xml_id": "fbbaf394-f43f-4026-9155-6d27c5aead88",
+          "url": "/promo/produkty-pitaniya/troynaya-vygoda-za-pokupki-v-fix-price-3/"
+        },
+        {
+          "xml_id": "76f4e03c-51b8-48fa-a308-70f28dd0b82b",
+          "url": "/promo/krasota-i-zdorovye/vashi-dukhi-nasha-skidka-2/"
+        },
+        {
+          "xml_id": "5779e91a-0050-4727-8b38-03ead4729b81",
+          "url": "/promo/cvety/bukety-i-podarki-dlya-lyubimykh-s-dostavkoy-3/"
+        },
+        {
+          "xml_id": "5f2322f2-2630-4920-8a11-b80f458ce8da",
+          "url": "/promo/raznoe/poluchite-v-3-raza-bolshe-keshbeka-s-finpodushkoy/"
+        },
+        {
+          "xml_id": "a32ffbe0-fd7a-4958-909e-deb8674d70bf",
+          "url": "/promo/dlya-doma-i-sada/santekhnika-po-vygodnym-tsenam/"
+        },
+        {
+          "xml_id": "a27bfd7c-c9b9-4f12-bc95-94159b6f6cf4",
+          "url": "/promo/odeghda-obuvy-aksessuary/okunites-v-mir-krasoty/"
+        },
+        {
+          "xml_id": "b5c1c71a-647a-4a86-817c-1d4e397216b5",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-8/"
+        },
+        {
+          "xml_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "755f8baa-122a-4979-a7f9-b67c9b528566",
+          "url": "/promo/internet-tv-svyazy/otkroyte-bolshe-s-librachat/"
+        },
+        {
+          "xml_id": "2ad04833-e646-4918-ad94-119bab64833c",
+          "url": "/promo/krasota-i-zdorovye/s-zabotoy-o-samom-vazhnom/"
+        },
+        {
+          "xml_id": "c1d3a2d7-1b58-42e4-b17d-68d450bf6445",
+          "url": "/promo/raznoe/poruchite-zaboty-ob-oformlenii-vizy-professionalam/"
+        },
+        {
+          "xml_id": "da00f426-b96d-4f64-a656-f404aaff5875",
+          "url": "/promo/raznoe/vizovaya-podderzhka-na-vsekh-etapakh/"
+        },
+        {
+          "xml_id": "a7701203-1926-4718-a888-e21bc934d506",
+          "url": "/promo/raznoe/doverte-zashchitu-vashikh-dannykh-pro32-1/"
+        },
+        {
+          "xml_id": "4ae3abd1-15fe-4797-a4a7-41a12ed6cb78",
+          "url": "/promo/strahovanie/territoriya-spokoystviya/"
+        },
+        {
+          "xml_id": "b4fb13a7-ceb9-4b5d-8e95-d63fe71b7451",
+          "url": "/promo/odeghda-obuvy-aksessuary/obnovlyaem-garderob-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "df9b1d57-9d10-496e-a5bf-2ac41872fc8e",
+          "url": "/promo/puteshestviya-i-otdyh/otkryvat-krasotu-rossii-vmeste-s-cosmos/"
+        },
+        {
+          "xml_id": "0d2fd699-bcf7-4488-9ffb-5ca42ca691e8",
+          "url": "/promo/avtovladelycam/oformite-ipotechnyy-strakhovoy-polis-v-pao-sberbank-s-vygodoy/"
+        },
+        {
+          "xml_id": "374ed849-0c69-4573-aaf3-f032149a5ae9",
+          "url": "/promo/razvlecheniya/tselyy-mir-razvlecheniy-v-odnoy-podpiske-1/"
+        },
+        {
+          "xml_id": "f896ba71-7402-4540-abfa-92005c8fc07a",
+          "url": "/promo/dlya-detey/mestopolozhenie-vashego-rebenka-na-karte/"
+        },
+        {
+          "xml_id": "53088555-1e35-43be-9b82-a2df0b7b8bd0",
+          "url": "/promo/avtovladelycam/bolshe-chem-prosto-osago-1/"
+        },
+        {
+          "xml_id": "22ab0bec-9286-4505-a409-b4f3fc75f418",
+          "url": "/promo/internet-tv-svyazy/mir-bez-rouminga-2/"
+        },
+        {
+          "xml_id": "46a74d11-25d6-42c2-ba12-d7cdb72f7310",
+          "url": "/promo/strahovanie/vygodnyy-start-2/"
+        },
+        {
+          "xml_id": "dfd2186e-6344-4afc-bc64-9c9844178953",
+          "url": "/promo/strahovanie/lyegkiy-start-v-budushchee-2/"
+        },
+        {
+          "xml_id": "6ae37a7c-712c-4128-9303-8143a2c3913a",
+          "url": "/promo/bytovaya-tehnika/nadyezhnaya-podderzhka-komforta-v-vashem-dome/"
+        },
+        {
+          "xml_id": "60e41ace-3ce2-430a-810c-41647ce9ea85",
+          "url": "/promo/obuchenie-i-kursy/angliyskiy-s-vygodoy/"
+        },
+        {
+          "xml_id": "27887989-49e7-4843-9bbf-a2279d0c676a",
+          "url": "/promo/puteshestviya-i-otdyh/planiruyte-puteshestviya-proshche-i-udobnee-s-otello-2/"
+        },
+        {
+          "xml_id": "971a8bac-3755-4d73-83ca-426b66b440b6",
+          "url": "/promo/puteshestviya-i-otdyh/puteshestvuyte-s-otello/"
+        },
+        {
+          "xml_id": "c92b0077-75ee-422a-a929-21d35a61ec6d",
+          "url": "/promo/produkty-pitaniya/kofe-svezhey-obzharki-4/"
+        },
+        {
+          "xml_id": "168b9846-de60-4734-873e-96528f3c5eb2",
+          "url": "/promo/odeghda-obuvy-aksessuary/novyy-sezon-novye-plany-neizmennyy-stil/"
+        },
+        {
+          "xml_id": "f1136327-a381-438b-b4ee-406116bbb2a0",
+          "url": "/promo/odeghda-obuvy-aksessuary/mgnovenie-mezhdu-tishinoy-i-dvizheniem/"
+        },
+        {
+          "xml_id": "8d431c94-457a-440d-9611-a0917afa1d6f",
+          "url": "/promo/odeghda-obuvy-aksessuary/lakonichnyy-stil-s-askent/"
+        },
+        {
+          "xml_id": "10681604-831b-4cc6-b186-54c08cdc62ab",
+          "url": "/promo/odeghda-obuvy-aksessuary/udobstvo-v-kazhdom-prikosnovenii/"
+        },
+        {
+          "xml_id": "4d467761-bf7e-4dc4-862b-59a8b2317945",
+          "url": "/promo/krasota-i-zdorovye/produkty-dlya-krasoty-i-zdorovya-s-vygodoy/"
+        },
+        {
+          "xml_id": "71178b20-fe81-4514-a34a-ffce99c6efd9",
+          "url": "/promo/produkty-pitaniya/zakaz-tovarov-v-globus-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "ec4b95bb-a969-4e31-88e7-c834b205add2",
+          "url": "/promo/produkty-pitaniya/zakaz-edy-iz-restoranov-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "156eb57f-9830-445d-a45f-3df0b9807911",
+          "url": "/promo/internet-tv-svyazy/data-tarif-allo-inkognito-300-gb-na-10-vygodnee/"
+        },
+        {
+          "xml_id": "0a7e97a2-c2c7-4e55-b913-6add416db90b",
+          "url": "/promo/internet-tv-svyazy/tarify-mobilnoy-svyazi-i-virtualnoy-ats-so-skidkoy/"
+        },
+        {
+          "xml_id": "37467721-c2dd-45c7-b31b-c0d0824900d2",
+          "url": "/promo/strahovanie/nadyezhnoe-strakhovanie-vashey-kvartiry/"
+        },
+        {
+          "xml_id": "0a45934a-7cb2-4b31-a4f2-514231a89a7f",
+          "url": "/promo/avtovladelycam/poluchite-bonus-za-oformlenie-osago-5/"
+        },
+        {
+          "xml_id": "c553cc16-148a-4738-9c28-1656ca4eb53d",
+          "url": "/promo/strahovanie/vygodnoe-strakhovanie-ipoteki-6/"
+        },
+        {
+          "xml_id": "c6cb4b34-6270-4856-acde-927adfc2362f",
+          "url": "/promo/razvlecheniya/kino-i-videovselennye-v-odnoy-podpiske/"
+        },
+        {
+          "xml_id": "6160b8c8-411b-45f9-93c6-cbf781748bf6",
+          "url": "/promo/razvlecheniya/do-goda-podpiski-na-24tv-1/"
+        },
+        {
+          "xml_id": "16fbd964-7931-49ca-b70a-06fdbb43b019",
+          "url": "/promo/krasota-i-zdorovye/sekrety-krasoty/"
+        },
+        {
+          "xml_id": "a7394008-efc4-45a1-b817-68173c470e95",
+          "url": "/promo/yuvelirnye-izdeliya/podarok-dlya-osobennykh-momentov-2/"
+        },
+        {
+          "xml_id": "ea745c57-32bd-4b1a-8116-0136436994fe",
+          "url": "/promo/krasota-i-zdorovye/brendovye-tovary-odezhda-i-obuv-iz-ameriki-8/"
+        },
+        {
+          "xml_id": "9239596a-0fca-46f2-b7bf-9d0825e0cbb9",
+          "url": "/promo/yuvelirnye-izdeliya/modnye-yuvelirnye-ukrasheniya-4/"
+        },
+        {
+          "xml_id": "80e6a87f-9957-4736-8951-7f1c7494ab96",
+          "url": "/promo/dlya-ghivotnyh/s-zabotoy-o-svoikh-pitomtsakh-4/"
+        },
+        {
+          "xml_id": "6ea2c37a-6695-430c-9745-4d2b22ba7403",
+          "url": "/promo/odeghda-obuvy-aksessuary/vesyeloe-detstvo-s-20-v-kari-kids/"
+        },
+        {
+          "xml_id": "79decbcc-7c66-4833-8f59-6d05ba345d4e",
+          "url": "/promo/odeghda-obuvy-aksessuary/2-000-prichin-lyubit-kari/"
+        },
+        {
+          "xml_id": "5e8f5485-e8ba-4152-ac1f-499dc754bcd6",
+          "url": "/promo/cvety/tsvety-dlya-osobykh-momentov-s-fmart-by-flowwow-2/"
+        },
+        {
+          "xml_id": "f194ee87-ae41-41e7-8a8d-87d061b2dffd",
+          "url": "/promo/produkty-pitaniya/gotovaya-i-vkusnaya-eda-s-dostavkoy-1/"
+        },
+        {
+          "xml_id": "caba7499-8e2f-475c-9254-0121f38746a5",
+          "url": "/promo/produkty-pitaniya/khudeyte-legko-khudeyte-so-vkusom-1/"
+        },
+        {
+          "xml_id": "5a9daef6-9027-4eda-988c-f2e913e4477e",
+          "url": "/promo/razvlecheniya/unikalnyy-vid-na-istoricheskiy-tsentr-moskvy/"
+        },
+        {
+          "xml_id": "b910b0c9-e50e-4910-af26-c344f730d406",
+          "url": "/promo/razvlecheniya/bilety-so-skidkoy-na-detskie-shou-i-yelki-s-lyubimymi-geroyami-v-moskve/"
+        },
+        {
+          "xml_id": "c9c386db-d8ba-43d8-85ac-a77de998a65d",
+          "url": "/promo/razvlecheniya/emotsii-so-stseny-pryamo-v-serdtse/"
+        },
+        {
+          "xml_id": "2d23d32b-a4ea-418e-bfff-7f8ff052bce0",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-cherez-sbp-s-ispolzovaniem-universalnogo-qr-koda-v-respublike-buryatiya/"
+        },
+        {
+          "xml_id": "b9c5919d-597e-4df4-8a09-5b86d7d3d792",
+          "url": "/promo/dlya-detey/gotovimsya-k-zime/"
+        },
+        {
+          "xml_id": "73784a33-9ad7-4b08-8ef4-c2f4f1d5fba3",
+          "url": "/promo/avtovladelycam/pomoshch-v-raznykh-zhiznennykh-situatsiyakh-ot-evakuatsii-do-yuridicheskikh-uslug/"
+        },
+        {
+          "xml_id": "9e569769-689c-4ffa-ac6c-916fbfce15f1",
+          "url": "/promo/puteshestviya-i-otdyh/zagadochnaya-kareliya-keshbek-za-otdykh-v-tsarstve-lesov-i-ozyer-1/"
+        },
+        {
+          "xml_id": "b8748a43-3b10-40ca-baea-d984767b4d1d",
+          "url": "/promo/krasota-i-zdorovye/kachestvenno-novyy-uroven-ukhoda-za-vashey-kozhey-1/"
+        },
+        {
+          "xml_id": "e94ac68a-39f2-4e2f-a904-f87da81ec1a9",
+          "url": "/promo/dlya-doma-i-sada/dizayn-interera-dlya-vashego-doma-onlayn-po-vsey-rossii/"
+        },
+        {
+          "xml_id": "1c7c4fd8-c267-4790-9c82-e45992fdeaa2",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-seychas-otdykhayte-vygodno-s-komfortom-1/"
+        },
+        {
+          "xml_id": "6747a623-af1a-4215-8ac4-6f622b025532",
+          "url": "/promo/raznoe/deshyevyy-internet-za-granitsey-ot-rouming-net-s-sbp/"
+        },
+        {
+          "xml_id": "cb81e763-7ec6-4206-a278-2ba25d10532c",
+          "url": "/promo/puteshestviya-i-otdyh/prirodnyy-gedonizm-i-gastronomiya-v-dvukh-chasakh-ot-sankt-peterburga-1/"
+        },
+        {
+          "xml_id": "572f80af-f379-4276-ba98-8f6080fb671f",
+          "url": "/promo/puteshestviya-i-otdyh/otel-v-tsentre-klyuchevykh-lokatsiy-karelii/"
+        },
+        {
+          "xml_id": "eb66c584-29be-4321-955c-b75ba68164fd",
+          "url": "/promo/puteshestviya-i-otdyh/kurort-bez-viz-i-perelyetov-v-chase-ot-sankt-peterburga/"
+        },
+        {
+          "xml_id": "fe104eff-5efb-4583-9ba9-194df03a5f03",
+          "url": "/promo/odeghda-obuvy-aksessuary/pervyy-kupalnik-k-moryu-i-keshbek/"
+        },
+        {
+          "xml_id": "49574e6c-5af3-45bc-8f13-37b2bc57cd6c",
+          "url": "/promo/puteshestviya-i-otdyh/novogodnie-kanikuly-v-udmurtii/"
+        },
+        {
+          "xml_id": "a4f17387-237f-4a63-9bb2-cbeae3ba10ff",
+          "url": "/promo/puteshestviya-i-otdyh/znakomstvo-s-udmurtiey/"
+        },
+        {
+          "xml_id": "6fb8e24e-567e-4c02-93c3-74176ce86b91",
+          "url": "/promo/puteshestviya-i-otdyh/vlyubitsya-v-udmurtiyu/"
+        },
+        {
+          "xml_id": "4b7587be-f8f8-4a0e-9676-fa7d939a7f98",
+          "url": "/promo/puteshestviya-i-otdyh/udmurtiya-s-yuga-na-sever/"
+        },
+        {
+          "xml_id": "951e150c-66c4-4fed-b2c1-f4f36557e2c9",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-tury-oteli-kruizy-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "a28e4020-12b0-4a60-bce6-e2620d47eb7c",
+          "url": "/promo/puteshestviya-i-otdyh/severnyy-dzen-na-beregu-reki-svir-1/"
+        },
+        {
+          "xml_id": "ab5d0e5f-408b-4629-95b3-3fe3e6d84d3f",
+          "url": "/promo/strahovanie/poluchite-nalogovyy-vychet-bystro-i-legko-s-vygodoy-za-oplatu-cherez-sbp-2/"
+        },
+        {
+          "xml_id": "cae48dc2-cdca-4f12-b228-11d667ad67eb",
+          "url": "/promo/obuchenie-i-kursy/proydite-it-obuchenie-s-keshbekom/"
+        },
+        {
+          "xml_id": "dac9727d-3923-469b-b371-0892b4ede5f8",
+          "url": "/promo/transport/oplata-poezdok-v-ulyanovskoy-oblasti-s-vygodoy-cherez-mini-prilozhenie-mir-i-sbp-v-messendzhere-makh/"
+        },
+        {
+          "xml_id": "7b8d4b7a-0d48-42a5-b5d4-038523efd3a5",
+          "url": "/promo/raznoe/aksessuary-dlya-volos-i-gidrogelevye-plenki-dlya-smartfonov/"
+        },
+        {
+          "xml_id": "d19e73ed-0a13-47bf-b8df-e1b84828cdc7",
+          "url": "/promo/produkty-pitaniya/rybnye-delikatesy-ikra-i-moreprodukty-4/"
+        },
+        {
+          "xml_id": "0cfab95b-4f70-4b0c-9513-221c1e922383",
+          "url": "/promo/krasota-i-zdorovye/brendovaya-odezhda-i-tovari-dlya-zdorovya-iz-za-rubeja/"
+        },
+        {
+          "xml_id": "03df478e-8a99-499a-b63b-41becd34f4aa",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-10/"
+        },
+        {
+          "xml_id": "d6685045-9225-4c21-ab3a-a4844fee19d2",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-9/"
+        }
+      ]
+    },
+    {
+      "region": "Москва и МО",
+      "payment": "mir",
+      "total": 258,
+      "title": "Все акции по картам «Мир» в Москва и мо",
+      "source_path": "/api/moskva-i-mo/promo/filter-json",
+      "observed_at": "2026-12-03T12:07:53.927Z",
+      "pages": 22,
+      "items": [
+        {
+          "xml_id": "fe8f9fdc-831c-479f-bd69-2426347a4be9",
+          "url": "/promo/bytovaya-tehnika/vygodnyy-remont-vashey-tekhniki-4/"
+        },
+        {
+          "xml_id": "403d5f39-1d22-40b9-98d0-213dce5bbcb0",
+          "url": "/promo/internet-tv-svyazy/svyaz-bez-granits/"
+        },
+        {
+          "xml_id": "19921156-9fbf-4e9f-a7ed-2c7f11bace7f",
+          "url": "/promo/internet-tv-svyazy/rezervnyy-nomer-dlya-vashego-mobilnogo-navsegda/"
+        },
+        {
+          "xml_id": "ab63e54a-b851-4fd2-b38c-385ed198671e",
+          "url": "/promo/puteshestviya-i-otdyh/remeslennye-tury-po-udmurtii/"
+        },
+        {
+          "xml_id": "613d65e9-f333-4f2f-86af-cc87355ec4a9",
+          "url": "/promo/puteshestviya-i-otdyh/otel-chetyre-zvezdy-v-sankt-peterburge-2/"
+        },
+        {
+          "xml_id": "6d48c32e-76ca-44ee-819c-fb16c20a31ec",
+          "url": "/promo/avtovladelycam/samoe-to-dlya-avto-5/"
+        },
+        {
+          "xml_id": "312a6111-79b7-44ee-939c-2fee16c560d1",
+          "url": "/promo/dlya-detey/odezhda-dlya-aktivnoy-zhizni-1/"
+        },
+        {
+          "xml_id": "2d93d186-bd8b-4a55-8634-71d2812ced16",
+          "url": "/promo/puteshestviya-i-otdyh/avtorskie-ekskursii-ot-opytnykh-gidov-3/"
+        },
+        {
+          "xml_id": "4d488112-4862-4dc9-a892-48819476bd25",
+          "url": "/promo/transport/zakaz-transfera-lyubogo-klassa-so-skidkoy-1/"
+        },
+        {
+          "xml_id": "f5556289-c449-4cd7-a61f-64c1985ad29c",
+          "url": "/promo/razvlecheniya/znakomstvo-s-terrariumnymi-zhivotnymi-2/"
+        },
+        {
+          "xml_id": "cfe29cb2-0dcc-4ac6-af51-e61290c6cf9c",
+          "url": "/promo/transport/komfort-za-rubezhom-1/"
+        },
+        {
+          "xml_id": "42743d9b-677b-4606-bb55-b317996ad23c",
+          "url": "/promo/transport/ekonomte-na-bronirovanii-biznes-zalov-v-rossii-i-za-rubezhom-2/"
+        },
+        {
+          "xml_id": "8286320d-b79c-434c-ba40-66a9ff311f6d",
+          "url": "/promo/dlya-doma-i-sada/vsye-dlya-doma-s-vygodoy-5/"
+        },
+        {
+          "xml_id": "9227557e-c761-41df-b893-80a8f9e0e870",
+          "url": "/promo/yuvelirnye-izdeliya/serebryanye-ukrasheniya-dlya-vas-i-vashikh-blizkikh-1/"
+        },
+        {
+          "xml_id": "b98892ac-f160-421f-989a-c35431ca2aae",
+          "url": "/promo/transport/peremeshchaytes-s-komfortom-v-raznykh-stranakh-mira-3/"
+        },
+        {
+          "xml_id": "a3b5bce2-a2e5-4043-8ae4-eb856bf2a7e3",
+          "url": "/promo/cvety/darite-bolshe-emotsiy-i-poluchayte-vygodu/"
+        },
+        {
+          "xml_id": "1c99a30b-83e3-48b9-997c-e510f7bb41b8",
+          "url": "/promo/cvety/vyberite-podarok-mechty-4/"
+        },
+        {
+          "xml_id": "df8b4aa3-fbe9-460a-9206-f23af16212fc",
+          "url": "/promo/odeghda-obuvy-aksessuary/komfort-i-stil-s-pervykh-dney-1/"
+        },
+        {
+          "xml_id": "85bea842-3d53-4766-87e7-2b3b4380414e",
+          "url": "/promo/puteshestviya-i-otdyh/neobychnye-ekskursii-po-vsemu-miru-1/"
+        },
+        {
+          "xml_id": "5c0081dd-6c56-4fae-8474-de4d4f9ff070",
+          "url": "/promo/razvlecheniya/knizhnye-miry-v-odnoy-podpiske-2/"
+        },
+        {
+          "xml_id": "3a910d81-738e-482b-8ccf-a1c75b454f2a",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-9/"
+        },
+        {
+          "xml_id": "9263812b-e33f-4401-a1ec-1449f47a9d30",
+          "url": "/promo/odeghda-obuvy-aksessuary/zabota-o-vashem-komforte-i-stile-s-34-letney-istoriey-1/"
+        },
+        {
+          "xml_id": "14dfbe9c-c86e-44b6-9fc9-4e2b2911ee95",
+          "url": "/promo/krasota-i-zdorovye/proverte-zdorove-s-vygodoy/"
+        },
+        {
+          "xml_id": "7c6f9912-ef96-4610-8799-ee4bf2cd8536",
+          "url": "/promo/krasota-i-zdorovye/vsye-dlya-vashey-krasoty-2/"
+        },
+        {
+          "xml_id": "4e05bc24-bcb2-4dfe-a42b-1db9d25deed7",
+          "url": "/promo/krasota-i-zdorovye/davines-dlya-khoroshey-zhizni/"
+        },
+        {
+          "xml_id": "fbb9fb63-8430-4132-b0df-6dd5dd5448d9",
+          "url": "/promo/krasota-i-zdorovye/naturalnaya-kosmetika-i-parfyumeriya-iz-frantsii-11/"
+        },
+        {
+          "xml_id": "82903c18-61ea-4c71-add8-4563a07c139b",
+          "url": "/promo/puteshestviya-i-otdyh/puteshestvuyte-po-miru-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "b0fa81b3-2063-444b-a05c-282730a7cc1d",
+          "url": "/promo/dlya-detey/neogranichennyy-dostup-k-shkolnoy-programme-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "2cb11304-823e-4119-86bb-044866dba617",
+          "url": "/promo/obuchenie-i-kursy/istochnik-znaniy-dlya-rosta-v-professii-3/"
+        },
+        {
+          "xml_id": "fbbaf394-f43f-4026-9155-6d27c5aead88",
+          "url": "/promo/produkty-pitaniya/troynaya-vygoda-za-pokupki-v-fix-price-3/"
+        },
+        {
+          "xml_id": "a70c584c-f7e2-4060-80c7-08d14ff89867",
+          "url": "/promo/raznoe/razrabotayte-veb-sayt-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "76f4e03c-51b8-48fa-a308-70f28dd0b82b",
+          "url": "/promo/krasota-i-zdorovye/vashi-dukhi-nasha-skidka-2/"
+        },
+        {
+          "xml_id": "9c2ff140-6318-404d-a8c2-2206a8d72309",
+          "url": "/promo/krasota-i-zdorovye/krasivyy-start-v-m-kosmetik-1/"
+        },
+        {
+          "xml_id": "12efbc43-5751-4f6f-a9ff-70e6b19ad61d",
+          "url": "/promo/produkty-pitaniya/poluchayte-eshchye-bolshe-vygody-s-magnit-plyus-premium/"
+        },
+        {
+          "xml_id": "01bfd19e-160b-41ee-8c77-8740ec28395a",
+          "url": "/promo/produkty-pitaniya/pokupki-v-lente-s-vygodoy-po-shtrikhkodu-5/"
+        },
+        {
+          "xml_id": "b8db9229-d799-43dc-bc54-a7836398b08c",
+          "url": "/promo/puteshestviya-i-otdyh/otel-chetyre-zvezdy-v-sankt-peterburge-3/"
+        },
+        {
+          "xml_id": "eea08ee5-2401-481d-b025-ef59af65e408",
+          "url": "/promo/obuchenie-i-kursy/uchit-kitayskiy-legko-i-vygodno-3/"
+        },
+        {
+          "xml_id": "aeb214d1-e445-488e-bfa6-61a22ddb8e6d",
+          "url": "/promo/dlya-doma-i-sada/nadyezhnaya-pech-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "2bd5fe08-70f1-42ab-bf6a-d97a2e3fe419",
+          "url": "/promo/puteshestviya-i-otdyh/oteli-kvartiry-i-doma-dlya-puteshestvennikov-po-vsey-rossii-6/"
+        },
+        {
+          "xml_id": "d6904f96-24b1-4e5e-ab51-337de6ea90df",
+          "url": "/promo/produkty-pitaniya/kofe-ot-plantatsii-do-vashey-chashki/"
+        },
+        {
+          "xml_id": "3efbc2b9-4e78-4067-994c-638f7d6ef790",
+          "url": "/promo/puteshestviya-i-otdyh/oplachivayte-prokhod-na-podyemnikakh/"
+        },
+        {
+          "xml_id": "5779e91a-0050-4727-8b38-03ead4729b81",
+          "url": "/promo/cvety/bukety-i-podarki-dlya-lyubimykh-s-dostavkoy-3/"
+        },
+        {
+          "xml_id": "82bac56f-2215-4fee-a5ca-5867810efaf0",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-seychas-otdykhayte-s-komfortom-vygodno/"
+        },
+        {
+          "xml_id": "f1b09175-15af-4f0c-9f1f-05d3682547ef",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "5f2322f2-2630-4920-8a11-b80f458ce8da",
+          "url": "/promo/raznoe/poluchite-v-3-raza-bolshe-keshbeka-s-finpodushkoy/"
+        },
+        {
+          "xml_id": "a32ffbe0-fd7a-4958-909e-deb8674d70bf",
+          "url": "/promo/dlya-doma-i-sada/santekhnika-po-vygodnym-tsenam/"
+        },
+        {
+          "xml_id": "a27bfd7c-c9b9-4f12-bc95-94159b6f6cf4",
+          "url": "/promo/odeghda-obuvy-aksessuary/okunites-v-mir-krasoty/"
+        },
+        {
+          "xml_id": "03f1da01-d5f4-4f18-95c9-26455d3679e8",
+          "url": "/promo/puteshestviya-i-otdyh/zagadochnaya-kareliya-keshbek-za-otdykh-v-tsarstve-lesov-i-ozyer/"
+        },
+        {
+          "xml_id": "b5c1c71a-647a-4a86-817c-1d4e397216b5",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-8/"
+        },
+        {
+          "xml_id": "c7a09377-6730-4f7b-bc88-fff51faca13f",
+          "url": "/promo/raznoe/narisuyte-maket-vizitki-ili-listovki-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "755f8baa-122a-4979-a7f9-b67c9b528566",
+          "url": "/promo/internet-tv-svyazy/otkroyte-bolshe-s-librachat/"
+        },
+        {
+          "xml_id": "2d5a4da8-d132-4d63-baf4-5b2f5fd507e6",
+          "url": "/promo/puteshestviya-i-otdyh/nachnite-svoe-motoputeshestvie-v-2027/"
+        },
+        {
+          "xml_id": "2ad04833-e646-4918-ad94-119bab64833c",
+          "url": "/promo/krasota-i-zdorovye/s-zabotoy-o-samom-vazhnom/"
+        },
+        {
+          "xml_id": "2570269c-1952-4f68-8c8f-af42faf30142",
+          "url": "/promo/razvlecheniya/kontserty-i-shou-so-skidkoy/"
+        },
+        {
+          "xml_id": "8bbb4acc-f76c-4797-ae71-7e7823e91426",
+          "url": "/promo/razvlecheniya/shou-tsirka-chudes-so-skidkoy/"
+        },
+        {
+          "xml_id": "a8fb4851-934b-4295-8a06-d95b9ebe829b",
+          "url": "/promo/dlya-doma-i-sada/dizayn-interera-dlya-vashego-doma-onlayn-po-vsey-rossii-1/"
+        },
+        {
+          "xml_id": "c1d3a2d7-1b58-42e4-b17d-68d450bf6445",
+          "url": "/promo/raznoe/poruchite-zaboty-ob-oformlenii-vizy-professionalam/"
+        },
+        {
+          "xml_id": "da00f426-b96d-4f64-a656-f404aaff5875",
+          "url": "/promo/raznoe/vizovaya-podderzhka-na-vsekh-etapakh/"
+        },
+        {
+          "xml_id": "36ab2041-f103-406a-9c69-dcd6f4e6aad1",
+          "url": "/promo/puteshestviya-i-otdyh/zabroniruyte-otel-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "a365f12c-6b75-47cf-b4c2-365d4a3e3b2b",
+          "url": "/promo/puteshestviya-i-otdyh/otpusk-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "ca649984-1f34-41cf-b3d2-e8d102092a4b",
+          "url": "/promo/raznoe/deshyevyy-internet-za-granitsey-ot-rouming-net/"
+        },
+        {
+          "xml_id": "205456a8-7a54-41f6-a5b6-2ae5af4f3806",
+          "url": "/promo/puteshestviya-i-otdyh/prirodnyy-gedonizm-i-gastronomiya-v-dvukh-chasakh-ot-sankt-peterburga/"
+        },
+        {
+          "xml_id": "5ff7a1a9-f348-4235-b6c7-13fe1aaed99f",
+          "url": "/promo/puteshestviya-i-otdyh/otel-v-tsentre-klyuchevykh-lokatsiy-karelii-1/"
+        },
+        {
+          "xml_id": "fd8f9f46-0f5a-4b0e-b780-0d7db1f7e6ff",
+          "url": "/promo/puteshestviya-i-otdyh/kurort-bez-viz-i-perelyetov-v-chase-ot-sankt-peterburga-1/"
+        },
+        {
+          "xml_id": "a7701203-1926-4718-a888-e21bc934d506",
+          "url": "/promo/raznoe/doverte-zashchitu-vashikh-dannykh-pro32-1/"
+        },
+        {
+          "xml_id": "9df31e33-3314-4641-b4aa-474c908737e5",
+          "url": "/promo/raznoe/tsifrovaya-bezopasnost-vashikh-ustroystv-2/"
+        },
+        {
+          "xml_id": "458ee532-dbbe-4de8-bb4e-6170ba13c1ac",
+          "url": "/promo/bytovaya-tehnika/mir-innovatsiy-1/"
+        },
+        {
+          "xml_id": "4ae3abd1-15fe-4797-a4a7-41a12ed6cb78",
+          "url": "/promo/strahovanie/territoriya-spokoystviya/"
+        },
+        {
+          "xml_id": "52da0028-4745-42ad-bbbf-cbf9e181b579",
+          "url": "/promo/krasota-i-zdorovye/vremya-proverit-svoye-zdorove/"
+        },
+        {
+          "xml_id": "b4fb13a7-ceb9-4b5d-8e95-d63fe71b7451",
+          "url": "/promo/odeghda-obuvy-aksessuary/obnovlyaem-garderob-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "68792cd8-07ac-4606-8b48-20a72e67824a",
+          "url": "/promo/mir-supreme/broniruyte-seychas-otdykhayte-vygodno-s-komfortom/"
+        },
+        {
+          "xml_id": "df9b1d57-9d10-496e-a5bf-2ac41872fc8e",
+          "url": "/promo/puteshestviya-i-otdyh/otkryvat-krasotu-rossii-vmeste-s-cosmos/"
+        },
+        {
+          "xml_id": "13a34008-ea99-4d87-ae80-5c08877fdf76",
+          "url": "/promo/puteshestviya-i-otdyh/otkryvayte-mir-s-tutu-6/"
+        },
+        {
+          "xml_id": "6fc9e522-0e6d-4a65-a414-6ee9513e94cb",
+          "url": "/promo/dlya-detey/keshbek-na-poleznye-detskie-igrushki/"
+        },
+        {
+          "xml_id": "0d2fd699-bcf7-4488-9ffb-5ca42ca691e8",
+          "url": "/promo/avtovladelycam/oformite-ipotechnyy-strakhovoy-polis-v-pao-sberbank-s-vygodoy/"
+        },
+        {
+          "xml_id": "1355fc58-1ac0-4ce6-9f57-4f045301bd6c",
+          "url": "/promo/dlya-doma-i-sada/udobstvo-i-zdorovyy-son-2/"
+        },
+        {
+          "xml_id": "374ed849-0c69-4573-aaf3-f032149a5ae9",
+          "url": "/promo/razvlecheniya/tselyy-mir-razvlecheniy-v-odnoy-podpiske-1/"
+        },
+        {
+          "xml_id": "f896ba71-7402-4540-abfa-92005c8fc07a",
+          "url": "/promo/dlya-detey/mestopolozhenie-vashego-rebenka-na-karte/"
+        },
+        {
+          "xml_id": "53088555-1e35-43be-9b82-a2df0b7b8bd0",
+          "url": "/promo/avtovladelycam/bolshe-chem-prosto-osago-1/"
+        },
+        {
+          "xml_id": "22ab0bec-9286-4505-a409-b4f3fc75f418",
+          "url": "/promo/internet-tv-svyazy/mir-bez-rouminga-2/"
+        },
+        {
+          "xml_id": "46a74d11-25d6-42c2-ba12-d7cdb72f7310",
+          "url": "/promo/strahovanie/vygodnyy-start-2/"
+        },
+        {
+          "xml_id": "dfd2186e-6344-4afc-bc64-9c9844178953",
+          "url": "/promo/strahovanie/lyegkiy-start-v-budushchee-2/"
+        },
+        {
+          "xml_id": "a95d5755-6091-4f8d-b608-e58af91c241b",
+          "url": "/promo/puteshestviya-i-otdyh/vremya-planirovat-otdykh-mechty/"
+        },
+        {
+          "xml_id": "7ecc860b-64d1-47b7-a8a1-c6a4e807b208",
+          "url": "/promo/puteshestviya-i-otdyh/vremya-planirovat-otdykh-mechty-1/"
+        },
+        {
+          "xml_id": "29c7254b-04a4-40d5-9e5b-47f4b437aaf0",
+          "url": "/promo/puteshestviya-i-otdyh/vremya-planirovat-otdykh-mechty-2/"
+        },
+        {
+          "xml_id": "d07d1b4f-e805-49f2-aeda-79be00aa3836",
+          "url": "/promo/puteshestviya-i-otdyh/tury-v-bashkiriyu-i-drugie-regiony-rossii-s-keshbekom-2/"
+        },
+        {
+          "xml_id": "194e2084-9597-4e1c-b65e-f2bcec35959b",
+          "url": "/promo/internet-tv-svyazy/odna-esim-dlya-puteshestviy-po-vsemu-miru-2/"
+        },
+        {
+          "xml_id": "d0bad2b5-e087-4a60-9e21-07a617351d2f",
+          "url": "/promo/puteshestviya-i-otdyh/doverte-nam-vash-otpusk-1/"
+        },
+        {
+          "xml_id": "2d2e5afc-fe32-4504-89a2-92102393048d",
+          "url": "/promo/puteshestviya-i-otdyh/otdykh-s-vidom-na-izhevskiy-prud-s-vygodoy/"
+        },
+        {
+          "xml_id": "7693b481-83e3-4a2f-b2e0-bfe2d95698c5",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-78/"
+        },
+        {
+          "xml_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/"
+        },
+        {
+          "xml_id": "b89d4532-f8d0-4686-bc05-736c76b6fe6c",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-75/"
+        },
+        {
+          "xml_id": "5267c971-ee68-4710-8876-09e6af325a89",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-77/"
+        },
+        {
+          "xml_id": "cc6a03d5-2f87-4748-afd1-165e26eda61a",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-62/"
+        },
+        {
+          "xml_id": "ea8218a4-67cd-440e-b6af-889bb2c23a51",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-69/"
+        },
+        {
+          "xml_id": "2eefa2a6-5d82-4ef1-9896-7ad9224cd583",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-66/"
+        },
+        {
+          "xml_id": "c2a3469a-44d8-4125-91dd-038af8be25b4",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-65/"
+        },
+        {
+          "xml_id": "65ffa1ac-6a7b-422e-bae9-081ead2eac00",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-72/"
+        },
+        {
+          "xml_id": "795876e5-8fb4-45e2-98e1-799ce5bb9680",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-64/"
+        },
+        {
+          "xml_id": "7a99b518-8a10-4030-b280-f045013a165a",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-67/"
+        },
+        {
+          "xml_id": "efb9df90-32ed-4da5-b53d-af44561a7943",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-61/"
+        },
+        {
+          "xml_id": "67f85017-99cc-4cc2-a54d-2d71990002eb",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-oteli-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "9e1830af-cbc4-4ba3-b9df-576d34cef54c",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-63/"
+        },
+        {
+          "xml_id": "58e6e044-1adb-4ae8-bb77-f08e7d597ead",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-70/"
+        },
+        {
+          "xml_id": "5e89ad96-eca5-4dff-8568-2dbf526eb5db",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-74/"
+        },
+        {
+          "xml_id": "5637a4e2-6699-4071-8db1-939ad04b1c4c",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-73/"
+        },
+        {
+          "xml_id": "dacd26bb-fc1e-467a-8522-df501ebb986e",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-76/"
+        },
+        {
+          "xml_id": "4df73b93-c52a-459e-9e72-b84d9eff2776",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-71/"
+        },
+        {
+          "xml_id": "a7b7bf1c-4101-4dd8-9edd-1154df9b3209",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-68/"
+        },
+        {
+          "xml_id": "afd3b103-e3c0-4fbb-b90a-b03eb694d81b",
+          "url": "/promo/puteshestviya-i-otdyh/bronirovanie-oteley-dlya-vas-5/"
+        },
+        {
+          "xml_id": "595ec520-69a9-4059-82c4-c3e6405ab585",
+          "url": "/promo/mir-supreme/populyarnye-oteli-dlya-vas-2/"
+        },
+        {
+          "xml_id": "fc8e4a55-f212-41ff-832d-c349b464c0d7",
+          "url": "/promo/mir-supreme/razumnyy-sposob-planirovat-otdykh-3/"
+        },
+        {
+          "xml_id": "ce206f98-bae7-412b-88e9-b3eee02d6da6",
+          "url": "/promo/puteshestviya-i-otdyh/razumnyy-sposob-planirovat-puteshestvie-2/"
+        },
+        {
+          "xml_id": "41821db9-fd93-4ebb-83de-10da15b247bb",
+          "url": "/promo/puteshestviya-i-otdyh/otdykh-s-keshbekom-v-sirius-oteli/"
+        },
+        {
+          "xml_id": "da9d2adf-32b5-47d5-bbf4-bc789d69c27d",
+          "url": "/promo/puteshestviya-i-otdyh/sozvezdie-komfortnogo-otdykha-i-keshbeka-1/"
+        },
+        {
+          "xml_id": "c4d281ce-fa53-429d-9c5a-02acaab1e30c",
+          "url": "/promo/puteshestviya-i-otdyh/severnyy-dzen-na-beregu-reki-svir-2/"
+        },
+        {
+          "xml_id": "0a978595-3c70-4a67-9449-e8f457e84c4e",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-1/"
+        },
+        {
+          "xml_id": "d93f73a8-98de-40d1-a40a-7db92dc7d1a0",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-8/"
+        },
+        {
+          "xml_id": "4571e380-3253-4469-a831-2aacbc3b16b2",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-4/"
+        },
+        {
+          "xml_id": "988d0668-a4b6-4a5a-b0e3-a2602fdfe8fb",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-9/"
+        },
+        {
+          "xml_id": "a9ab9053-3d82-4b8e-99a2-2b8707a6365a",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-6/"
+        },
+        {
+          "xml_id": "20c32d75-959b-4f2d-a6d0-24a0485bd3bd",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-5/"
+        },
+        {
+          "xml_id": "fa584e67-2bee-445d-884d-088626e9ba43",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-10/"
+        },
+        {
+          "xml_id": "eeb6ed64-8e8a-4595-8b40-19b4281683eb",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-2/"
+        },
+        {
+          "xml_id": "6e07e448-5776-4617-b81b-e093a0d335b9",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-7/"
+        },
+        {
+          "xml_id": "1d13b445-bb9d-44df-b7a8-c221b8ac4813",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-ekzh-ryazanskoy-oblasti-1/"
+        },
+        {
+          "xml_id": "5293ff39-6717-4cae-ad44-53fbbf37efcc",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-edinoy-karte-peterburzhtsa-2/"
+        },
+        {
+          "xml_id": "7009c7e2-862b-4391-9636-0b003be53796",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-ekzh-krasnoyarskogo-kraya-1/"
+        },
+        {
+          "xml_id": "4643a30b-c992-4c0d-a01e-1e500cff1f0b",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-esk-uralochka-2/"
+        },
+        {
+          "xml_id": "afdde275-eb78-4c12-bac5-148369129685",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-sotsialnoy-karte-respubliki-mordoviya-1/"
+        },
+        {
+          "xml_id": "168ad828-6291-4073-ab64-0c97a613bc10",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-edinoy-karte-omska-i-omskoy-oblasti/"
+        },
+        {
+          "xml_id": "570cba70-3a58-43e0-a49f-7411cc0ed347",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-vologdy-1/"
+        },
+        {
+          "xml_id": "daacf46c-e6d5-4336-a943-6a766c8ca65c",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-chukotki-1/"
+        },
+        {
+          "xml_id": "613096ff-70b9-4583-8b70-92f70813cffb",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-respublika-kalmykiya-1/"
+        },
+        {
+          "xml_id": "ee78d9b7-1d79-4db8-8157-6369dbc25d95",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-respubliki-khakasiya-1/"
+        },
+        {
+          "xml_id": "02b53f3c-6834-491f-9c46-6924c2167956",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-kolymchanina-1/"
+        },
+        {
+          "xml_id": "e0676735-82a2-47c3-982c-a649c7a55a5d",
+          "url": "/promo/raznoe/poluchite-nalogovyy-vychet-bystro-i-legko-3/"
+        },
+        {
+          "xml_id": "15d8ca47-9941-416e-bc89-b9db4dfa41c2",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-khabarovskogo-kraya/"
+        },
+        {
+          "xml_id": "f35e663a-54ec-41b1-9811-423f421ca3b7",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-1/"
+        },
+        {
+          "xml_id": "41167cc5-0fe5-414d-8274-e604607dacea",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-ekzh-dnr/"
+        },
+        {
+          "xml_id": "4c8f5260-ffde-4256-b392-133aa9f12838",
+          "url": "/promo/dlya-doma-i-sada/poluchite-nalogovyy-vychet-bystro-i-legko-4/"
+        },
+        {
+          "xml_id": "5e02a609-f4b0-4af5-9a34-01ab4e14ba23",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-kurganskoy-oblasti/"
+        },
+        {
+          "xml_id": "6e318c49-012f-4506-992c-6e184bb0340b",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-yaroslavskoy-oblasti/"
+        },
+        {
+          "xml_id": "58e34b5d-18d9-4dce-bbc8-2c43d16c4a6b",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-amura/"
+        },
+        {
+          "xml_id": "03d2e038-24cf-4371-9492-eb676d7aacdc",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-nizhegorodskoy-oblasti/"
+        },
+        {
+          "xml_id": "53740802-711d-4f3d-be74-bacdb419f06c",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-yakutii/"
+        },
+        {
+          "xml_id": "8d7595c6-3b13-4914-bd56-5679c4eb8bd2",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-novosibirskoy-oblasti/"
+        },
+        {
+          "xml_id": "079322b9-44ee-45b0-bbcb-ff9016985d52",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-murmanskoy-oblasti/"
+        },
+        {
+          "xml_id": "0adee83a-9e75-45c3-a762-a0c8117cc479",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-sakhalinskoy-oblasti/"
+        },
+        {
+          "xml_id": "13607769-9397-4dec-9681-56bdbc38283e",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-alga-bashkortostan/"
+        },
+        {
+          "xml_id": "eed2da4f-3806-4aba-9972-a35eb286923d",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-kuzbassa/"
+        },
+        {
+          "xml_id": "2a7e0ed1-dc0d-4036-8d07-1058452a03ed",
+          "url": "/promo/mir-supreme/poluchite-nalogovyy-vychet-s-bolshey-vygodoy/"
+        },
+        {
+          "xml_id": "4fb22cba-8a74-4cd1-8ac6-d5d2f1e6df49",
+          "url": "/promo/dlya-doma-i-sada/oformite-nalogovyy-vychet-bystro-i-legko-2/"
+        },
+        {
+          "xml_id": "e2ce810a-fe52-4cd2-af53-56e68244e742",
+          "url": "/promo/mir-supreme/kompyuternye-i-professionalnye-kursy-s-vygodoy-5/"
+        },
+        {
+          "xml_id": "6ae37a7c-712c-4128-9303-8143a2c3913a",
+          "url": "/promo/bytovaya-tehnika/nadyezhnaya-podderzhka-komforta-v-vashem-dome/"
+        },
+        {
+          "xml_id": "60e41ace-3ce2-430a-810c-41647ce9ea85",
+          "url": "/promo/obuchenie-i-kursy/angliyskiy-s-vygodoy/"
+        },
+        {
+          "xml_id": "27887989-49e7-4843-9bbf-a2279d0c676a",
+          "url": "/promo/puteshestviya-i-otdyh/planiruyte-puteshestviya-proshche-i-udobnee-s-otello-2/"
+        },
+        {
+          "xml_id": "971a8bac-3755-4d73-83ca-426b66b440b6",
+          "url": "/promo/puteshestviya-i-otdyh/puteshestvuyte-s-otello/"
+        },
+        {
+          "xml_id": "c92b0077-75ee-422a-a929-21d35a61ec6d",
+          "url": "/promo/produkty-pitaniya/kofe-svezhey-obzharki-4/"
+        },
+        {
+          "xml_id": "fbf53897-edc2-4336-b9e8-f94371accc35",
+          "url": "/promo/mir-supreme/premialnye-poezdki-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "0fa439c3-8c15-44ee-9177-9cdb837f4317",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-3/"
+        },
+        {
+          "xml_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+          "url": "/promo/mir-supreme/mir-vpechatleniy-2/"
+        },
+        {
+          "xml_id": "168b9846-de60-4734-873e-96528f3c5eb2",
+          "url": "/promo/odeghda-obuvy-aksessuary/novyy-sezon-novye-plany-neizmennyy-stil/"
+        },
+        {
+          "xml_id": "f1136327-a381-438b-b4ee-406116bbb2a0",
+          "url": "/promo/odeghda-obuvy-aksessuary/mgnovenie-mezhdu-tishinoy-i-dvizheniem/"
+        },
+        {
+          "xml_id": "8d431c94-457a-440d-9611-a0917afa1d6f",
+          "url": "/promo/odeghda-obuvy-aksessuary/lakonichnyy-stil-s-askent/"
+        },
+        {
+          "xml_id": "10681604-831b-4cc6-b186-54c08cdc62ab",
+          "url": "/promo/odeghda-obuvy-aksessuary/udobstvo-v-kazhdom-prikosnovenii/"
+        },
+        {
+          "xml_id": "4d467761-bf7e-4dc4-862b-59a8b2317945",
+          "url": "/promo/krasota-i-zdorovye/produkty-dlya-krasoty-i-zdorovya-s-vygodoy/"
+        },
+        {
+          "xml_id": "23a185db-9dba-4959-849d-9cde3d36bb34",
+          "url": "/promo/strahovanie/raznoobrazie-strakhovykh-uslug-2/"
+        },
+        {
+          "xml_id": "feb9984a-ef44-47ab-956c-87e31002a6c5",
+          "url": "/promo/dlya-doma-i-sada/vash-matras-vashi-novye-vozmozhnosti/"
+        },
+        {
+          "xml_id": "3a916121-35a6-4cdd-a642-d1723f0bff63",
+          "url": "/promo/puteshestviya-i-otdyh/pogruzites-v-istoriyu-i-kulturu-narodov-samarskoy-oblasti/"
+        },
+        {
+          "xml_id": "71178b20-fe81-4514-a34a-ffce99c6efd9",
+          "url": "/promo/produkty-pitaniya/zakaz-tovarov-v-globus-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "ec4b95bb-a969-4e31-88e7-c834b205add2",
+          "url": "/promo/produkty-pitaniya/zakaz-edy-iz-restoranov-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "156eb57f-9830-445d-a45f-3df0b9807911",
+          "url": "/promo/internet-tv-svyazy/data-tarif-allo-inkognito-300-gb-na-10-vygodnee/"
+        },
+        {
+          "xml_id": "0a7e97a2-c2c7-4e55-b913-6add416db90b",
+          "url": "/promo/internet-tv-svyazy/tarify-mobilnoy-svyazi-i-virtualnoy-ats-so-skidkoy/"
+        },
+        {
+          "xml_id": "f2e53a28-37cc-402a-84d8-42ca1f9bcfad",
+          "url": "/promo/puteshestviya-i-otdyh/nadyezhnaya-zashchita-samogo-tsennogo-3/"
+        },
+        {
+          "xml_id": "37467721-c2dd-45c7-b31b-c0d0824900d2",
+          "url": "/promo/strahovanie/nadyezhnoe-strakhovanie-vashey-kvartiry/"
+        },
+        {
+          "xml_id": "0140c588-70df-4f00-ad65-3c81dbde28a9",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-samarskoy-oblasti/"
+        },
+        {
+          "xml_id": "46487fbb-6498-4ee2-8655-6f043d40286b",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-chukotki/"
+        },
+        {
+          "xml_id": "64ee7fe2-7345-43f0-8b21-1ceb31a4a970",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-vologdy/"
+        },
+        {
+          "xml_id": "b87b08b7-7a9e-419c-908d-ba3cdeff45b0",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-kolymchanina/"
+        },
+        {
+          "xml_id": "48361362-15ae-4330-aa77-f61e5d448335",
+          "url": "/promo/raznoe/napechatayte-vizitki-ili-listovki-s-vygodoy/"
+        },
+        {
+          "xml_id": "a43e31e3-9316-4ef6-9211-c0b30b2a6f3f",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-sotsialnoy-elektronnoy-kartoy-respubliki-mordoviya/"
+        },
+        {
+          "xml_id": "0933f049-f628-4399-9714-1ae5b5f86975",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-nizhegorodskoy-oblasti/"
+        },
+        {
+          "xml_id": "31539ce0-1563-44e0-bbbc-1678a0592bd5",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-kurganskoy-oblasti/"
+        },
+        {
+          "xml_id": "4a1eb3ec-7b3a-4c9d-9242-c4df5980d3c9",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-novosibirskoy-oblasti/"
+        },
+        {
+          "xml_id": "7fcf7ee5-96c4-4f4b-9a12-55fd89ad329e",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-respubliki-kalmykiya/"
+        },
+        {
+          "xml_id": "81f41e97-20ba-4561-99e4-f72321642dec",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-yamala-moroshka/"
+        },
+        {
+          "xml_id": "6143324c-aa6e-428f-a553-e2840991a8f7",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-khabarovskogo-kraya/"
+        },
+        {
+          "xml_id": "194517f0-dca1-4b45-9951-714b00c34135",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-sotsialnoy-kartoy-amurskoy-oblasti/"
+        },
+        {
+          "xml_id": "ad85c74a-f72b-4546-8a2a-fb8d096b535b",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-ryazanskoy-oblasti/"
+        },
+        {
+          "xml_id": "675f7524-4fce-475c-b959-9f5634b299f6",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-kartoy-sakhalintsa/"
+        },
+        {
+          "xml_id": "d615d6df-bf40-413f-98df-7dfeec1428aa",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-orenburzhtsa/"
+        },
+        {
+          "xml_id": "1216dbac-1dc1-4d47-81bc-03f882f62076",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-yakutii/"
+        },
+        {
+          "xml_id": "73e55995-ca8a-416e-8700-534597c5f55b",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-murmanskoy-oblasti/"
+        },
+        {
+          "xml_id": "b67df1df-82b2-45e5-871f-a7cb02074f88",
+          "url": "/promo/dlya-doma-i-sada/keshbek-10-na-ves-mir-matrasov/"
+        },
+        {
+          "xml_id": "672a3893-0272-4e6d-ae0c-d4b09fdbefbc",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-yaroslavskoy-oblasti/"
+        },
+        {
+          "xml_id": "f7499fd9-5ff0-4ac9-afb3-335dfa952189",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-uralochka/"
+        },
+        {
+          "xml_id": "95b56450-812f-4cea-8dc0-4a9e5b6d876a",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-krasnoyarskogo-kraya/"
+        },
+        {
+          "xml_id": "f8149fa7-f3d6-40f3-81a5-3d71d5fd93d8",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-respubliki-khakasiya/"
+        },
+        {
+          "xml_id": "f6d70fb5-3dc9-43f8-be69-3b81ae8c4f2d",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-alga-bashkortostan/"
+        },
+        {
+          "xml_id": "27622c47-7308-498a-bcb3-804cf6e3952f",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-kartoy-peterburzhtsa-i-kartoy-serebryanyy-vozrast-1/"
+        },
+        {
+          "xml_id": "067bb0b3-a4a5-4073-b8f5-ad99486e2dda",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-kartoy-omska/"
+        },
+        {
+          "xml_id": "1bcb354c-f15e-4926-a23a-50747bfc3289",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-kuzbassa/"
+        },
+        {
+          "xml_id": "afba7490-23b3-4f4d-9a6b-f5d0f6516a31",
+          "url": "/promo/avtovladelycam/oformite-kasko-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "0a45934a-7cb2-4b31-a4f2-514231a89a7f",
+          "url": "/promo/avtovladelycam/poluchite-bonus-za-oformlenie-osago-5/"
+        },
+        {
+          "xml_id": "c553cc16-148a-4738-9c28-1656ca4eb53d",
+          "url": "/promo/strahovanie/vygodnoe-strakhovanie-ipoteki-6/"
+        },
+        {
+          "xml_id": "c6cb4b34-6270-4856-acde-927adfc2362f",
+          "url": "/promo/razvlecheniya/kino-i-videovselennye-v-odnoy-podpiske/"
+        },
+        {
+          "xml_id": "ca65a04d-be9d-401a-b904-9d23f880fff7",
+          "url": "/promo/mir-supreme/bezopasnost-dlya-vas-i-vashey-semi-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "bf43fad0-a110-46a6-b996-10c886d4dd37",
+          "url": "/promo/mir-supreme/yarkie-syurprizy-dlya-vas-4/"
+        },
+        {
+          "xml_id": "3cf7a3af-8f7d-404c-9d95-e1d22cd80f64",
+          "url": "/promo/produkty-pitaniya/s-kartoy-mir-v-magnit-dostavke-vygodnee-2/"
+        },
+        {
+          "xml_id": "6160b8c8-411b-45f9-93c6-cbf781748bf6",
+          "url": "/promo/razvlecheniya/do-goda-podpiski-na-24tv-1/"
+        },
+        {
+          "xml_id": "77340e3d-6a33-48d9-b78d-2b5f3f5e094a",
+          "url": "/promo/puteshestviya-i-otdyh/bolshoy-vybor-oteley-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "3242d3d4-24f3-4040-be0c-5cba63e733d9",
+          "url": "/promo/krasota-i-zdorovye/krasota-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "16fbd964-7931-49ca-b70a-06fdbb43b019",
+          "url": "/promo/krasota-i-zdorovye/sekrety-krasoty/"
+        },
+        {
+          "xml_id": "a7394008-efc4-45a1-b817-68173c470e95",
+          "url": "/promo/yuvelirnye-izdeliya/podarok-dlya-osobennykh-momentov-2/"
+        },
+        {
+          "xml_id": "ea745c57-32bd-4b1a-8116-0136436994fe",
+          "url": "/promo/krasota-i-zdorovye/brendovye-tovary-odezhda-i-obuv-iz-ameriki-8/"
+        },
+        {
+          "xml_id": "9239596a-0fca-46f2-b7bf-9d0825e0cbb9",
+          "url": "/promo/yuvelirnye-izdeliya/modnye-yuvelirnye-ukrasheniya-4/"
+        },
+        {
+          "xml_id": "a2d34a68-9763-40c0-b5f3-e3ced7cc52ef",
+          "url": "/promo/krasota-i-zdorovye/tovary-iz-mira-krasoty-so-skidkoy/"
+        },
+        {
+          "xml_id": "80e6a87f-9957-4736-8951-7f1c7494ab96",
+          "url": "/promo/dlya-ghivotnyh/s-zabotoy-o-svoikh-pitomtsakh-4/"
+        },
+        {
+          "xml_id": "6ea2c37a-6695-430c-9745-4d2b22ba7403",
+          "url": "/promo/odeghda-obuvy-aksessuary/vesyeloe-detstvo-s-20-v-kari-kids/"
+        },
+        {
+          "xml_id": "79decbcc-7c66-4833-8f59-6d05ba345d4e",
+          "url": "/promo/odeghda-obuvy-aksessuary/2-000-prichin-lyubit-kari/"
+        },
+        {
+          "xml_id": "5e8f5485-e8ba-4152-ac1f-499dc754bcd6",
+          "url": "/promo/cvety/tsvety-dlya-osobykh-momentov-s-fmart-by-flowwow-2/"
+        },
+        {
+          "xml_id": "f7a995bb-7ee9-41bf-9bd3-5bcfbef13dcb",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-po-karte-mir-na-territorii-zaporozhskoy-oblasti/"
+        },
+        {
+          "xml_id": "3de52d95-9c21-4a64-b2fe-a47182a277e6",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-po-karte-mir-na-territorii-respubliki-komi/"
+        },
+        {
+          "xml_id": "37b9df72-e53a-44be-b70b-ec79cb3af45e",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-4/"
+        },
+        {
+          "xml_id": "04840fc3-35f4-49f7-ae3e-82aeb8e828d4",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-2/"
+        },
+        {
+          "xml_id": "d660fa25-8b62-4611-aac1-2b961dd2d85d",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-5/"
+        },
+        {
+          "xml_id": "08f7baa7-5f05-4e10-ac56-f033d40c7252",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-7/"
+        },
+        {
+          "xml_id": "7a133f9a-c133-4954-94a9-1f0e809f7285",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-3/"
+        },
+        {
+          "xml_id": "db3f425a-1ca1-4b49-abf1-f383db831f99",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir/"
+        },
+        {
+          "xml_id": "5e4fe351-62da-4a4e-9ac4-86b1632604ac",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-6/"
+        },
+        {
+          "xml_id": "f802b708-9096-4058-8c09-65a1682944f4",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-1/"
+        },
+        {
+          "xml_id": "b770974c-2c54-4480-8b96-d546945223f4",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra/"
+        },
+        {
+          "xml_id": "8d6c9bce-35e9-4b2f-8303-5aeffcaa6cf1",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-po-karte-mir-na-territorii-rostovskoy-oblasti-1/"
+        },
+        {
+          "xml_id": "0f528588-69d7-490b-8084-0eeac49e5898",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-3/"
+        },
+        {
+          "xml_id": "63ac32f4-3b5e-4cb1-a865-65c1dcc7eae6",
+          "url": "/promo/transport/oplata-biletov-i-abonementov-na-prigorodnye-poezda-kartoy-mir-s-vygodoy/"
+        },
+        {
+          "xml_id": "4075d039-238e-4bf0-b4a2-16301ab88b57",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-7/"
+        },
+        {
+          "xml_id": "729fb549-ff1b-46eb-aff0-8d5e50a9d5fb",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-6/"
+        },
+        {
+          "xml_id": "5e30bca0-987c-47c4-a990-7639fc2a6aed",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-5/"
+        },
+        {
+          "xml_id": "ac96aa1c-0dd9-44d2-a983-08c68dea44c0",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-4/"
+        },
+        {
+          "xml_id": "876f6f3e-632b-4001-8920-6e5f56f614e8",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-2/"
+        },
+        {
+          "xml_id": "d102383a-1892-49ac-ab4f-a438caf8cf4d",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-1/"
+        },
+        {
+          "xml_id": "f194ee87-ae41-41e7-8a8d-87d061b2dffd",
+          "url": "/promo/produkty-pitaniya/gotovaya-i-vkusnaya-eda-s-dostavkoy-1/"
+        },
+        {
+          "xml_id": "caba7499-8e2f-475c-9254-0121f38746a5",
+          "url": "/promo/produkty-pitaniya/khudeyte-legko-khudeyte-so-vkusom-1/"
+        },
+        {
+          "xml_id": "8168d854-eae4-4708-a566-319477e308ae",
+          "url": "/promo/produkty-pitaniya/russkie-pirogi-s-shchedroy-vygodoy/"
+        },
+        {
+          "xml_id": "dfb41b24-2700-4f9a-82ca-cde29eb41f95",
+          "url": "/promo/produkty-pitaniya/pirog-myasnoy-pir-1-kg-zaboty-v-podarok/"
+        },
+        {
+          "xml_id": "b697125b-3c82-4f79-8ec0-60ff6643887d",
+          "url": "/promo/obuchenie-i-kursy/innovatsionnye-tekhnologii-obucheniya-1/"
+        },
+        {
+          "xml_id": "5a9daef6-9027-4eda-988c-f2e913e4477e",
+          "url": "/promo/razvlecheniya/unikalnyy-vid-na-istoricheskiy-tsentr-moskvy/"
+        },
+        {
+          "xml_id": "c6ba492a-bc2b-4bac-a280-768f7ad2b988",
+          "url": "/promo/raznoe/tovary-dlya-ukhoda-za-volosami-s-vygodoy/"
+        },
+        {
+          "xml_id": "b910b0c9-e50e-4910-af26-c344f730d406",
+          "url": "/promo/razvlecheniya/bilety-so-skidkoy-na-detskie-shou-i-yelki-s-lyubimymi-geroyami-v-moskve/"
+        },
+        {
+          "xml_id": "c9c386db-d8ba-43d8-85ac-a77de998a65d",
+          "url": "/promo/razvlecheniya/emotsii-so-stseny-pryamo-v-serdtse/"
+        },
+        {
+          "xml_id": "d325690f-7bf2-476c-a397-b7adef0bbbc1",
+          "url": "/promo/mir-supreme/mir-supreme-eksklyuzivnyy-partnyer-gum-katka-na-krasnoy-ploshchadi/"
+        },
+        {
+          "xml_id": "3b953009-71f6-4ba9-ae2a-121336e96dd7",
+          "url": "/promo/dlya-doma-i-sada/vygoda-za-oplatu-po-karte-mir-v-chistoy-veshchi/"
+        },
+        {
+          "xml_id": "7253b4b1-9033-4973-8326-a6526cc68624",
+          "url": "/promo/krasota-i-zdorovye/100-uverennosti-s-novoy-ulybkoy-2/"
+        },
+        {
+          "xml_id": "5229d095-230d-4676-a376-bc5d48118c81",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-s-umom-otdykhayte-s-udovolstviem/"
+        },
+        {
+          "xml_id": "0cfab95b-4f70-4b0c-9513-221c1e922383",
+          "url": "/promo/krasota-i-zdorovye/brendovaya-odezhda-i-tovari-dlya-zdorovya-iz-za-rubeja/"
+        },
+        {
+          "xml_id": "d6685045-9225-4c21-ab3a-a4844fee19d2",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-9/"
+        },
+        {
+          "xml_id": "03df478e-8a99-499a-b63b-41becd34f4aa",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-10/"
+        }
+      ]
+    },
+    {
+      "region": "Санкт-Петербург и ЛО",
+      "payment": "mir",
+      "total": 250,
+      "title": "Все акции по картам «Мир» в Санкт-Петербург и ло",
+      "source_path": "/api/sankt-peterburg-i-lo/promo/filter-json",
+      "observed_at": "2026-12-03T12:09:04.488Z",
+      "pages": 21,
+      "items": [
+        {
+          "xml_id": "fe8f9fdc-831c-479f-bd69-2426347a4be9",
+          "url": "/promo/bytovaya-tehnika/vygodnyy-remont-vashey-tekhniki-4/"
+        },
+        {
+          "xml_id": "403d5f39-1d22-40b9-98d0-213dce5bbcb0",
+          "url": "/promo/internet-tv-svyazy/svyaz-bez-granits/"
+        },
+        {
+          "xml_id": "19921156-9fbf-4e9f-a7ed-2c7f11bace7f",
+          "url": "/promo/internet-tv-svyazy/rezervnyy-nomer-dlya-vashego-mobilnogo-navsegda/"
+        },
+        {
+          "xml_id": "ab63e54a-b851-4fd2-b38c-385ed198671e",
+          "url": "/promo/puteshestviya-i-otdyh/remeslennye-tury-po-udmurtii/"
+        },
+        {
+          "xml_id": "613d65e9-f333-4f2f-86af-cc87355ec4a9",
+          "url": "/promo/puteshestviya-i-otdyh/otel-chetyre-zvezdy-v-sankt-peterburge-2/"
+        },
+        {
+          "xml_id": "6d48c32e-76ca-44ee-819c-fb16c20a31ec",
+          "url": "/promo/avtovladelycam/samoe-to-dlya-avto-5/"
+        },
+        {
+          "xml_id": "312a6111-79b7-44ee-939c-2fee16c560d1",
+          "url": "/promo/dlya-detey/odezhda-dlya-aktivnoy-zhizni-1/"
+        },
+        {
+          "xml_id": "2d93d186-bd8b-4a55-8634-71d2812ced16",
+          "url": "/promo/puteshestviya-i-otdyh/avtorskie-ekskursii-ot-opytnykh-gidov-3/"
+        },
+        {
+          "xml_id": "4d488112-4862-4dc9-a892-48819476bd25",
+          "url": "/promo/transport/zakaz-transfera-lyubogo-klassa-so-skidkoy-1/"
+        },
+        {
+          "xml_id": "f5556289-c449-4cd7-a61f-64c1985ad29c",
+          "url": "/promo/razvlecheniya/znakomstvo-s-terrariumnymi-zhivotnymi-2/"
+        },
+        {
+          "xml_id": "cfe29cb2-0dcc-4ac6-af51-e61290c6cf9c",
+          "url": "/promo/transport/komfort-za-rubezhom-1/"
+        },
+        {
+          "xml_id": "42743d9b-677b-4606-bb55-b317996ad23c",
+          "url": "/promo/transport/ekonomte-na-bronirovanii-biznes-zalov-v-rossii-i-za-rubezhom-2/"
+        },
+        {
+          "xml_id": "8286320d-b79c-434c-ba40-66a9ff311f6d",
+          "url": "/promo/dlya-doma-i-sada/vsye-dlya-doma-s-vygodoy-5/"
+        },
+        {
+          "xml_id": "9227557e-c761-41df-b893-80a8f9e0e870",
+          "url": "/promo/yuvelirnye-izdeliya/serebryanye-ukrasheniya-dlya-vas-i-vashikh-blizkikh-1/"
+        },
+        {
+          "xml_id": "b98892ac-f160-421f-989a-c35431ca2aae",
+          "url": "/promo/transport/peremeshchaytes-s-komfortom-v-raznykh-stranakh-mira-3/"
+        },
+        {
+          "xml_id": "a3b5bce2-a2e5-4043-8ae4-eb856bf2a7e3",
+          "url": "/promo/cvety/darite-bolshe-emotsiy-i-poluchayte-vygodu/"
+        },
+        {
+          "xml_id": "1c99a30b-83e3-48b9-997c-e510f7bb41b8",
+          "url": "/promo/cvety/vyberite-podarok-mechty-4/"
+        },
+        {
+          "xml_id": "df8b4aa3-fbe9-460a-9206-f23af16212fc",
+          "url": "/promo/odeghda-obuvy-aksessuary/komfort-i-stil-s-pervykh-dney-1/"
+        },
+        {
+          "xml_id": "85bea842-3d53-4766-87e7-2b3b4380414e",
+          "url": "/promo/puteshestviya-i-otdyh/neobychnye-ekskursii-po-vsemu-miru-1/"
+        },
+        {
+          "xml_id": "5c0081dd-6c56-4fae-8474-de4d4f9ff070",
+          "url": "/promo/razvlecheniya/knizhnye-miry-v-odnoy-podpiske-2/"
+        },
+        {
+          "xml_id": "3a910d81-738e-482b-8ccf-a1c75b454f2a",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-9/"
+        },
+        {
+          "xml_id": "9263812b-e33f-4401-a1ec-1449f47a9d30",
+          "url": "/promo/odeghda-obuvy-aksessuary/zabota-o-vashem-komforte-i-stile-s-34-letney-istoriey-1/"
+        },
+        {
+          "xml_id": "14dfbe9c-c86e-44b6-9fc9-4e2b2911ee95",
+          "url": "/promo/krasota-i-zdorovye/proverte-zdorove-s-vygodoy/"
+        },
+        {
+          "xml_id": "7c6f9912-ef96-4610-8799-ee4bf2cd8536",
+          "url": "/promo/krasota-i-zdorovye/vsye-dlya-vashey-krasoty-2/"
+        },
+        {
+          "xml_id": "4e05bc24-bcb2-4dfe-a42b-1db9d25deed7",
+          "url": "/promo/krasota-i-zdorovye/davines-dlya-khoroshey-zhizni/"
+        },
+        {
+          "xml_id": "fbb9fb63-8430-4132-b0df-6dd5dd5448d9",
+          "url": "/promo/krasota-i-zdorovye/naturalnaya-kosmetika-i-parfyumeriya-iz-frantsii-11/"
+        },
+        {
+          "xml_id": "82903c18-61ea-4c71-add8-4563a07c139b",
+          "url": "/promo/puteshestviya-i-otdyh/puteshestvuyte-po-miru-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "b0fa81b3-2063-444b-a05c-282730a7cc1d",
+          "url": "/promo/dlya-detey/neogranichennyy-dostup-k-shkolnoy-programme-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "2cb11304-823e-4119-86bb-044866dba617",
+          "url": "/promo/obuchenie-i-kursy/istochnik-znaniy-dlya-rosta-v-professii-3/"
+        },
+        {
+          "xml_id": "fbbaf394-f43f-4026-9155-6d27c5aead88",
+          "url": "/promo/produkty-pitaniya/troynaya-vygoda-za-pokupki-v-fix-price-3/"
+        },
+        {
+          "xml_id": "a70c584c-f7e2-4060-80c7-08d14ff89867",
+          "url": "/promo/raznoe/razrabotayte-veb-sayt-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "76f4e03c-51b8-48fa-a308-70f28dd0b82b",
+          "url": "/promo/krasota-i-zdorovye/vashi-dukhi-nasha-skidka-2/"
+        },
+        {
+          "xml_id": "9c2ff140-6318-404d-a8c2-2206a8d72309",
+          "url": "/promo/krasota-i-zdorovye/krasivyy-start-v-m-kosmetik-1/"
+        },
+        {
+          "xml_id": "12efbc43-5751-4f6f-a9ff-70e6b19ad61d",
+          "url": "/promo/produkty-pitaniya/poluchayte-eshchye-bolshe-vygody-s-magnit-plyus-premium/"
+        },
+        {
+          "xml_id": "01bfd19e-160b-41ee-8c77-8740ec28395a",
+          "url": "/promo/produkty-pitaniya/pokupki-v-lente-s-vygodoy-po-shtrikhkodu-5/"
+        },
+        {
+          "xml_id": "b8db9229-d799-43dc-bc54-a7836398b08c",
+          "url": "/promo/puteshestviya-i-otdyh/otel-chetyre-zvezdy-v-sankt-peterburge-3/"
+        },
+        {
+          "xml_id": "eea08ee5-2401-481d-b025-ef59af65e408",
+          "url": "/promo/obuchenie-i-kursy/uchit-kitayskiy-legko-i-vygodno-3/"
+        },
+        {
+          "xml_id": "aeb214d1-e445-488e-bfa6-61a22ddb8e6d",
+          "url": "/promo/dlya-doma-i-sada/nadyezhnaya-pech-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "2bd5fe08-70f1-42ab-bf6a-d97a2e3fe419",
+          "url": "/promo/puteshestviya-i-otdyh/oteli-kvartiry-i-doma-dlya-puteshestvennikov-po-vsey-rossii-6/"
+        },
+        {
+          "xml_id": "d6904f96-24b1-4e5e-ab51-337de6ea90df",
+          "url": "/promo/produkty-pitaniya/kofe-ot-plantatsii-do-vashey-chashki/"
+        },
+        {
+          "xml_id": "3efbc2b9-4e78-4067-994c-638f7d6ef790",
+          "url": "/promo/puteshestviya-i-otdyh/oplachivayte-prokhod-na-podyemnikakh/"
+        },
+        {
+          "xml_id": "5779e91a-0050-4727-8b38-03ead4729b81",
+          "url": "/promo/cvety/bukety-i-podarki-dlya-lyubimykh-s-dostavkoy-3/"
+        },
+        {
+          "xml_id": "82bac56f-2215-4fee-a5ca-5867810efaf0",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-seychas-otdykhayte-s-komfortom-vygodno/"
+        },
+        {
+          "xml_id": "f1b09175-15af-4f0c-9f1f-05d3682547ef",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "5f2322f2-2630-4920-8a11-b80f458ce8da",
+          "url": "/promo/raznoe/poluchite-v-3-raza-bolshe-keshbeka-s-finpodushkoy/"
+        },
+        {
+          "xml_id": "a32ffbe0-fd7a-4958-909e-deb8674d70bf",
+          "url": "/promo/dlya-doma-i-sada/santekhnika-po-vygodnym-tsenam/"
+        },
+        {
+          "xml_id": "a27bfd7c-c9b9-4f12-bc95-94159b6f6cf4",
+          "url": "/promo/odeghda-obuvy-aksessuary/okunites-v-mir-krasoty/"
+        },
+        {
+          "xml_id": "03f1da01-d5f4-4f18-95c9-26455d3679e8",
+          "url": "/promo/puteshestviya-i-otdyh/zagadochnaya-kareliya-keshbek-za-otdykh-v-tsarstve-lesov-i-ozyer/"
+        },
+        {
+          "xml_id": "b5c1c71a-647a-4a86-817c-1d4e397216b5",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-8/"
+        },
+        {
+          "xml_id": "c7a09377-6730-4f7b-bc88-fff51faca13f",
+          "url": "/promo/raznoe/narisuyte-maket-vizitki-ili-listovki-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "755f8baa-122a-4979-a7f9-b67c9b528566",
+          "url": "/promo/internet-tv-svyazy/otkroyte-bolshe-s-librachat/"
+        },
+        {
+          "xml_id": "2d5a4da8-d132-4d63-baf4-5b2f5fd507e6",
+          "url": "/promo/puteshestviya-i-otdyh/nachnite-svoe-motoputeshestvie-v-2027/"
+        },
+        {
+          "xml_id": "2ad04833-e646-4918-ad94-119bab64833c",
+          "url": "/promo/krasota-i-zdorovye/s-zabotoy-o-samom-vazhnom/"
+        },
+        {
+          "xml_id": "2570269c-1952-4f68-8c8f-af42faf30142",
+          "url": "/promo/razvlecheniya/kontserty-i-shou-so-skidkoy/"
+        },
+        {
+          "xml_id": "8bbb4acc-f76c-4797-ae71-7e7823e91426",
+          "url": "/promo/razvlecheniya/shou-tsirka-chudes-so-skidkoy/"
+        },
+        {
+          "xml_id": "a8fb4851-934b-4295-8a06-d95b9ebe829b",
+          "url": "/promo/dlya-doma-i-sada/dizayn-interera-dlya-vashego-doma-onlayn-po-vsey-rossii-1/"
+        },
+        {
+          "xml_id": "c1d3a2d7-1b58-42e4-b17d-68d450bf6445",
+          "url": "/promo/raznoe/poruchite-zaboty-ob-oformlenii-vizy-professionalam/"
+        },
+        {
+          "xml_id": "da00f426-b96d-4f64-a656-f404aaff5875",
+          "url": "/promo/raznoe/vizovaya-podderzhka-na-vsekh-etapakh/"
+        },
+        {
+          "xml_id": "36ab2041-f103-406a-9c69-dcd6f4e6aad1",
+          "url": "/promo/puteshestviya-i-otdyh/zabroniruyte-otel-s-vygodoy-1/"
+        },
+        {
+          "xml_id": "a365f12c-6b75-47cf-b4c2-365d4a3e3b2b",
+          "url": "/promo/puteshestviya-i-otdyh/otpusk-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "ca649984-1f34-41cf-b3d2-e8d102092a4b",
+          "url": "/promo/raznoe/deshyevyy-internet-za-granitsey-ot-rouming-net/"
+        },
+        {
+          "xml_id": "205456a8-7a54-41f6-a5b6-2ae5af4f3806",
+          "url": "/promo/puteshestviya-i-otdyh/prirodnyy-gedonizm-i-gastronomiya-v-dvukh-chasakh-ot-sankt-peterburga/"
+        },
+        {
+          "xml_id": "5ff7a1a9-f348-4235-b6c7-13fe1aaed99f",
+          "url": "/promo/puteshestviya-i-otdyh/otel-v-tsentre-klyuchevykh-lokatsiy-karelii-1/"
+        },
+        {
+          "xml_id": "fd8f9f46-0f5a-4b0e-b780-0d7db1f7e6ff",
+          "url": "/promo/puteshestviya-i-otdyh/kurort-bez-viz-i-perelyetov-v-chase-ot-sankt-peterburga-1/"
+        },
+        {
+          "xml_id": "a7701203-1926-4718-a888-e21bc934d506",
+          "url": "/promo/raznoe/doverte-zashchitu-vashikh-dannykh-pro32-1/"
+        },
+        {
+          "xml_id": "9df31e33-3314-4641-b4aa-474c908737e5",
+          "url": "/promo/raznoe/tsifrovaya-bezopasnost-vashikh-ustroystv-2/"
+        },
+        {
+          "xml_id": "458ee532-dbbe-4de8-bb4e-6170ba13c1ac",
+          "url": "/promo/bytovaya-tehnika/mir-innovatsiy-1/"
+        },
+        {
+          "xml_id": "4ae3abd1-15fe-4797-a4a7-41a12ed6cb78",
+          "url": "/promo/strahovanie/territoriya-spokoystviya/"
+        },
+        {
+          "xml_id": "52da0028-4745-42ad-bbbf-cbf9e181b579",
+          "url": "/promo/krasota-i-zdorovye/vremya-proverit-svoye-zdorove/"
+        },
+        {
+          "xml_id": "b4fb13a7-ceb9-4b5d-8e95-d63fe71b7451",
+          "url": "/promo/odeghda-obuvy-aksessuary/obnovlyaem-garderob-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "68792cd8-07ac-4606-8b48-20a72e67824a",
+          "url": "/promo/mir-supreme/broniruyte-seychas-otdykhayte-vygodno-s-komfortom/"
+        },
+        {
+          "xml_id": "df9b1d57-9d10-496e-a5bf-2ac41872fc8e",
+          "url": "/promo/puteshestviya-i-otdyh/otkryvat-krasotu-rossii-vmeste-s-cosmos/"
+        },
+        {
+          "xml_id": "13a34008-ea99-4d87-ae80-5c08877fdf76",
+          "url": "/promo/puteshestviya-i-otdyh/otkryvayte-mir-s-tutu-6/"
+        },
+        {
+          "xml_id": "6fc9e522-0e6d-4a65-a414-6ee9513e94cb",
+          "url": "/promo/dlya-detey/keshbek-na-poleznye-detskie-igrushki/"
+        },
+        {
+          "xml_id": "0d2fd699-bcf7-4488-9ffb-5ca42ca691e8",
+          "url": "/promo/avtovladelycam/oformite-ipotechnyy-strakhovoy-polis-v-pao-sberbank-s-vygodoy/"
+        },
+        {
+          "xml_id": "1355fc58-1ac0-4ce6-9f57-4f045301bd6c",
+          "url": "/promo/dlya-doma-i-sada/udobstvo-i-zdorovyy-son-2/"
+        },
+        {
+          "xml_id": "374ed849-0c69-4573-aaf3-f032149a5ae9",
+          "url": "/promo/razvlecheniya/tselyy-mir-razvlecheniy-v-odnoy-podpiske-1/"
+        },
+        {
+          "xml_id": "f896ba71-7402-4540-abfa-92005c8fc07a",
+          "url": "/promo/dlya-detey/mestopolozhenie-vashego-rebenka-na-karte/"
+        },
+        {
+          "xml_id": "53088555-1e35-43be-9b82-a2df0b7b8bd0",
+          "url": "/promo/avtovladelycam/bolshe-chem-prosto-osago-1/"
+        },
+        {
+          "xml_id": "22ab0bec-9286-4505-a409-b4f3fc75f418",
+          "url": "/promo/internet-tv-svyazy/mir-bez-rouminga-2/"
+        },
+        {
+          "xml_id": "46a74d11-25d6-42c2-ba12-d7cdb72f7310",
+          "url": "/promo/strahovanie/vygodnyy-start-2/"
+        },
+        {
+          "xml_id": "dfd2186e-6344-4afc-bc64-9c9844178953",
+          "url": "/promo/strahovanie/lyegkiy-start-v-budushchee-2/"
+        },
+        {
+          "xml_id": "a95d5755-6091-4f8d-b608-e58af91c241b",
+          "url": "/promo/puteshestviya-i-otdyh/vremya-planirovat-otdykh-mechty/"
+        },
+        {
+          "xml_id": "7ecc860b-64d1-47b7-a8a1-c6a4e807b208",
+          "url": "/promo/puteshestviya-i-otdyh/vremya-planirovat-otdykh-mechty-1/"
+        },
+        {
+          "xml_id": "29c7254b-04a4-40d5-9e5b-47f4b437aaf0",
+          "url": "/promo/puteshestviya-i-otdyh/vremya-planirovat-otdykh-mechty-2/"
+        },
+        {
+          "xml_id": "d07d1b4f-e805-49f2-aeda-79be00aa3836",
+          "url": "/promo/puteshestviya-i-otdyh/tury-v-bashkiriyu-i-drugie-regiony-rossii-s-keshbekom-2/"
+        },
+        {
+          "xml_id": "194e2084-9597-4e1c-b65e-f2bcec35959b",
+          "url": "/promo/internet-tv-svyazy/odna-esim-dlya-puteshestviy-po-vsemu-miru-2/"
+        },
+        {
+          "xml_id": "d0bad2b5-e087-4a60-9e21-07a617351d2f",
+          "url": "/promo/puteshestviya-i-otdyh/doverte-nam-vash-otpusk-1/"
+        },
+        {
+          "xml_id": "2d2e5afc-fe32-4504-89a2-92102393048d",
+          "url": "/promo/puteshestviya-i-otdyh/otdykh-s-vidom-na-izhevskiy-prud-s-vygodoy/"
+        },
+        {
+          "xml_id": "7693b481-83e3-4a2f-b2e0-bfe2d95698c5",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-78/"
+        },
+        {
+          "xml_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/"
+        },
+        {
+          "xml_id": "b89d4532-f8d0-4686-bc05-736c76b6fe6c",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-75/"
+        },
+        {
+          "xml_id": "5267c971-ee68-4710-8876-09e6af325a89",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-77/"
+        },
+        {
+          "xml_id": "cc6a03d5-2f87-4748-afd1-165e26eda61a",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-62/"
+        },
+        {
+          "xml_id": "ea8218a4-67cd-440e-b6af-889bb2c23a51",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-69/"
+        },
+        {
+          "xml_id": "2eefa2a6-5d82-4ef1-9896-7ad9224cd583",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-66/"
+        },
+        {
+          "xml_id": "c2a3469a-44d8-4125-91dd-038af8be25b4",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-65/"
+        },
+        {
+          "xml_id": "65ffa1ac-6a7b-422e-bae9-081ead2eac00",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-72/"
+        },
+        {
+          "xml_id": "795876e5-8fb4-45e2-98e1-799ce5bb9680",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-64/"
+        },
+        {
+          "xml_id": "7a99b518-8a10-4030-b280-f045013a165a",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-67/"
+        },
+        {
+          "xml_id": "efb9df90-32ed-4da5-b53d-af44561a7943",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-61/"
+        },
+        {
+          "xml_id": "67f85017-99cc-4cc2-a54d-2d71990002eb",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-oteli-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "9e1830af-cbc4-4ba3-b9df-576d34cef54c",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-63/"
+        },
+        {
+          "xml_id": "58e6e044-1adb-4ae8-bb77-f08e7d597ead",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-70/"
+        },
+        {
+          "xml_id": "5e89ad96-eca5-4dff-8568-2dbf526eb5db",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-74/"
+        },
+        {
+          "xml_id": "5637a4e2-6699-4071-8db1-939ad04b1c4c",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-73/"
+        },
+        {
+          "xml_id": "dacd26bb-fc1e-467a-8522-df501ebb986e",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-76/"
+        },
+        {
+          "xml_id": "4df73b93-c52a-459e-9e72-b84d9eff2776",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-71/"
+        },
+        {
+          "xml_id": "a7b7bf1c-4101-4dd8-9edd-1154df9b3209",
+          "url": "/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-68/"
+        },
+        {
+          "xml_id": "afd3b103-e3c0-4fbb-b90a-b03eb694d81b",
+          "url": "/promo/puteshestviya-i-otdyh/bronirovanie-oteley-dlya-vas-5/"
+        },
+        {
+          "xml_id": "595ec520-69a9-4059-82c4-c3e6405ab585",
+          "url": "/promo/mir-supreme/populyarnye-oteli-dlya-vas-2/"
+        },
+        {
+          "xml_id": "fc8e4a55-f212-41ff-832d-c349b464c0d7",
+          "url": "/promo/mir-supreme/razumnyy-sposob-planirovat-otdykh-3/"
+        },
+        {
+          "xml_id": "ce206f98-bae7-412b-88e9-b3eee02d6da6",
+          "url": "/promo/puteshestviya-i-otdyh/razumnyy-sposob-planirovat-puteshestvie-2/"
+        },
+        {
+          "xml_id": "41821db9-fd93-4ebb-83de-10da15b247bb",
+          "url": "/promo/puteshestviya-i-otdyh/otdykh-s-keshbekom-v-sirius-oteli/"
+        },
+        {
+          "xml_id": "da9d2adf-32b5-47d5-bbf4-bc789d69c27d",
+          "url": "/promo/puteshestviya-i-otdyh/sozvezdie-komfortnogo-otdykha-i-keshbeka-1/"
+        },
+        {
+          "xml_id": "c4d281ce-fa53-429d-9c5a-02acaab1e30c",
+          "url": "/promo/puteshestviya-i-otdyh/severnyy-dzen-na-beregu-reki-svir-2/"
+        },
+        {
+          "xml_id": "0a978595-3c70-4a67-9449-e8f457e84c4e",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-1/"
+        },
+        {
+          "xml_id": "d93f73a8-98de-40d1-a40a-7db92dc7d1a0",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-8/"
+        },
+        {
+          "xml_id": "4571e380-3253-4469-a831-2aacbc3b16b2",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-4/"
+        },
+        {
+          "xml_id": "988d0668-a4b6-4a5a-b0e3-a2602fdfe8fb",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-9/"
+        },
+        {
+          "xml_id": "a9ab9053-3d82-4b8e-99a2-2b8707a6365a",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-6/"
+        },
+        {
+          "xml_id": "20c32d75-959b-4f2d-a6d0-24a0485bd3bd",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-5/"
+        },
+        {
+          "xml_id": "fa584e67-2bee-445d-884d-088626e9ba43",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-10/"
+        },
+        {
+          "xml_id": "eeb6ed64-8e8a-4595-8b40-19b4281683eb",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-2/"
+        },
+        {
+          "xml_id": "6e07e448-5776-4617-b81b-e093a0d335b9",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-7/"
+        },
+        {
+          "xml_id": "1d13b445-bb9d-44df-b7a8-c221b8ac4813",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-ekzh-ryazanskoy-oblasti-1/"
+        },
+        {
+          "xml_id": "5293ff39-6717-4cae-ad44-53fbbf37efcc",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-edinoy-karte-peterburzhtsa-2/"
+        },
+        {
+          "xml_id": "7009c7e2-862b-4391-9636-0b003be53796",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-ekzh-krasnoyarskogo-kraya-1/"
+        },
+        {
+          "xml_id": "4643a30b-c992-4c0d-a01e-1e500cff1f0b",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-esk-uralochka-2/"
+        },
+        {
+          "xml_id": "afdde275-eb78-4c12-bac5-148369129685",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-sotsialnoy-karte-respubliki-mordoviya-1/"
+        },
+        {
+          "xml_id": "168ad828-6291-4073-ab64-0c97a613bc10",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-edinoy-karte-omska-i-omskoy-oblasti/"
+        },
+        {
+          "xml_id": "570cba70-3a58-43e0-a49f-7411cc0ed347",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-vologdy-1/"
+        },
+        {
+          "xml_id": "daacf46c-e6d5-4336-a943-6a766c8ca65c",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-chukotki-1/"
+        },
+        {
+          "xml_id": "613096ff-70b9-4583-8b70-92f70813cffb",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-respublika-kalmykiya-1/"
+        },
+        {
+          "xml_id": "ee78d9b7-1d79-4db8-8157-6369dbc25d95",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-respubliki-khakasiya-1/"
+        },
+        {
+          "xml_id": "02b53f3c-6834-491f-9c46-6924c2167956",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-kolymchanina-1/"
+        },
+        {
+          "xml_id": "e0676735-82a2-47c3-982c-a649c7a55a5d",
+          "url": "/promo/raznoe/poluchite-nalogovyy-vychet-bystro-i-legko-3/"
+        },
+        {
+          "xml_id": "15d8ca47-9941-416e-bc89-b9db4dfa41c2",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-khabarovskogo-kraya/"
+        },
+        {
+          "xml_id": "f35e663a-54ec-41b1-9811-423f421ca3b7",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-1/"
+        },
+        {
+          "xml_id": "41167cc5-0fe5-414d-8274-e604607dacea",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-ekzh-dnr/"
+        },
+        {
+          "xml_id": "4c8f5260-ffde-4256-b392-133aa9f12838",
+          "url": "/promo/dlya-doma-i-sada/poluchite-nalogovyy-vychet-bystro-i-legko-4/"
+        },
+        {
+          "xml_id": "5e02a609-f4b0-4af5-9a34-01ab4e14ba23",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-kurganskoy-oblasti/"
+        },
+        {
+          "xml_id": "6e318c49-012f-4506-992c-6e184bb0340b",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-yaroslavskoy-oblasti/"
+        },
+        {
+          "xml_id": "58e34b5d-18d9-4dce-bbc8-2c43d16c4a6b",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-amura/"
+        },
+        {
+          "xml_id": "03d2e038-24cf-4371-9492-eb676d7aacdc",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-nizhegorodskoy-oblasti/"
+        },
+        {
+          "xml_id": "53740802-711d-4f3d-be74-bacdb419f06c",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-yakutii/"
+        },
+        {
+          "xml_id": "8d7595c6-3b13-4914-bd56-5679c4eb8bd2",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-novosibirskoy-oblasti/"
+        },
+        {
+          "xml_id": "079322b9-44ee-45b0-bbcb-ff9016985d52",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-murmanskoy-oblasti/"
+        },
+        {
+          "xml_id": "0adee83a-9e75-45c3-a762-a0c8117cc479",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-sakhalinskoy-oblasti/"
+        },
+        {
+          "xml_id": "13607769-9397-4dec-9681-56bdbc38283e",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-alga-bashkortostan/"
+        },
+        {
+          "xml_id": "eed2da4f-3806-4aba-9972-a35eb286923d",
+          "url": "/promo/raznoe/vozvrat-nalogov-s-keshbekom-po-karte-zhitelya-kuzbassa/"
+        },
+        {
+          "xml_id": "2a7e0ed1-dc0d-4036-8d07-1058452a03ed",
+          "url": "/promo/mir-supreme/poluchite-nalogovyy-vychet-s-bolshey-vygodoy/"
+        },
+        {
+          "xml_id": "4fb22cba-8a74-4cd1-8ac6-d5d2f1e6df49",
+          "url": "/promo/dlya-doma-i-sada/oformite-nalogovyy-vychet-bystro-i-legko-2/"
+        },
+        {
+          "xml_id": "e2ce810a-fe52-4cd2-af53-56e68244e742",
+          "url": "/promo/mir-supreme/kompyuternye-i-professionalnye-kursy-s-vygodoy-5/"
+        },
+        {
+          "xml_id": "6ae37a7c-712c-4128-9303-8143a2c3913a",
+          "url": "/promo/bytovaya-tehnika/nadyezhnaya-podderzhka-komforta-v-vashem-dome/"
+        },
+        {
+          "xml_id": "60e41ace-3ce2-430a-810c-41647ce9ea85",
+          "url": "/promo/obuchenie-i-kursy/angliyskiy-s-vygodoy/"
+        },
+        {
+          "xml_id": "27887989-49e7-4843-9bbf-a2279d0c676a",
+          "url": "/promo/puteshestviya-i-otdyh/planiruyte-puteshestviya-proshche-i-udobnee-s-otello-2/"
+        },
+        {
+          "xml_id": "971a8bac-3755-4d73-83ca-426b66b440b6",
+          "url": "/promo/puteshestviya-i-otdyh/puteshestvuyte-s-otello/"
+        },
+        {
+          "xml_id": "c92b0077-75ee-422a-a929-21d35a61ec6d",
+          "url": "/promo/produkty-pitaniya/kofe-svezhey-obzharki-4/"
+        },
+        {
+          "xml_id": "fbf53897-edc2-4336-b9e8-f94371accc35",
+          "url": "/promo/mir-supreme/premialnye-poezdki-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "0fa439c3-8c15-44ee-9177-9cdb837f4317",
+          "url": "/promo/puteshestviya-i-otdyh/otkroyte-dlya-sebya-kareliyu-3/"
+        },
+        {
+          "xml_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+          "url": "/promo/mir-supreme/mir-vpechatleniy-2/"
+        },
+        {
+          "xml_id": "168b9846-de60-4734-873e-96528f3c5eb2",
+          "url": "/promo/odeghda-obuvy-aksessuary/novyy-sezon-novye-plany-neizmennyy-stil/"
+        },
+        {
+          "xml_id": "f1136327-a381-438b-b4ee-406116bbb2a0",
+          "url": "/promo/odeghda-obuvy-aksessuary/mgnovenie-mezhdu-tishinoy-i-dvizheniem/"
+        },
+        {
+          "xml_id": "8d431c94-457a-440d-9611-a0917afa1d6f",
+          "url": "/promo/odeghda-obuvy-aksessuary/lakonichnyy-stil-s-askent/"
+        },
+        {
+          "xml_id": "10681604-831b-4cc6-b186-54c08cdc62ab",
+          "url": "/promo/odeghda-obuvy-aksessuary/udobstvo-v-kazhdom-prikosnovenii/"
+        },
+        {
+          "xml_id": "4d467761-bf7e-4dc4-862b-59a8b2317945",
+          "url": "/promo/krasota-i-zdorovye/produkty-dlya-krasoty-i-zdorovya-s-vygodoy/"
+        },
+        {
+          "xml_id": "23a185db-9dba-4959-849d-9cde3d36bb34",
+          "url": "/promo/strahovanie/raznoobrazie-strakhovykh-uslug-2/"
+        },
+        {
+          "xml_id": "feb9984a-ef44-47ab-956c-87e31002a6c5",
+          "url": "/promo/dlya-doma-i-sada/vash-matras-vashi-novye-vozmozhnosti/"
+        },
+        {
+          "xml_id": "3a916121-35a6-4cdd-a642-d1723f0bff63",
+          "url": "/promo/puteshestviya-i-otdyh/pogruzites-v-istoriyu-i-kulturu-narodov-samarskoy-oblasti/"
+        },
+        {
+          "xml_id": "71178b20-fe81-4514-a34a-ffce99c6efd9",
+          "url": "/promo/produkty-pitaniya/zakaz-tovarov-v-globus-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "ec4b95bb-a969-4e31-88e7-c834b205add2",
+          "url": "/promo/produkty-pitaniya/zakaz-edy-iz-restoranov-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "156eb57f-9830-445d-a45f-3df0b9807911",
+          "url": "/promo/internet-tv-svyazy/data-tarif-allo-inkognito-300-gb-na-10-vygodnee/"
+        },
+        {
+          "xml_id": "0a7e97a2-c2c7-4e55-b913-6add416db90b",
+          "url": "/promo/internet-tv-svyazy/tarify-mobilnoy-svyazi-i-virtualnoy-ats-so-skidkoy/"
+        },
+        {
+          "xml_id": "f2e53a28-37cc-402a-84d8-42ca1f9bcfad",
+          "url": "/promo/puteshestviya-i-otdyh/nadyezhnaya-zashchita-samogo-tsennogo-3/"
+        },
+        {
+          "xml_id": "37467721-c2dd-45c7-b31b-c0d0824900d2",
+          "url": "/promo/strahovanie/nadyezhnoe-strakhovanie-vashey-kvartiry/"
+        },
+        {
+          "xml_id": "0140c588-70df-4f00-ad65-3c81dbde28a9",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-samarskoy-oblasti/"
+        },
+        {
+          "xml_id": "46487fbb-6498-4ee2-8655-6f043d40286b",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-chukotki/"
+        },
+        {
+          "xml_id": "64ee7fe2-7345-43f0-8b21-1ceb31a4a970",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-vologdy/"
+        },
+        {
+          "xml_id": "b87b08b7-7a9e-419c-908d-ba3cdeff45b0",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-kolymchanina/"
+        },
+        {
+          "xml_id": "48361362-15ae-4330-aa77-f61e5d448335",
+          "url": "/promo/raznoe/napechatayte-vizitki-ili-listovki-s-vygodoy/"
+        },
+        {
+          "xml_id": "a43e31e3-9316-4ef6-9211-c0b30b2a6f3f",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-sotsialnoy-elektronnoy-kartoy-respubliki-mordoviya/"
+        },
+        {
+          "xml_id": "0933f049-f628-4399-9714-1ae5b5f86975",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-nizhegorodskoy-oblasti/"
+        },
+        {
+          "xml_id": "31539ce0-1563-44e0-bbbc-1678a0592bd5",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-kurganskoy-oblasti/"
+        },
+        {
+          "xml_id": "4a1eb3ec-7b3a-4c9d-9242-c4df5980d3c9",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-novosibirskoy-oblasti/"
+        },
+        {
+          "xml_id": "7fcf7ee5-96c4-4f4b-9a12-55fd89ad329e",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-respubliki-kalmykiya/"
+        },
+        {
+          "xml_id": "81f41e97-20ba-4561-99e4-f72321642dec",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-yamala-moroshka/"
+        },
+        {
+          "xml_id": "6143324c-aa6e-428f-a553-e2840991a8f7",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-khabarovskogo-kraya/"
+        },
+        {
+          "xml_id": "194517f0-dca1-4b45-9951-714b00c34135",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-sotsialnoy-kartoy-amurskoy-oblasti/"
+        },
+        {
+          "xml_id": "ad85c74a-f72b-4546-8a2a-fb8d096b535b",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-ryazanskoy-oblasti/"
+        },
+        {
+          "xml_id": "675f7524-4fce-475c-b959-9f5634b299f6",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-kartoy-sakhalintsa/"
+        },
+        {
+          "xml_id": "d615d6df-bf40-413f-98df-7dfeec1428aa",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-orenburzhtsa/"
+        },
+        {
+          "xml_id": "1216dbac-1dc1-4d47-81bc-03f882f62076",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-yakutii/"
+        },
+        {
+          "xml_id": "73e55995-ca8a-416e-8700-534597c5f55b",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-murmanskoy-oblasti/"
+        },
+        {
+          "xml_id": "b67df1df-82b2-45e5-871f-a7cb02074f88",
+          "url": "/promo/dlya-doma-i-sada/keshbek-10-na-ves-mir-matrasov/"
+        },
+        {
+          "xml_id": "672a3893-0272-4e6d-ae0c-d4b09fdbefbc",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-yaroslavskoy-oblasti/"
+        },
+        {
+          "xml_id": "f7499fd9-5ff0-4ac9-afb3-335dfa952189",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-uralochka/"
+        },
+        {
+          "xml_id": "95b56450-812f-4cea-8dc0-4a9e5b6d876a",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-krasnoyarskogo-kraya/"
+        },
+        {
+          "xml_id": "f8149fa7-f3d6-40f3-81a5-3d71d5fd93d8",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-respubliki-khakasiya/"
+        },
+        {
+          "xml_id": "f6d70fb5-3dc9-43f8-be69-3b81ae8c4f2d",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-alga-bashkortostan/"
+        },
+        {
+          "xml_id": "27622c47-7308-498a-bcb3-804cf6e3952f",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-kartoy-peterburzhtsa-i-kartoy-serebryanyy-vozrast-1/"
+        },
+        {
+          "xml_id": "067bb0b3-a4a5-4073-b8f5-ad99486e2dda",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-edinoy-kartoy-omska/"
+        },
+        {
+          "xml_id": "1bcb354c-f15e-4926-a23a-50747bfc3289",
+          "url": "/promo/strahovanie/nadyezhnaya-zashchita-samogo-tsennogo-s-kartoy-zhitelya-kuzbassa/"
+        },
+        {
+          "xml_id": "afba7490-23b3-4f4d-9a6b-f5d0f6516a31",
+          "url": "/promo/avtovladelycam/oformite-kasko-s-vygodoy-4/"
+        },
+        {
+          "xml_id": "0a45934a-7cb2-4b31-a4f2-514231a89a7f",
+          "url": "/promo/avtovladelycam/poluchite-bonus-za-oformlenie-osago-5/"
+        },
+        {
+          "xml_id": "c553cc16-148a-4738-9c28-1656ca4eb53d",
+          "url": "/promo/strahovanie/vygodnoe-strakhovanie-ipoteki-6/"
+        },
+        {
+          "xml_id": "c6cb4b34-6270-4856-acde-927adfc2362f",
+          "url": "/promo/razvlecheniya/kino-i-videovselennye-v-odnoy-podpiske/"
+        },
+        {
+          "xml_id": "ca65a04d-be9d-401a-b904-9d23f880fff7",
+          "url": "/promo/mir-supreme/bezopasnost-dlya-vas-i-vashey-semi-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "bf43fad0-a110-46a6-b996-10c886d4dd37",
+          "url": "/promo/mir-supreme/yarkie-syurprizy-dlya-vas-4/"
+        },
+        {
+          "xml_id": "3cf7a3af-8f7d-404c-9d95-e1d22cd80f64",
+          "url": "/promo/produkty-pitaniya/s-kartoy-mir-v-magnit-dostavke-vygodnee-2/"
+        },
+        {
+          "xml_id": "6160b8c8-411b-45f9-93c6-cbf781748bf6",
+          "url": "/promo/razvlecheniya/do-goda-podpiski-na-24tv-1/"
+        },
+        {
+          "xml_id": "77340e3d-6a33-48d9-b78d-2b5f3f5e094a",
+          "url": "/promo/puteshestviya-i-otdyh/bolshoy-vybor-oteley-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "3242d3d4-24f3-4040-be0c-5cba63e733d9",
+          "url": "/promo/krasota-i-zdorovye/krasota-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "16fbd964-7931-49ca-b70a-06fdbb43b019",
+          "url": "/promo/krasota-i-zdorovye/sekrety-krasoty/"
+        },
+        {
+          "xml_id": "a7394008-efc4-45a1-b817-68173c470e95",
+          "url": "/promo/yuvelirnye-izdeliya/podarok-dlya-osobennykh-momentov-2/"
+        },
+        {
+          "xml_id": "ea745c57-32bd-4b1a-8116-0136436994fe",
+          "url": "/promo/krasota-i-zdorovye/brendovye-tovary-odezhda-i-obuv-iz-ameriki-8/"
+        },
+        {
+          "xml_id": "9239596a-0fca-46f2-b7bf-9d0825e0cbb9",
+          "url": "/promo/yuvelirnye-izdeliya/modnye-yuvelirnye-ukrasheniya-4/"
+        },
+        {
+          "xml_id": "a2d34a68-9763-40c0-b5f3-e3ced7cc52ef",
+          "url": "/promo/krasota-i-zdorovye/tovary-iz-mira-krasoty-so-skidkoy/"
+        },
+        {
+          "xml_id": "80e6a87f-9957-4736-8951-7f1c7494ab96",
+          "url": "/promo/dlya-ghivotnyh/s-zabotoy-o-svoikh-pitomtsakh-4/"
+        },
+        {
+          "xml_id": "6ea2c37a-6695-430c-9745-4d2b22ba7403",
+          "url": "/promo/odeghda-obuvy-aksessuary/vesyeloe-detstvo-s-20-v-kari-kids/"
+        },
+        {
+          "xml_id": "79decbcc-7c66-4833-8f59-6d05ba345d4e",
+          "url": "/promo/odeghda-obuvy-aksessuary/2-000-prichin-lyubit-kari/"
+        },
+        {
+          "xml_id": "5e8f5485-e8ba-4152-ac1f-499dc754bcd6",
+          "url": "/promo/cvety/tsvety-dlya-osobykh-momentov-s-fmart-by-flowwow-2/"
+        },
+        {
+          "xml_id": "f7a995bb-7ee9-41bf-9bd3-5bcfbef13dcb",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-po-karte-mir-na-territorii-zaporozhskoy-oblasti/"
+        },
+        {
+          "xml_id": "3de52d95-9c21-4a64-b2fe-a47182a277e6",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-po-karte-mir-na-territorii-respubliki-komi/"
+        },
+        {
+          "xml_id": "37b9df72-e53a-44be-b70b-ec79cb3af45e",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-4/"
+        },
+        {
+          "xml_id": "04840fc3-35f4-49f7-ae3e-82aeb8e828d4",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-2/"
+        },
+        {
+          "xml_id": "d660fa25-8b62-4611-aac1-2b961dd2d85d",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-5/"
+        },
+        {
+          "xml_id": "08f7baa7-5f05-4e10-ac56-f033d40c7252",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-7/"
+        },
+        {
+          "xml_id": "7a133f9a-c133-4954-94a9-1f0e809f7285",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-3/"
+        },
+        {
+          "xml_id": "db3f425a-1ca1-4b49-abf1-f383db831f99",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir/"
+        },
+        {
+          "xml_id": "5e4fe351-62da-4a4e-9ac4-86b1632604ac",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-6/"
+        },
+        {
+          "xml_id": "f802b708-9096-4058-8c09-65a1682944f4",
+          "url": "/promo/mir-supreme/gastronomicheskoe-udovolstvie-s-premialnymi-produktami-ps-mir-1/"
+        },
+        {
+          "xml_id": "b770974c-2c54-4480-8b96-d546945223f4",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra/"
+        },
+        {
+          "xml_id": "0f528588-69d7-490b-8084-0eeac49e5898",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-3/"
+        },
+        {
+          "xml_id": "4075d039-238e-4bf0-b4a2-16301ab88b57",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-7/"
+        },
+        {
+          "xml_id": "729fb549-ff1b-46eb-aff0-8d5e50a9d5fb",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-6/"
+        },
+        {
+          "xml_id": "5e30bca0-987c-47c4-a990-7639fc2a6aed",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-5/"
+        },
+        {
+          "xml_id": "ac96aa1c-0dd9-44d2-a983-08c68dea44c0",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-4/"
+        },
+        {
+          "xml_id": "876f6f3e-632b-4001-8920-6e5f56f614e8",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-2/"
+        },
+        {
+          "xml_id": "d102383a-1892-49ac-ab4f-a438caf8cf4d",
+          "url": "/promo/mir-ultra/gastronomicheskoe-udovolstvie-s-mir-ultra-1/"
+        },
+        {
+          "xml_id": "f194ee87-ae41-41e7-8a8d-87d061b2dffd",
+          "url": "/promo/produkty-pitaniya/gotovaya-i-vkusnaya-eda-s-dostavkoy-1/"
+        },
+        {
+          "xml_id": "caba7499-8e2f-475c-9254-0121f38746a5",
+          "url": "/promo/produkty-pitaniya/khudeyte-legko-khudeyte-so-vkusom-1/"
+        },
+        {
+          "xml_id": "b8d6d5b1-dd2c-4867-a54b-c05370b2d04e",
+          "url": "/promo/transport/bilety-na-avtobus-s-keshbekom/"
+        },
+        {
+          "xml_id": "c6ba492a-bc2b-4bac-a280-768f7ad2b988",
+          "url": "/promo/raznoe/tovary-dlya-ukhoda-za-volosami-s-vygodoy/"
+        },
+        {
+          "xml_id": "1ec9d812-237c-4bf7-9b43-b823b25cfb6d",
+          "url": "/promo/mir-supreme/iskusstvo-italyanskoy-kukhni-c-mir-supreme-1/"
+        },
+        {
+          "xml_id": "9a2c83dd-01a2-464a-97cc-4ff454073a69",
+          "url": "/promo/ghkh/keshbek-za-oplatu-zhku-v-ao-eirts-spb/"
+        },
+        {
+          "xml_id": "5229d095-230d-4676-a376-bc5d48118c81",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-s-umom-otdykhayte-s-udovolstviem/"
+        },
+        {
+          "xml_id": "0cfab95b-4f70-4b0c-9513-221c1e922383",
+          "url": "/promo/krasota-i-zdorovye/brendovaya-odezhda-i-tovari-dlya-zdorovya-iz-za-rubeja/"
+        },
+        {
+          "xml_id": "03df478e-8a99-499a-b63b-41becd34f4aa",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-10/"
+        },
+        {
+          "xml_id": "d6685045-9225-4c21-ab3a-a4844fee19d2",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-9/"
+        }
+      ]
+    },
+    {
+      "region": "Санкт-Петербург и ЛО",
+      "payment": "sbp",
+      "total": 98,
+      "title": "Акции СБП в Санкт-Петербург и ло",
+      "source_path": "/api/sankt-peterburg-i-lo/promo/filter-json",
+      "observed_at": "2026-12-03T12:09:32.210Z",
+      "pages": 9,
+      "items": [
+        {
+          "xml_id": "403d5f39-1d22-40b9-98d0-213dce5bbcb0",
+          "url": "/promo/internet-tv-svyazy/svyaz-bez-granits/"
+        },
+        {
+          "xml_id": "19921156-9fbf-4e9f-a7ed-2c7f11bace7f",
+          "url": "/promo/internet-tv-svyazy/rezervnyy-nomer-dlya-vashego-mobilnogo-navsegda/"
+        },
+        {
+          "xml_id": "6d48c32e-76ca-44ee-819c-fb16c20a31ec",
+          "url": "/promo/avtovladelycam/samoe-to-dlya-avto-5/"
+        },
+        {
+          "xml_id": "312a6111-79b7-44ee-939c-2fee16c560d1",
+          "url": "/promo/dlya-detey/odezhda-dlya-aktivnoy-zhizni-1/"
+        },
+        {
+          "xml_id": "2d93d186-bd8b-4a55-8634-71d2812ced16",
+          "url": "/promo/puteshestviya-i-otdyh/avtorskie-ekskursii-ot-opytnykh-gidov-3/"
+        },
+        {
+          "xml_id": "4d488112-4862-4dc9-a892-48819476bd25",
+          "url": "/promo/transport/zakaz-transfera-lyubogo-klassa-so-skidkoy-1/"
+        },
+        {
+          "xml_id": "f5556289-c449-4cd7-a61f-64c1985ad29c",
+          "url": "/promo/razvlecheniya/znakomstvo-s-terrariumnymi-zhivotnymi-2/"
+        },
+        {
+          "xml_id": "cfe29cb2-0dcc-4ac6-af51-e61290c6cf9c",
+          "url": "/promo/transport/komfort-za-rubezhom-1/"
+        },
+        {
+          "xml_id": "42743d9b-677b-4606-bb55-b317996ad23c",
+          "url": "/promo/transport/ekonomte-na-bronirovanii-biznes-zalov-v-rossii-i-za-rubezhom-2/"
+        },
+        {
+          "xml_id": "8286320d-b79c-434c-ba40-66a9ff311f6d",
+          "url": "/promo/dlya-doma-i-sada/vsye-dlya-doma-s-vygodoy-5/"
+        },
+        {
+          "xml_id": "9227557e-c761-41df-b893-80a8f9e0e870",
+          "url": "/promo/yuvelirnye-izdeliya/serebryanye-ukrasheniya-dlya-vas-i-vashikh-blizkikh-1/"
+        },
+        {
+          "xml_id": "b98892ac-f160-421f-989a-c35431ca2aae",
+          "url": "/promo/transport/peremeshchaytes-s-komfortom-v-raznykh-stranakh-mira-3/"
+        },
+        {
+          "xml_id": "a3b5bce2-a2e5-4043-8ae4-eb856bf2a7e3",
+          "url": "/promo/cvety/darite-bolshe-emotsiy-i-poluchayte-vygodu/"
+        },
+        {
+          "xml_id": "1c99a30b-83e3-48b9-997c-e510f7bb41b8",
+          "url": "/promo/cvety/vyberite-podarok-mechty-4/"
+        },
+        {
+          "xml_id": "df8b4aa3-fbe9-460a-9206-f23af16212fc",
+          "url": "/promo/odeghda-obuvy-aksessuary/komfort-i-stil-s-pervykh-dney-1/"
+        },
+        {
+          "xml_id": "85bea842-3d53-4766-87e7-2b3b4380414e",
+          "url": "/promo/puteshestviya-i-otdyh/neobychnye-ekskursii-po-vsemu-miru-1/"
+        },
+        {
+          "xml_id": "5c0081dd-6c56-4fae-8474-de4d4f9ff070",
+          "url": "/promo/razvlecheniya/knizhnye-miry-v-odnoy-podpiske-2/"
+        },
+        {
+          "xml_id": "3a910d81-738e-482b-8ccf-a1c75b454f2a",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-9/"
+        },
+        {
+          "xml_id": "9263812b-e33f-4401-a1ec-1449f47a9d30",
+          "url": "/promo/odeghda-obuvy-aksessuary/zabota-o-vashem-komforte-i-stile-s-34-letney-istoriey-1/"
+        },
+        {
+          "xml_id": "14dfbe9c-c86e-44b6-9fc9-4e2b2911ee95",
+          "url": "/promo/krasota-i-zdorovye/proverte-zdorove-s-vygodoy/"
+        },
+        {
+          "xml_id": "7c6f9912-ef96-4610-8799-ee4bf2cd8536",
+          "url": "/promo/krasota-i-zdorovye/vsye-dlya-vashey-krasoty-2/"
+        },
+        {
+          "xml_id": "4e05bc24-bcb2-4dfe-a42b-1db9d25deed7",
+          "url": "/promo/krasota-i-zdorovye/davines-dlya-khoroshey-zhizni/"
+        },
+        {
+          "xml_id": "fbbaf394-f43f-4026-9155-6d27c5aead88",
+          "url": "/promo/produkty-pitaniya/troynaya-vygoda-za-pokupki-v-fix-price-3/"
+        },
+        {
+          "xml_id": "76f4e03c-51b8-48fa-a308-70f28dd0b82b",
+          "url": "/promo/krasota-i-zdorovye/vashi-dukhi-nasha-skidka-2/"
+        },
+        {
+          "xml_id": "5779e91a-0050-4727-8b38-03ead4729b81",
+          "url": "/promo/cvety/bukety-i-podarki-dlya-lyubimykh-s-dostavkoy-3/"
+        },
+        {
+          "xml_id": "5f2322f2-2630-4920-8a11-b80f458ce8da",
+          "url": "/promo/raznoe/poluchite-v-3-raza-bolshe-keshbeka-s-finpodushkoy/"
+        },
+        {
+          "xml_id": "a32ffbe0-fd7a-4958-909e-deb8674d70bf",
+          "url": "/promo/dlya-doma-i-sada/santekhnika-po-vygodnym-tsenam/"
+        },
+        {
+          "xml_id": "a27bfd7c-c9b9-4f12-bc95-94159b6f6cf4",
+          "url": "/promo/odeghda-obuvy-aksessuary/okunites-v-mir-krasoty/"
+        },
+        {
+          "xml_id": "b5c1c71a-647a-4a86-817c-1d4e397216b5",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-8/"
+        },
+        {
+          "xml_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "755f8baa-122a-4979-a7f9-b67c9b528566",
+          "url": "/promo/internet-tv-svyazy/otkroyte-bolshe-s-librachat/"
+        },
+        {
+          "xml_id": "2ad04833-e646-4918-ad94-119bab64833c",
+          "url": "/promo/krasota-i-zdorovye/s-zabotoy-o-samom-vazhnom/"
+        },
+        {
+          "xml_id": "c1d3a2d7-1b58-42e4-b17d-68d450bf6445",
+          "url": "/promo/raznoe/poruchite-zaboty-ob-oformlenii-vizy-professionalam/"
+        },
+        {
+          "xml_id": "da00f426-b96d-4f64-a656-f404aaff5875",
+          "url": "/promo/raznoe/vizovaya-podderzhka-na-vsekh-etapakh/"
+        },
+        {
+          "xml_id": "a7701203-1926-4718-a888-e21bc934d506",
+          "url": "/promo/raznoe/doverte-zashchitu-vashikh-dannykh-pro32-1/"
+        },
+        {
+          "xml_id": "4ae3abd1-15fe-4797-a4a7-41a12ed6cb78",
+          "url": "/promo/strahovanie/territoriya-spokoystviya/"
+        },
+        {
+          "xml_id": "b4fb13a7-ceb9-4b5d-8e95-d63fe71b7451",
+          "url": "/promo/odeghda-obuvy-aksessuary/obnovlyaem-garderob-s-vygodoy-3/"
+        },
+        {
+          "xml_id": "df9b1d57-9d10-496e-a5bf-2ac41872fc8e",
+          "url": "/promo/puteshestviya-i-otdyh/otkryvat-krasotu-rossii-vmeste-s-cosmos/"
+        },
+        {
+          "xml_id": "0d2fd699-bcf7-4488-9ffb-5ca42ca691e8",
+          "url": "/promo/avtovladelycam/oformite-ipotechnyy-strakhovoy-polis-v-pao-sberbank-s-vygodoy/"
+        },
+        {
+          "xml_id": "374ed849-0c69-4573-aaf3-f032149a5ae9",
+          "url": "/promo/razvlecheniya/tselyy-mir-razvlecheniy-v-odnoy-podpiske-1/"
+        },
+        {
+          "xml_id": "f896ba71-7402-4540-abfa-92005c8fc07a",
+          "url": "/promo/dlya-detey/mestopolozhenie-vashego-rebenka-na-karte/"
+        },
+        {
+          "xml_id": "53088555-1e35-43be-9b82-a2df0b7b8bd0",
+          "url": "/promo/avtovladelycam/bolshe-chem-prosto-osago-1/"
+        },
+        {
+          "xml_id": "22ab0bec-9286-4505-a409-b4f3fc75f418",
+          "url": "/promo/internet-tv-svyazy/mir-bez-rouminga-2/"
+        },
+        {
+          "xml_id": "46a74d11-25d6-42c2-ba12-d7cdb72f7310",
+          "url": "/promo/strahovanie/vygodnyy-start-2/"
+        },
+        {
+          "xml_id": "dfd2186e-6344-4afc-bc64-9c9844178953",
+          "url": "/promo/strahovanie/lyegkiy-start-v-budushchee-2/"
+        },
+        {
+          "xml_id": "6ae37a7c-712c-4128-9303-8143a2c3913a",
+          "url": "/promo/bytovaya-tehnika/nadyezhnaya-podderzhka-komforta-v-vashem-dome/"
+        },
+        {
+          "xml_id": "60e41ace-3ce2-430a-810c-41647ce9ea85",
+          "url": "/promo/obuchenie-i-kursy/angliyskiy-s-vygodoy/"
+        },
+        {
+          "xml_id": "27887989-49e7-4843-9bbf-a2279d0c676a",
+          "url": "/promo/puteshestviya-i-otdyh/planiruyte-puteshestviya-proshche-i-udobnee-s-otello-2/"
+        },
+        {
+          "xml_id": "971a8bac-3755-4d73-83ca-426b66b440b6",
+          "url": "/promo/puteshestviya-i-otdyh/puteshestvuyte-s-otello/"
+        },
+        {
+          "xml_id": "c92b0077-75ee-422a-a929-21d35a61ec6d",
+          "url": "/promo/produkty-pitaniya/kofe-svezhey-obzharki-4/"
+        },
+        {
+          "xml_id": "168b9846-de60-4734-873e-96528f3c5eb2",
+          "url": "/promo/odeghda-obuvy-aksessuary/novyy-sezon-novye-plany-neizmennyy-stil/"
+        },
+        {
+          "xml_id": "f1136327-a381-438b-b4ee-406116bbb2a0",
+          "url": "/promo/odeghda-obuvy-aksessuary/mgnovenie-mezhdu-tishinoy-i-dvizheniem/"
+        },
+        {
+          "xml_id": "8d431c94-457a-440d-9611-a0917afa1d6f",
+          "url": "/promo/odeghda-obuvy-aksessuary/lakonichnyy-stil-s-askent/"
+        },
+        {
+          "xml_id": "10681604-831b-4cc6-b186-54c08cdc62ab",
+          "url": "/promo/odeghda-obuvy-aksessuary/udobstvo-v-kazhdom-prikosnovenii/"
+        },
+        {
+          "xml_id": "4d467761-bf7e-4dc4-862b-59a8b2317945",
+          "url": "/promo/krasota-i-zdorovye/produkty-dlya-krasoty-i-zdorovya-s-vygodoy/"
+        },
+        {
+          "xml_id": "71178b20-fe81-4514-a34a-ffce99c6efd9",
+          "url": "/promo/produkty-pitaniya/zakaz-tovarov-v-globus-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "ec4b95bb-a969-4e31-88e7-c834b205add2",
+          "url": "/promo/produkty-pitaniya/zakaz-edy-iz-restoranov-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "156eb57f-9830-445d-a45f-3df0b9807911",
+          "url": "/promo/internet-tv-svyazy/data-tarif-allo-inkognito-300-gb-na-10-vygodnee/"
+        },
+        {
+          "xml_id": "0a7e97a2-c2c7-4e55-b913-6add416db90b",
+          "url": "/promo/internet-tv-svyazy/tarify-mobilnoy-svyazi-i-virtualnoy-ats-so-skidkoy/"
+        },
+        {
+          "xml_id": "37467721-c2dd-45c7-b31b-c0d0824900d2",
+          "url": "/promo/strahovanie/nadyezhnoe-strakhovanie-vashey-kvartiry/"
+        },
+        {
+          "xml_id": "0a45934a-7cb2-4b31-a4f2-514231a89a7f",
+          "url": "/promo/avtovladelycam/poluchite-bonus-za-oformlenie-osago-5/"
+        },
+        {
+          "xml_id": "c553cc16-148a-4738-9c28-1656ca4eb53d",
+          "url": "/promo/strahovanie/vygodnoe-strakhovanie-ipoteki-6/"
+        },
+        {
+          "xml_id": "c6cb4b34-6270-4856-acde-927adfc2362f",
+          "url": "/promo/razvlecheniya/kino-i-videovselennye-v-odnoy-podpiske/"
+        },
+        {
+          "xml_id": "6160b8c8-411b-45f9-93c6-cbf781748bf6",
+          "url": "/promo/razvlecheniya/do-goda-podpiski-na-24tv-1/"
+        },
+        {
+          "xml_id": "16fbd964-7931-49ca-b70a-06fdbb43b019",
+          "url": "/promo/krasota-i-zdorovye/sekrety-krasoty/"
+        },
+        {
+          "xml_id": "a7394008-efc4-45a1-b817-68173c470e95",
+          "url": "/promo/yuvelirnye-izdeliya/podarok-dlya-osobennykh-momentov-2/"
+        },
+        {
+          "xml_id": "ea745c57-32bd-4b1a-8116-0136436994fe",
+          "url": "/promo/krasota-i-zdorovye/brendovye-tovary-odezhda-i-obuv-iz-ameriki-8/"
+        },
+        {
+          "xml_id": "9239596a-0fca-46f2-b7bf-9d0825e0cbb9",
+          "url": "/promo/yuvelirnye-izdeliya/modnye-yuvelirnye-ukrasheniya-4/"
+        },
+        {
+          "xml_id": "80e6a87f-9957-4736-8951-7f1c7494ab96",
+          "url": "/promo/dlya-ghivotnyh/s-zabotoy-o-svoikh-pitomtsakh-4/"
+        },
+        {
+          "xml_id": "6ea2c37a-6695-430c-9745-4d2b22ba7403",
+          "url": "/promo/odeghda-obuvy-aksessuary/vesyeloe-detstvo-s-20-v-kari-kids/"
+        },
+        {
+          "xml_id": "79decbcc-7c66-4833-8f59-6d05ba345d4e",
+          "url": "/promo/odeghda-obuvy-aksessuary/2-000-prichin-lyubit-kari/"
+        },
+        {
+          "xml_id": "5e8f5485-e8ba-4152-ac1f-499dc754bcd6",
+          "url": "/promo/cvety/tsvety-dlya-osobykh-momentov-s-fmart-by-flowwow-2/"
+        },
+        {
+          "xml_id": "f194ee87-ae41-41e7-8a8d-87d061b2dffd",
+          "url": "/promo/produkty-pitaniya/gotovaya-i-vkusnaya-eda-s-dostavkoy-1/"
+        },
+        {
+          "xml_id": "caba7499-8e2f-475c-9254-0121f38746a5",
+          "url": "/promo/produkty-pitaniya/khudeyte-legko-khudeyte-so-vkusom-1/"
+        },
+        {
+          "xml_id": "2d23d32b-a4ea-418e-bfff-7f8ff052bce0",
+          "url": "/promo/transport/oplata-poezdok-smartfonom-s-vygodoy-cherez-sbp-s-ispolzovaniem-universalnogo-qr-koda-v-respublike-buryatiya/"
+        },
+        {
+          "xml_id": "b9c5919d-597e-4df4-8a09-5b86d7d3d792",
+          "url": "/promo/dlya-detey/gotovimsya-k-zime/"
+        },
+        {
+          "xml_id": "73784a33-9ad7-4b08-8ef4-c2f4f1d5fba3",
+          "url": "/promo/avtovladelycam/pomoshch-v-raznykh-zhiznennykh-situatsiyakh-ot-evakuatsii-do-yuridicheskikh-uslug/"
+        },
+        {
+          "xml_id": "9e569769-689c-4ffa-ac6c-916fbfce15f1",
+          "url": "/promo/puteshestviya-i-otdyh/zagadochnaya-kareliya-keshbek-za-otdykh-v-tsarstve-lesov-i-ozyer-1/"
+        },
+        {
+          "xml_id": "b8748a43-3b10-40ca-baea-d984767b4d1d",
+          "url": "/promo/krasota-i-zdorovye/kachestvenno-novyy-uroven-ukhoda-za-vashey-kozhey-1/"
+        },
+        {
+          "xml_id": "e94ac68a-39f2-4e2f-a904-f87da81ec1a9",
+          "url": "/promo/dlya-doma-i-sada/dizayn-interera-dlya-vashego-doma-onlayn-po-vsey-rossii/"
+        },
+        {
+          "xml_id": "1c7c4fd8-c267-4790-9c82-e45992fdeaa2",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-seychas-otdykhayte-vygodno-s-komfortom-1/"
+        },
+        {
+          "xml_id": "6747a623-af1a-4215-8ac4-6f622b025532",
+          "url": "/promo/raznoe/deshyevyy-internet-za-granitsey-ot-rouming-net-s-sbp/"
+        },
+        {
+          "xml_id": "cb81e763-7ec6-4206-a278-2ba25d10532c",
+          "url": "/promo/puteshestviya-i-otdyh/prirodnyy-gedonizm-i-gastronomiya-v-dvukh-chasakh-ot-sankt-peterburga-1/"
+        },
+        {
+          "xml_id": "572f80af-f379-4276-ba98-8f6080fb671f",
+          "url": "/promo/puteshestviya-i-otdyh/otel-v-tsentre-klyuchevykh-lokatsiy-karelii/"
+        },
+        {
+          "xml_id": "eb66c584-29be-4321-955c-b75ba68164fd",
+          "url": "/promo/puteshestviya-i-otdyh/kurort-bez-viz-i-perelyetov-v-chase-ot-sankt-peterburga/"
+        },
+        {
+          "xml_id": "fe104eff-5efb-4583-9ba9-194df03a5f03",
+          "url": "/promo/odeghda-obuvy-aksessuary/pervyy-kupalnik-k-moryu-i-keshbek/"
+        },
+        {
+          "xml_id": "49574e6c-5af3-45bc-8f13-37b2bc57cd6c",
+          "url": "/promo/puteshestviya-i-otdyh/novogodnie-kanikuly-v-udmurtii/"
+        },
+        {
+          "xml_id": "a4f17387-237f-4a63-9bb2-cbeae3ba10ff",
+          "url": "/promo/puteshestviya-i-otdyh/znakomstvo-s-udmurtiey/"
+        },
+        {
+          "xml_id": "6fb8e24e-567e-4c02-93c3-74176ce86b91",
+          "url": "/promo/puteshestviya-i-otdyh/vlyubitsya-v-udmurtiyu/"
+        },
+        {
+          "xml_id": "4b7587be-f8f8-4a0e-9676-fa7d939a7f98",
+          "url": "/promo/puteshestviya-i-otdyh/udmurtiya-s-yuga-na-sever/"
+        },
+        {
+          "xml_id": "951e150c-66c4-4fed-b2c1-f4f36557e2c9",
+          "url": "/promo/puteshestviya-i-otdyh/broniruyte-tury-oteli-kruizy-s-vygodoy-2/"
+        },
+        {
+          "xml_id": "a28e4020-12b0-4a60-bce6-e2620d47eb7c",
+          "url": "/promo/puteshestviya-i-otdyh/severnyy-dzen-na-beregu-reki-svir-1/"
+        },
+        {
+          "xml_id": "ab5d0e5f-408b-4629-95b3-3fe3e6d84d3f",
+          "url": "/promo/strahovanie/poluchite-nalogovyy-vychet-bystro-i-legko-s-vygodoy-za-oplatu-cherez-sbp-2/"
+        },
+        {
+          "xml_id": "cae48dc2-cdca-4f12-b228-11d667ad67eb",
+          "url": "/promo/obuchenie-i-kursy/proydite-it-obuchenie-s-keshbekom/"
+        },
+        {
+          "xml_id": "7b8d4b7a-0d48-42a5-b5d4-038523efd3a5",
+          "url": "/promo/raznoe/aksessuary-dlya-volos-i-gidrogelevye-plenki-dlya-smartfonov/"
+        },
+        {
+          "xml_id": "0cfab95b-4f70-4b0c-9513-221c1e922383",
+          "url": "/promo/krasota-i-zdorovye/brendovaya-odezhda-i-tovari-dlya-zdorovya-iz-za-rubeja/"
+        },
+        {
+          "xml_id": "d6685045-9225-4c21-ab3a-a4844fee19d2",
+          "url": "/promo/krasota-i-zdorovye/zdorove-pod-kontrolem-9/"
+        },
+        {
+          "xml_id": "03df478e-8a99-499a-b63b-41becd34f4aa",
+          "url": "/promo/krasota-i-zdorovye/zabota-o-zdorove-s-vygodoy-10/"
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "region_key": "msk",
+      "ui_region": "Москва и МО",
+      "source_url": "https://vamprivet.ru/promo/internet-tv-svyazy/svyaz-bez-granits/",
+      "observed_at": "2026-12-03T12:13:40.272Z",
+      "data": {
+        "content": {
+          "promoDetail": {
+            "promo": {
+              "promoAction": {
+                "xml_id": "403d5f39-1d22-40b9-98d0-213dce5bbcb0",
+                "url": "/promo/internet-tv-svyazy/svyaz-bez-granits/",
+                "name": "Связь без границ ",
+                "owner": {
+                  "logo": [],
+                  "name": "СанСим",
+                  "brandImage": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/8221faa32900492f8307668767ac4b9e"
+                },
+                "templates": [
+                  {
+                    "templateId": 1,
+                    "templateName": "period",
+                    "templateTitle": "Срок проведения",
+                    "templateText": "с 31 июля 2025 по 31 декабря 2026",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/51db1dfc97494a93b11ac75651e60b9f"
+                  },
+                  {
+                    "templateId": 2,
+                    "templateName": "conditions",
+                    "templateTitle": "Условия акции",
+                    "templateText": "<p>&ndash; Зарегистрируйтесь в Программе лояльности на<a href=\"http://privetmir.ru/\" target=\"_blank\"> </a><a href=\"http://vamprivet.ru/\">vamprivet.ru</a> или в мобильном приложении &laquo;Привет!&raquo;<br />&ndash; Для получения промокода нажмите кнопку &laquo;Получить промокод&raquo;<br />&ndash; Ваш промокод будет отображаться в Личном кабинете на <a href=\"https://vamprivet.ru/\">vamprivet.ru</a> и в приложении &laquo;Привет!&raquo; в разделе &laquo;Промокоды и подарки&raquo;. Успейте получить его до 31 декабря 2026, а активировать до 31 января 2027<br />&ndash; При оформлении заявки на тариф &laquo;Безлимитный 8800 +Профи&raquo; <a href=\"https://www.sunsim.ru/free-8800-profi?utm-source=privetmir&amp;utm-medium=website&amp;utm-campaign=ss-8800-profi-privetmir&amp;utm-content=banner\" target=\"_blank\">на сайте</a> &laquo;СанСим&raquo;&nbsp; промокод необходимо ввести в соответствующее поле или назвать менеджеру при оформлении в офисе<br />&ndash; Промокод применяется на тариф &laquo;Безлимитный 8800 + Профи&raquo; с безлимитными входящими звонками с максимальным тарифом Виртуальной АТС Профи бесплатно на 30 дней для самозанятых и ИП при оформлении на сайте &laquo;СанСим&raquo;<br />&ndash; Подключить номер 8800 можно онлайн или оставив заявку на <a href=\"https://www.sunsim.ru/free-8800-profi?utm-source=privetmir&amp;utm-medium=website&amp;utm-campaign=ss-8800-profi-privetmir&amp;utm-content=banner\" target=\"_blank\">сайте</a><br />&ndash; Промокод не распространяется на абонентскую плату за категорию номера, а также не распространяется на абонентскую плату за мобильную связь. Промокод нельзя обменять на денежный эквивалент</p><br/><p><strong>Важно<br /></strong>&ndash; Скидка применяется только на тариф &laquo;Безлимитный 8800 + Профи&raquo; с неограниченными входящими звонками с максимальным тарифом Виртуальной АТС Профи бесплатно на 30 дней для самозанятых и ИП и не суммируется с другими скидками, не может быть выдана в денежном выражении<br />&ndash; В данной акции участвуют только номера 8800 категории &laquo;простой&raquo;. 8800 номера Всех остальных категорий не участвуют в данной акции<br />&ndash; Акция действует только для пользователей, которые никогда ранее не являлись клиентами Организатора акции и его партнёров<br />&ndash; Участие в акции возможно один раз в течение всего срока акции. Повторное участие в акции не допускается</p>",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/b325886dc4de4db7beaff893aff619e6"
+                  },
+                  {
+                    "templateId": 7,
+                    "templateName": "rules",
+                    "templateTitle": "",
+                    "templateText": "<a href=\"/_bimages/loyalty-action/fc9007d2909648b4afeafd0676ca5393\" target=\"_blank\" rel=\"nofollow noreferrer\">Правила акции</a>",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/7cc6bdb105754e3683cc7f0a6e949724"
+                  },
+                  {
+                    "templateId": 8,
+                    "templateName": "site",
+                    "templateTitle": "",
+                    "templateText": "<a href=\"https://www.sunsim.ru/discounts-privet-mir\" target=\"_blank\" rel=\"nofollow\">Сайт партнёра</a>",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/1ed634528711496e965ab2bbfa4324fc"
+                  },
+                  {
+                    "templateId": 9,
+                    "templateName": "disclamer",
+                    "templateTitle": null,
+                    "templateText": "<p>Акция проводится с &laquo;31&raquo; июля 2025 г. по &laquo;31&raquo; декабря 2026 г. Промокод является уникальным и применяется один раз. Сведения об Организаторе Акции, о правилах её проведения, количестве промокодов, сроках, месте и порядке их получения и применения доступны на <a href=\"https://www.sunsim.ru/free-8800-profi?utm-source=privetmir&amp;utm-medium=website&amp;utm-campaign=ss-8800-profi-privetmir&amp;utm-content=banner\" target=\"_blank\">сайте</a>&nbsp;</p>",
+                    "templateIcon": ""
+                  }
+                ],
+                "desc": {
+                  "number": {
+                    "PREFIX": "",
+                    "AMOUNT": "30 дней"
+                  },
+                  "text": "<p>бесплатного тарифа «Безлимитный 8800 + Профи»</p>\n<p> </p>"
+                },
+                "short_desc": "Оператор связи",
+                "startDate": "31.07.2025",
+                "endDate": "31.12.2026",
+                "promoBadges": [],
+                "promoIsCancelled": false,
+                "promoIsFinished": false,
+                "promoIsStarted": true,
+                "status": "active",
+                "perPromoActionLimit": 1,
+                "clientTimeLimit": null,
+                "prizeIsSuspended": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "region_key": "msk",
+      "ui_region": "Москва и МО",
+      "source_url": "https://vamprivet.ru/promo/internet-tv-svyazy/rezervnyy-nomer-dlya-vashego-mobilnogo-navsegda/",
+      "observed_at": "2026-12-03T12:13:46.460Z",
+      "data": {
+        "content": {
+          "promoDetail": {
+            "promo": {
+              "promoAction": {
+                "xml_id": "19921156-9fbf-4e9f-a7ed-2c7f11bace7f",
+                "url": "/promo/internet-tv-svyazy/rezervnyy-nomer-dlya-vashego-mobilnogo-navsegda/",
+                "name": "Резервный номер для вашего мобильного навсегда",
+                "owner": {
+                  "logo": [],
+                  "name": "СанСим",
+                  "brandImage": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/8221faa32900492f8307668767ac4b9e"
+                },
+                "templates": [
+                  {
+                    "templateId": 1,
+                    "templateName": "period",
+                    "templateTitle": "Срок проведения",
+                    "templateText": "с 31 июля 2025 по 31 декабря 2026",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/51db1dfc97494a93b11ac75651e60b9f"
+                  },
+                  {
+                    "templateId": 2,
+                    "templateName": "conditions",
+                    "templateTitle": "Условия акции",
+                    "templateText": "<p>&ndash; Зарегистрируйтесь в Программе лояльности на<a href=\"http://privetmir.ru/\" target=\"_blank\"> </a><a href=\"http://vamprivet.ru/\">vamprivet.ru</a> или в мобильном приложении &laquo;Привет!&raquo;<br />&ndash; Для получения промокода нажмите кнопку &laquo;Получить промокод&raquo;<br />&ndash; Ваш промокод будет отображаться в Личном кабинете на <a href=\"https://vamprivet.ru/\">vamprivet.ru</a> и в приложении &laquo;Привет!&raquo; в разделе &laquo;Промокоды и подарки&raquo;. Успейте получить его до 31 декабря 2026, а активировать до 31 января 2027<br />&ndash; При оформлении заявки на тариф СанСим &laquo;Бесплатный резервный номер для каждого навсегда&raquo; <a href=\"https://www.sunsim.ru/freenumber?utm-source=privetmir&amp;utm-medium=website&amp;utm-campaign=ss-free-virtual-number-forever-privetmir&amp;utm-content=banner\" target=\"_blank\">на сайте</a> &laquo;СанСим&raquo; промокод необходимо ввести в соответствующее поле или назвать менеджеру при оформлении в офисе</p><br/><p><strong>Важно<br /></strong>&ndash; Один клиент может использовать только 1 промокод и только 1 раз на сайте &laquo;СанСим&raquo;<br />&ndash; Промокод применяется на тариф СанСим &laquo;Бесплатный резервный номер для каждого навсегда&raquo; при оформлении в СанСим</p>",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/b325886dc4de4db7beaff893aff619e6"
+                  },
+                  {
+                    "templateId": 7,
+                    "templateName": "rules",
+                    "templateTitle": "",
+                    "templateText": "<a href=\"/_bimages/loyalty-action/a2bf1116dc0b48159bc3d48aa357ac6d\" target=\"_blank\" rel=\"nofollow noreferrer\">Правила акции</a>",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/7cc6bdb105754e3683cc7f0a6e949724"
+                  },
+                  {
+                    "templateId": 8,
+                    "templateName": "site",
+                    "templateTitle": "",
+                    "templateText": "<a href=\"https://www.sunsim.ru/discounts-privet-mir\" target=\"_blank\" rel=\"nofollow\">Сайт партнёра</a>",
+                    "templateIcon": "https://1sx3iqv03l.a.trbcdn.net/_bimages/loyalty-action/1ed634528711496e965ab2bbfa4324fc"
+                  },
+                  {
+                    "templateId": 9,
+                    "templateName": "disclamer",
+                    "templateTitle": null,
+                    "templateText": "<p>Акция проводится с &laquo;31&raquo; июля 2025 г. по &laquo;31&raquo; декабря 2026 г. Промокод является уникальным и применяется один раз. Сведения об Организаторе Акции, о правилах её проведения, количестве промокодов, сроках, месте и порядке их получения и применения доступны на <a href=\"https://www.sunsim.ru/freenumber?utm-source=privetmir&amp;utm-medium=website&amp;utm-campaign=ss-free-virtual-number-forever-privetmir&amp;utm-content=banner\" target=\"_blank\">сайте</a></p>",
+                    "templateIcon": ""
+                  }
+                ],
+                "desc": {
+                  "number": {
+                    "PREFIX": "",
+                    "AMOUNT": "Бесплатный резервный номер"
+                  },
+                  "text": "<p>от оператора «СанСим»</p>\n<p> </p>"
+                },
+                "short_desc": "Оператор связи",
+                "startDate": "31.07.2025",
+                "endDate": "31.12.2026",
+                "promoBadges": [],
+                "promoIsCancelled": false,
+                "promoIsFinished": false,
+                "promoIsStarted": true,
+                "status": "active",
+                "perPromoActionLimit": 1,
+                "clientTimeLimit": null,
+                "prizeIsSuspended": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "phase": "detail",
+      "region_key": "msk",
+      "source_url": "https://vamprivet.ru/promo/avtovladelycam/samoe-to-dlya-avto-5/",
+      "observed_at": "2026-12-03T12:14:19.839Z",
+      "error": "timeout: matching public detail"
+    },
+    {
+      "phase": "detail",
+      "region_key": "msk",
+      "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/avtorskie-ekskursii-ot-opytnykh-gidov-3/",
+      "observed_at": "2026-12-03T12:15:00.120Z",
+      "error": "timeout: matching public detail"
+    },
+    {
+      "phase": "detail",
+      "region_key": "msk",
+      "source_url": "https://vamprivet.ru/promo/razvlecheniya/znakomstvo-s-terrariumnymi-zhivotnymi-2/",
+      "observed_at": "2026-12-03T12:15:40.890Z",
+      "error": "timeout: matching public detail"
+    },
+    {
+      "phase": "detail",
+      "region_key": "msk",
+      "source_url": "https://vamprivet.ru/promo/transport/komfort-za-rubezhom-1/",
+      "observed_at": "2026-12-03T12:16:14.324Z",
+      "error": "timeout: matching public detail"
+    }
+  ]
+}

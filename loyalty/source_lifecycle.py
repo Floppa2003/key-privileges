@@ -60,6 +60,10 @@ def validate_inventories(bundle):
     """Only complete successful reads authorize reconciliation; fail on drift."""
     result = {}
     for report in bundle['sources']:
+        if report['source_id']=='mir' and 'mac_mir_snapshot' in report:
+            from mac_mir_snapshot import validate_report
+            validate_report(report,[record for record in bundle['records'] if record['source_id']=='mir'])
+            continue
         if report['source_id'] in EXPANSION_SOURCES:
             from expansion_common import snapshot
             sid=report['source_id']
@@ -110,14 +114,14 @@ def reconcile_rows(bundle, existing, incoming):
     from neva_mir import CAMPAIGN_ID as neva_mir_id
     from x5_partners import migration_holds
     protected_ids = migration_holds(bundle, existing_by_id, 'x5_partners_public' in snapshots)
-    ural_ids = {record['id'] for record in bundle['records'] if record['source_id'] in ('ural','ural_tiers')}
+    chronological_ids = {record['id'] for record in bundle['records'] if record['source_id'] in ('ural','ural_tiers','mir')}
     output, accepted = [], set()
     for row in incoming:
         prev = existing_by_id.get(row[0])
         if row[0] in protected_ids:
             continue
         if prev:
-            if row[0] in ural_ids and _stamp(prev[22]) > _stamp(row[22]):
+            if row[0] in chronological_ids and _stamp(prev[22]) > _stamp(row[22]):
                 continue
             if row[0] == neva_mir_id:
                 stored, incoming_time = _stamp(prev[22]), _stamp(row[22])
@@ -216,6 +220,8 @@ def health_summary(bundle, *, expected_sources=None):
         sid=r['source_id'];probe=configs.get(sid,{}).get('mode')=='probe'
         errors=r['errors'];count=r['normalized'];inventory=sid in FRESHNESS_DAYS
         complete=sid in snapshots if inventory else None
+        mac_mir = sid=='mir' and 'mac_mir_snapshot' in r
+        if mac_mir:complete=r['mac_mir_snapshot']['complete']
         categories=sorted({category(e.get('reason','unknown')) for e in errors})
         retired = (configs.get(sid, {}).get('mode') == 'retired_campaign'
                    and is_closed_powerbank_report(r))
@@ -231,6 +237,7 @@ def health_summary(bundle, *, expected_sources=None):
         # Optional probes and incomplete inventories are diagnostic, not a veto
         # on usable extracted records. Count mismatches still mean corrupt data.
         blocking=not probe and (counts[sid]!=count or (count==0 and not complete and not retired))
+        if mac_mir and not healthy:blocking=True
         if sid == 'mir_neva' and errors:
             # Its single archived row says nothing about the current inventory.
             blocking = True

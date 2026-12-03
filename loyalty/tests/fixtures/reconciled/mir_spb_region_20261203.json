@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-12-03T12:01:20.902Z",
+  "source_url": "https://vamprivet.ru/promo/",
+  "region_key": "spb",
+  "ui_label": "Санкт-Петербург и ЛО",
+  "catalog": {
+    "payment_type": "sbp",
+    "page": 1,
+    "page_title": "Акции СБП в Санкт-Петербург и ло",
+    "response_path": "/api/sankt-peterburg-i-lo/promo/filter-json",
+    "expected": 98
+  }
+}

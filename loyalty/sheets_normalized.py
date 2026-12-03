@@ -44,7 +44,7 @@ def prepare(bundle: dict) -> dict[str,list[list[str]]]:
     counts=Counter();ids=set();offers=[]
     for r in bundle['records']:
         validate_offer(r)
-        if r['id'] in ids or r['source_id'] not in sources or r['observed_at']!=observation_time(sources[r['source_id']]):
+        if r['id'] in ids or r['source_id'] not in sources or r['observed_at']!=observation_time(sources[r['source_id']],r):
             raise ValueError('Duplicate or foreign observation')
         ids.add(r['id']);counts[r['source_id']]+=1
         offers.append([r['id'],r['program'],r['partner_name'] or '',r['title'],r['category'] or '',
@@ -58,7 +58,7 @@ def prepare(bundle: dict) -> dict[str,list[list[str]]]:
             raise ValueError('Source counts/time contradict normalized records')
         reports.append([bundle['run_id']+':'+sid,bundle['run_id'],sid,r['name'],r['root'],r['status'],
           str(r['discovered']),str(r['normalized']),str(r['failed']),r['coverage'],r['region'] or '',
-          dump(r['errors']),observation_time(r) if 'mac_ural_observation' in r else r['observed_at'],VERSION])
+          dump(r['errors']),observation_time(r) if ('mac_ural_observation' in r or 'mac_mir_snapshot' in r) else r['observed_at'],VERSION])
     output={'parser_offers':offers,'parser_coverage':reports}
     for name,rows in output.items():
         plan_rows([SCHEMAS[name]],rows,len(SCHEMAS[name]))

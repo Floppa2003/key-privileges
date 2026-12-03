@@ -9,6 +9,14 @@ from mir_ui import collect_mir as collect_region, LISTING_REGIONS
 from source_diagnostics import error_record
 
 
+def record_semantics(raw):
+    value=copy.deepcopy(raw)
+    for field in ('content_sha256','observed_at'):value.pop(field,None)
+    for field in ('catalog_region','catalog_profiles','retrieval_attempts','retrieval_recovered_errors'):
+        value['details'].pop(field,None)
+    return value
+
+
 def merge_regions(catalogs):
     records={};semantics={};seen=set();meta={'shared_observations_merged':0,'errors':[]}
     for key,rows in catalogs:
@@ -18,10 +26,7 @@ def merge_regions(catalogs):
             row=copy.deepcopy(raw);identity=row['id']
             if identity in local:raise ValueError('duplicate_mir_native_record')
             local.add(identity)
-            value=copy.deepcopy(row)
-            for field in ('content_sha256','observed_at'):value.pop(field,None)
-            for field in ('catalog_region','catalog_profiles','retrieval_attempts','retrieval_recovered_errors'):
-                value['details'].pop(field,None)
+            value=record_semantics(row)
             listing={'region_key':key,'region':LISTING_REGIONS[key]['label'],
                      'payment_types':row['details'].get('catalog_profiles',[]),
                      'page_titles':row['details'].get('catalog_region'),

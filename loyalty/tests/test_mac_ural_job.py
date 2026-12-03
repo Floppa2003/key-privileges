@@ -3,12 +3,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from mac_ural_job import Github, atomic_write, blob_id, follow_run, is_recent, load
+from mac_ural_job import Github, atomic_write, blob_id, follow_run, is_recent, job, load
 
 FIX = Path(__file__).parent / 'fixtures' / 'reconciled'
 PUBLIC = (FIX / 'ural_wings_rules_20261114.html').read_bytes()
@@ -96,6 +97,7 @@ class MacUralDeliveryTests(unittest.TestCase):
             receipt = {'day': '2026-12-03', 'blob': blob_id(PUBLIC), 'run_id': 42}
             self.assertTrue(follow_run(client, receipt, path, NOW))
             self.assertEqual(client.api.call_count, 1)
+            client.api.assert_called_with('actions/runs/42/rerun', method='POST')
             self.assertTrue(follow_run(client, receipt, path, NOW + timedelta(minutes=15)))
             self.assertEqual(client.api.call_count, 1)
             self.assertTrue(follow_run(client, receipt, path, NOW + timedelta(minutes=30)))
@@ -128,6 +130,60 @@ class MacUralDeliveryTests(unittest.TestCase):
         ]
         with patch.object(client, 'api', return_value={'total_count': 2, 'jobs': jobs}):
             self.assertFalse(client.published(42))
+
+    def test_mir_dispatch_cannot_update_ural_scope(self):
+        client = Github('/unused', 'mir')
+        with patch.object(client, 'api') as api:
+            client.dispatch(blob_id(PUBLIC))
+            inputs = api.call_args.kwargs['body']['inputs']
+            self.assertEqual(inputs, {'sources': 'mir', 'publish': 'true',
+                                     'mac_capture_source': 'mir', 'mac_capture_sha': blob_id(PUBLIC)})
+            client.file()
+            self.assertIn('contents/mir.json?', api.call_args.args[0])
+
+    def test_mir_cannot_reuse_an_ural_dispatch_receipt(self):
+        client = Github('/unused', 'mir')
+        run = {'id': 42, 'repository': {'full_name': 'Floppa2003/key-privileges'},
+               'event': 'workflow_dispatch', 'head_branch': 'main',
+               'path': '.github/workflows/loyalty.yml', 'display_title': 'Ural Mac ' + blob_id(PUBLIC)}
+        with patch.object(client, 'api', return_value=run):
+            with self.assertRaisesRegex(ValueError, 'identity'):
+                client.run(42, blob_id(PUBLIC))
+
+    def test_mir_catalogue_size_changes_compare_capture_intervals(self):
+        client = Github('/unused', 'mir')
+        prior = PUBLIC + b'\n'
+        with patch.object(client, 'file', return_value={'sha': blob_id(prior), 'size': len(prior)}), \
+                patch('mac_ural_job.observations', side_effect=[
+                    (NOW - timedelta(hours=2), NOW - timedelta(hours=1)),
+                    (NOW - timedelta(minutes=45), NOW, NOW - timedelta(minutes=30))]), \
+                patch.object(client, 'api', return_value=prior) as api:
+            self.assertEqual(client.upload(PUBLIC, NOW), blob_id(prior))
+            self.assertEqual(api.call_count, 1)
+
+    def test_interrupted_mir_capture_keeps_checkpoint_and_throttles_retry(self):
+        class FixedClock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return NOW
+
+        def interrupted(args, destination):
+            self.assertEqual(destination, args.state / 'capture.json')
+            Path(str(destination) + '.partial').write_text('{"status":"collecting"}')
+            raise RuntimeError('interrupted')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            args = SimpleNamespace(state=Path(tmp), source_set='mir', gh=Path('/unused'))
+            with patch('mac_ural_job.datetime', FixedClock), \
+                    patch('mac_ural_job.capture', side_effect=interrupted) as capture, \
+                    patch('mac_ural_job.Github') as client:
+                with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+                    job(args)
+                self.assertEqual((args.state / 'capture.json.partial').read_text(), '{"status":"collecting"}')
+                self.assertFalse((args.state / 'pending.json').exists())
+                job(args)
+                self.assertEqual(capture.call_count, 1)
+                client.return_value.upload.assert_not_called()
 
 
 if __name__ == '__main__':
