@@ -341,6 +341,9 @@ def inventory_digest(ids):
 def observation_time(report):
     if report['source_id'] == 'key' and 'key_hotel_inventory' in report:
         return report['key_hotel_inventory']['completed_at']
+    if report['source_id'] in ('ural','ural_tiers') and 'mac_ural_observation' in report:
+        from mac_ural_snapshot import validate_time
+        return validate_time(report['mac_ural_observation']['observed_at'], report['observed_at'])
     return report['observed_at']
 
 

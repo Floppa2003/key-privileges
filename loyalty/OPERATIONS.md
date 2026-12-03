@@ -22,6 +22,18 @@ Partial source failures must remain explicit and must not prevent usable records
 
 GitHub's schedule is best-effort: a future cron run is not certified by a manual test. Verify the actual run, source coverage and publication result. The user explicitly prohibits rental/subscription payments, server administration and an always-on laptop. Free API accounts are allowed; no repository/server purchase or paid external service is authorized.
 
+## Mac collection for Wings — 2026-12-03
+
+The user authorized a local collector using the same macOS scheduling pattern as the investment collector. `mac_ural_capture.mjs` reads the public partner catalogue and complete Wings rules in an isolated ordinary Chrome profile. The observed catalogue IDs must match the rendered cards. The existing Python adapters parse the captured terms.
+
+`mac_ural_job.py` runs as `local.loyalty.ural-collector`. It checks every quarter hour and when loaded, with one successful daily capture starting at 05:00 Moscow time. A sleeping Mac can catch up after waking, and a powered-off Mac after the user logs in. Delayed availability delays the source observation. The task requires the signed-in macOS user session, installed Chrome, Node and existing GitHub CLI authorization.
+
+Install both scripts together under `~/Library/Application Support/loyalty-ural/bin/`, then run `/usr/bin/python3 mac_ural_job.py --install` from that directory. The private parent directory contains the pending payload, lock, logs and `receipt.json`. A complete receipt requires the exact GitHub run and its `publish` job to succeed. Failed jobs have two bounded retries after at least 30 minutes. Repeated collection attempts are spaced at least 45 minutes apart.
+
+The public payload goes to `ural.json` on `loyalty-mac-data`. The normal daily workflow accepts observations from the current Moscow date. A device dispatch additionally binds the exact Git blob through `mac_capture_sha`. Both paths preserve the source observation time. GitHub performs the existing Sheets publication and readback. A stale or invalid optional snapshot falls through to the existing source reader, and a rejected explicitly requested snapshot fails the source check.
+
+Pause the Mac task with `launchctl bootout gui/$(id -u)/local.loyalty.ural-collector`. Its installation command registers it again.
+
 ## Authorized account sources — scope extension, not a deployed adapter
 
 On 2026-09-15 the user explicitly permitted using their own accounts, including creating/activating a CoralBonus account, to increase original-source coverage. Anonymous-only access is no longer a project-wide product constraint. Use the ordinary account flow and only the user's authorized access; account IDs are identifiers, not substitutes for a valid session. New paid commitments, purchases, bonus spending and coupon redemption are not implied by authorization to read discounts.

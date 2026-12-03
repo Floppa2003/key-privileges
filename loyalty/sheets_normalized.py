@@ -58,7 +58,7 @@ def prepare(bundle: dict) -> dict[str,list[list[str]]]:
             raise ValueError('Source counts/time contradict normalized records')
         reports.append([bundle['run_id']+':'+sid,bundle['run_id'],sid,r['name'],r['root'],r['status'],
           str(r['discovered']),str(r['normalized']),str(r['failed']),r['coverage'],r['region'] or '',
-          dump(r['errors']),r['observed_at'],VERSION])
+          dump(r['errors']),observation_time(r) if 'mac_ural_observation' in r else r['observed_at'],VERSION])
     output={'parser_offers':offers,'parser_coverage':reports}
     for name,rows in output.items():
         plan_rows([SCHEMAS[name]],rows,len(SCHEMAS[name]))

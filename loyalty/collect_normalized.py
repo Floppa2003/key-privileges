@@ -208,7 +208,7 @@ async def read_html_page(client, cfg, report):
         return await attempt(True)
 
 
-async def one(browser,cfg,now,limit):
+async def one(browser,cfg,now,limit,mac_snapshot=None,mac_blob=''):
     report={'source_id':cfg['id'],'name':cfg['name'],'root':cfg['url'],'status':'failed',
             'discovered':0,'normalized':0,'failed':0,'coverage':'not_collected',
             'region':None,'errors':[],'observed_at':now,
@@ -216,7 +216,22 @@ async def one(browser,cfg,now,limit):
     records=[];client=None
     deadline=time.monotonic()+source_budget(cfg)
     try:
-        if cfg['mode']=='key':records=await collect_key(report)
+        mac_snapshot = mac_snapshot or os.getenv('MAC_URAL_SNAPSHOT')
+        mac_blob = mac_blob or os.getenv('MAC_URAL_EXPECT_BLOB','')
+        imported = False
+        if (mac_snapshot or mac_blob) and cfg['id'] in ('ural','ural_tiers'):
+            from mac_ural_snapshot import read_snapshot
+            try:
+                records, evidence = read_snapshot(mac_snapshot,cfg['id'],now,limit,mac_blob)
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+                report['mac_ural_attempt'] = 'unavailable_or_invalid'
+                if mac_blob:
+                    raise ValueError('required_mac_ural_snapshot_rejected') from exc
+            else:
+                report.update(evidence)
+                imported = True
+        if imported:pass
+        elif cfg['mode']=='key':records=await collect_key(report)
         elif cfg['mode']=='retired_campaign' and cfg['id']=='t2_powerbank':
             closed_powerbank_report(report, now)
         elif cfg['mode']=='recovered':records=await collect_recovered(cfg,report,now,limit)

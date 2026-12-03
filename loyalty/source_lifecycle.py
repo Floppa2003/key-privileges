@@ -110,12 +110,15 @@ def reconcile_rows(bundle, existing, incoming):
     from neva_mir import CAMPAIGN_ID as neva_mir_id
     from x5_partners import migration_holds
     protected_ids = migration_holds(bundle, existing_by_id, 'x5_partners_public' in snapshots)
+    ural_ids = {record['id'] for record in bundle['records'] if record['source_id'] in ('ural','ural_tiers')}
     output, accepted = [], set()
     for row in incoming:
         prev = existing_by_id.get(row[0])
         if row[0] in protected_ids:
             continue
         if prev:
+            if row[0] in ural_ids and _stamp(prev[22]) > _stamp(row[22]):
+                continue
             if row[0] == neva_mir_id:
                 stored, incoming_time = _stamp(prev[22]), _stamp(row[22])
                 if stored > incoming_time or (stored == incoming_time and prev[15] == 'archived'
