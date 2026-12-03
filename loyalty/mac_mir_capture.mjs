@@ -180,7 +180,7 @@ async function collect(browser, snapshot, checkpoint) {
   const catalogs = [], details = [], responses = new Map(), requests = new Map(), tasks = new Set();
   const responseErrors = [];
   let denied, captureError, stopped = false;
-  const endTime = Date.now() + 2250_000;
+  const endTime = Date.now() + 3300_000;
   const check = () => {
     if (denied) throw Error(denied);
     if (captureError) throw Error(captureError);
@@ -258,7 +258,7 @@ async function collect(browser, snapshot, checkpoint) {
   const stop = () => { stopped = true; browser.call('Browser.close').catch(() => {}); };
   process.once('SIGTERM', stop);
   process.once('SIGINT', stop);
-  const deadline = setTimeout(stop, 2250_000);
+  const deadline = setTimeout(stop, 3300_000);
 
   async function firstPage(profile, region) {
     return until(async () => {
@@ -392,7 +392,7 @@ async function collect(browser, snapshot, checkpoint) {
           completed.add(regionKey + '|' + sourceURL);
         } catch (error) {
           snapshot.errors.push({phase: 'detail', region_key: regionKey, source_url: sourceURL, observed_at: new Date().toISOString(), error: error.message});
-          if (denied || captureError || stopped || Date.now() >= endTime) throw error;
+          if (error.message.startsWith('Chrome ') || denied || captureError || stopped || Date.now() >= endTime) throw error;
         }
         await checkpoint();
         attempted++;

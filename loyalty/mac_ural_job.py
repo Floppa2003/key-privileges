@@ -28,7 +28,7 @@ SOURCE_SETS = {
              'file': 'ural.json', 'collector': 'mac_ural_capture.mjs', 'timeout': 200,
              'sources': 'ural,ural_tiers', 'title': 'Ural Mac ', 'name': 'Ural'},
     'mir': {'label': 'local.loyalty.mir-collector', 'directory': 'loyalty-mir',
-            'file': 'mir.json', 'collector': 'mac_mir_capture.mjs', 'timeout': 2400,
+            'file': 'mir.json', 'collector': 'mac_mir_capture.mjs', 'timeout': 3600,
             'sources': 'mir', 'title': 'Mir Mac ', 'name': 'Mir'},
 }
 SOURCES = {'partners': 'https://www.uralairlines.ru/partners/',
@@ -342,7 +342,7 @@ def install(args):
             '--source-set', args.source_set,
             '--state', str(args.state), '--node', str(args.node), '--gh', str(args.gh)],
             'RunAtLoad': True, 'StartCalendarInterval': [{'Minute': i} for i in (0, 15, 30, 45)],
-            'ProcessType': 'Background', 'LimitLoadToSessionType': 'Aqua',
+            'ProcessType': 'Standard', 'LimitLoadToSessionType': 'Aqua',
             'StandardOutPath': str(args.state / 'job.log'), 'StandardErrorPath': str(args.state / 'errors.log'),
             'Umask': 0o077}
     encoded = plistlib.dumps(task)
