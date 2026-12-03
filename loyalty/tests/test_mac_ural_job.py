@@ -110,6 +110,25 @@ class MacUralDeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'identity'):
                 client.run(42, blob_id(PUBLIC))
 
+    def test_completed_publish_survives_retry_of_other_jobs(self):
+        client = Github('/unused')
+        jobs = [
+            {'id': 100, 'run_attempt': 1, 'name': 'publish', 'conclusion': 'success'},
+            {'id': 200, 'run_attempt': 2, 'name': 'source-health', 'conclusion': 'success'},
+        ]
+        with patch.object(client, 'api', return_value={'total_count': 2, 'jobs': jobs}) as api:
+            self.assertTrue(client.published(42))
+            self.assertIn('filter=all', api.call_args.args[0])
+
+    def test_newest_publish_attempt_takes_precedence(self):
+        client = Github('/unused')
+        jobs = [
+            {'id': 200, 'run_attempt': 2, 'name': 'publish', 'conclusion': 'failure'},
+            {'id': 100, 'run_attempt': 1, 'name': 'publish', 'conclusion': 'success'},
+        ]
+        with patch.object(client, 'api', return_value={'total_count': 2, 'jobs': jobs}):
+            self.assertFalse(client.published(42))
+
 
 if __name__ == '__main__':
     unittest.main()

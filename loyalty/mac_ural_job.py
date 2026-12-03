@@ -169,12 +169,13 @@ class Github:
         return run
 
     def published(self, run_id):
-        reply = self.api('actions/runs/%s/jobs?filter=latest&per_page=100' % run_id)
+        reply = self.api('actions/runs/%s/jobs?filter=all&per_page=100' % run_id)
         jobs = reply['jobs']
         if reply.get('total_count') != len(jobs):
             raise ValueError('Incomplete publication job status')
         publish = [j for j in jobs if j.get('name') == 'publish']
-        return len(publish) == 1 and publish[0].get('conclusion') == 'success'
+        latest = max(publish, key=lambda job: (job['run_attempt'], job['id']), default={})
+        return latest.get('conclusion') == 'success'
 
 
 def is_recent(value, now, minutes):
