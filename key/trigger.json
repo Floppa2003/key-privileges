@@ -1,4 +1,4 @@
 {
-  "request_id": "2026-09-11T01:20:00Z-refactor-e2e",
-  "reason": "verify_post_refactor_main"
+  "request_id": "2026-12-06T11:06:28Z-key-offer-only-fix",
+  "reason": "refresh_after_offer_only_schema_fix"
 }
