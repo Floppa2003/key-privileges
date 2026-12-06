@@ -22,7 +22,7 @@ const PLACE_KEY = /^[a-z0-9][a-z0-9-]*$/u;
 const EDITION = /^[0-9a-f]{24}$/u;
 const OFFER_FIELDS = ['id', 'hotel', 'title', 'terms', 'book', 'stay', 'bookBlackouts', 'stayBlackouts'];
 const HOTEL_FIELDS = ['id', 'city', 'name', 'brand', 'group', 'programs', 'foraRank', 'michelinKeys',
-  'coordinates', 'website', 'photo', 'descriptionRu', 'mark', 'networkOnly'];
+  'coordinates', 'website', 'photo', 'descriptionRu', 'mark', 'networkOnly', 'offerOnly'];
 
 const object = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const literal = value => typeof value === 'string' && value.trim().length > 0;
@@ -93,7 +93,9 @@ function validateHotel(hotel, placeKeys, hotelIds) {
   for (const field of ['website', 'photo', 'mark']) {
     check(!Object.hasOwn(hotel, field) || literal(hotel[field]), `Invalid hotel ${field} ${hotel.id}`);
   }
-  check(!Object.hasOwn(hotel, 'networkOnly') || typeof hotel.networkOnly === 'boolean', `Invalid hotel networkOnly ${hotel.id}`);
+  for (const field of ['networkOnly', 'offerOnly']) {
+    check(!Object.hasOwn(hotel, field) || typeof hotel[field] === 'boolean', `Invalid hotel ${field} ${hotel.id}`);
+  }
   check(!Object.hasOwn(hotel, 'descriptionRu') || clauses(hotel.descriptionRu), `Invalid hotel description ${hotel.id}`);
   if (Object.hasOwn(hotel, 'coordinates')) {
     const coords = hotel.coordinates;

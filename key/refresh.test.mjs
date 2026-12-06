@@ -113,8 +113,25 @@ test('indexes exact hotel programme scopes and distinguishes absent terms', () =
   assert.deepEqual(activePropertyIds(catalog, '2027-01-01'), [FOUR_SEASONS]);
 });
 
+test('preserves the boolean offerOnly flag on public hotel records', () => {
+  const input = hotelFixture();
+  const city = 'fora-3cc2d759bae0f510';
+  input.destinations.push({ key: city, en: 'Rutherford', name: 'Rutherford, California, United States', country: 'United States' });
+  const hotel = {
+    id: '14786ddf-5123-43c8-ae27-9b5357a648ba', city, name: 'Auberge Du Soleil',
+    brand: '', group: '', programs: [], networkOnly: true, offerOnly: true,
+  };
+  input.hotels.push(hotel);
+  for (const flag of [true, false]) {
+    hotel.offerOnly = flag;
+    assert.equal(validateHotelCatalog(input).catalog.hotels.at(-1).offerOnly, flag);
+  }
+});
+
 test('rejects broken catalogue cross-references, invalid dates and divergent programme duplicates', () => {
   const invalidCases = [
+    [/Invalid hotel offerOnly/u, p => { p.hotels[0].offerOnly = 'true'; }],
+    [/Unexpected hotel field/u, p => { p.hotels[0].unrecognized = true; }],
     [/hotel city/u, p => { p.hotels[0].city = 'missing'; }],
     [/duplicate destination key/iu, p => p.destinations.push(p.cities[0])],
     [/duplicate hotel ID/iu, p => p.hotels.push(p.hotels[0])],
