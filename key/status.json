@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "ok": true,
-  "fetched_at": "2026-12-06T11:06:51.293Z",
-  "completed_at": "2026-12-06T11:12:31.096Z",
-  "request_id": "2026-12-06T11:06:28Z-key-offer-only-fix",
-  "triggered_by": "push",
+  "fetched_at": "2026-12-06T20:28:46.240Z",
+  "completed_at": "2026-12-06T20:34:27.036Z",
+  "request_id": null,
+  "triggered_by": "schedule",
   "partner_count": 23,
   "special_offer_count": 5,
   "remote_ok": true,
@@ -40,7 +40,7 @@
     "private_content_collected": false
   },
   "hotel_collection_provenance": {
-    "fetched_at": "2026-12-06T11:06:51.293Z",
+    "fetched_at": "2026-12-06T20:28:46.240Z",
     "catalog_sha256": "04d78eecae9c82f624a14eaa8f1fd8d1032addbe11406c9aad0bad4703d36ab9",
     "verified_receipt_count": 1348
   },
