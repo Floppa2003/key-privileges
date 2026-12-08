@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "ok": true,
-  "fetched_at": "2026-12-08T01:57:48.353Z",
-  "completed_at": "2026-12-08T02:03:27.076Z",
+  "fetched_at": "2026-12-08T18:19:54.660Z",
+  "completed_at": "2026-12-08T18:25:34.548Z",
   "request_id": null,
   "triggered_by": "schedule",
   "partner_count": 23,
   "special_offer_count": 5,
-  "remote_ok": false,
-  "source_mode": "netlify",
+  "remote_ok": true,
+  "source_mode": "netlify+supabase",
   "content_sha256": "e5de5fa71fd0a40f77b4167ea42f380374b96a732b5c3f89c744570e850b9fef",
   "hotel_collection_coverage": {
     "hotel_index": {
@@ -40,11 +40,9 @@
     "private_content_collected": false
   },
   "hotel_collection_provenance": {
-    "fetched_at": "2026-12-08T01:57:48.353Z",
+    "fetched_at": "2026-12-08T18:19:54.660Z",
     "catalog_sha256": "04d78eecae9c82f624a14eaa8f1fd8d1032addbe11406c9aad0bad4703d36ab9",
     "verified_receipt_count": 1347
   },
-  "warnings": [
-    "Supabase content override unavailable: https://qymhzqkenzsgszogkcdq.supabase.co/functions/v1/miniapp-content?locale=ru&environment=production returned HTTP 402"
-  ]
+  "warnings": []
 }

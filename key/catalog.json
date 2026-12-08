@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-08T01:57:48.353Z",
-  "completed_at": "2026-12-08T02:03:27.076Z",
-  "source_mode": "netlify",
-  "remote_ok": false,
+  "fetched_at": "2026-12-08T18:19:54.660Z",
+  "completed_at": "2026-12-08T18:25:34.548Z",
+  "source_mode": "netlify+supabase",
+  "remote_ok": true,
   "source_urls": {
     "base_catalog": "https://traveltg-bot.netlify.app/lib/data.js",
     "content_contract": "https://traveltg-bot.netlify.app/lib/content/contract.js",
@@ -13,7 +13,11 @@
     "hotel_offer_endpoint": "https://traveltg-bot.netlify.app/.netlify/functions/hotel-collection-offers",
     "hotel_offer_detail_prefix": "https://traveltg-bot.netlify.app/partners?offer="
   },
-  "remote_snapshot": null,
+  "remote_snapshot": {
+    "version": 2,
+    "published_at": null,
+    "schema_version": 1
+  },
   "content_sha256": "e5de5fa71fd0a40f77b4167ea42f380374b96a732b5c3f89c744570e850b9fef",
   "partners": [
     {
@@ -208350,7 +208354,7 @@
       "private_content_collected": false
     },
     "provenance": {
-      "fetched_at": "2026-12-08T01:57:48.353Z",
+      "fetched_at": "2026-12-08T18:19:54.660Z",
       "catalog_sha256": "04d78eecae9c82f624a14eaa8f1fd8d1032addbe11406c9aad0bad4703d36ab9",
       "public_offer_receipt_sha256": {
         "001f4aa0-ed3f-4974-a8da-51b9228c7876": "4775edeebb57417c6029571c20b10e891ae0e4f893838a89b472ae7f1cf665e1",
