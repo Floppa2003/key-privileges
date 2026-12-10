@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-09T11:16:33.858Z",
-  "completed_at": "2026-12-09T11:20:37.491Z",
+  "fetched_at": "2026-12-10T02:58:33.199Z",
+  "completed_at": "2026-12-10T03:02:40.025Z",
   "source_mode": "netlify+supabase",
   "remote_ok": true,
   "source_urls": {
@@ -18,7 +18,7 @@
     "published_at": null,
     "schema_version": 1
   },
-  "content_sha256": "bf7182d94cb0819272c02cc6e972b0a058942b395c9deb6dfb9b74d3c2b8c3da",
+  "content_sha256": "126a5dce69e797c94bb8ce432bf0049cd7bf8a3d26c5878fe8853712834b2b4f",
   "partners": [
     {
       "id": "four-seasons",
@@ -199482,7 +199482,7 @@
       },
       "public_offers": {
         "scope": "public-property",
-        "as_of_date": "2026-12-09",
+        "as_of_date": "2026-12-10",
         "complete": true,
         "planned": 967,
         "succeeded": 967,
@@ -200466,7 +200466,7 @@
       "private_content_collected": false
     },
     "provenance": {
-      "fetched_at": "2026-12-09T11:16:33.858Z",
+      "fetched_at": "2026-12-10T02:58:33.199Z",
       "catalog_sha256": "04d78eecae9c82f624a14eaa8f1fd8d1032addbe11406c9aad0bad4703d36ab9",
       "public_offer_receipt_sha256": {
         "001f4aa0-ed3f-4974-a8da-51b9228c7876": "4775edeebb57417c6029571c20b10e891ae0e4f893838a89b472ae7f1cf665e1",
