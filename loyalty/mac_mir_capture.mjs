@@ -1,4 +1,4 @@
-// Collect the public Mir/SBP catalogue in an ordinary, isolated Chrome window.
+// Collect the public Mir/SBP catalogue in isolated, hidden Chrome targets.
 // Every regional detail comes from its own navigation and visible region label.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -18,6 +18,14 @@ const REGIONS = {
 const DETAIL_FIELDS = ['xml_id', 'url', 'name', 'owner', 'templates', 'desc', 'short_desc',
   'startDate', 'endDate', 'promoBadges', 'freeFormBlock', 'promoIsCancelled', 'promoIsFinished',
   'promoIsStarted', 'status', 'perPromoActionLimit', 'clientTimeLimit', 'prizeIsSuspended'];
+
+function reportError(error, context = {}) {
+  console.error(JSON.stringify({event: 'capture_error', observed_at: new Date().toISOString(),
+    ...context, error: error.message, method: error.method,
+    source_url: error.source_url || context.source_url,
+    cdp_code: error.cdp_code, cdp_message: error.cdp_message,
+    page_error: error.page_error, stack: error.stack}));
+}
 
 function moscowDay(date) {
   return new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Moscow'}).format(date);
@@ -123,25 +131,30 @@ class Browser {
         } else this.onEvent(message);
       }
     });
-    child.stdio[3].on('error', () => this.disconnect());
-    child.once('error', () => this.disconnect());
+    child.stdio[3].on('error', error => this.disconnect(error));
+    child.once('error', error => this.disconnect(error));
     child.once('exit', () => this.disconnect());
   }
-  disconnect() {
-    for (const callback of this.pending.values()) callback({error: true});
+  disconnect(error = {message: 'Chrome disconnected'}) {
+    for (const callback of this.pending.values()) callback({error});
     this.pending.clear();
   }
   call(method, params = {}, sessionId = this.session) {
-    if (this.child.stdio[3].destroyed) return Promise.reject(Error('Chrome disconnected'));
+    if (method === 'Page.navigate') this.pageURL = params.url;
+    const sourceURL = params.url || this.pageURL;
+    const failure = (message, detail) => Object.assign(Error(message), {
+      method, source_url: sourceURL, cdp_code: detail?.code, cdp_message: detail?.message,
+    });
+    if (this.child.stdio[3].destroyed) return Promise.reject(failure('Chrome disconnected'));
     const id = ++this.sequence;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(Error('Chrome timeout: ' + method));
+        reject(failure('Chrome timeout: ' + method));
       }, 12000);
       this.pending.set(id, message => {
         clearTimeout(timer);
-        if (message.error) reject(Error('Chrome command failed: ' + method));
+        if (message.error) reject(failure('Chrome command failed: ' + method, message.error));
         else resolve(message.result);
       });
       this.child.stdio[3].write(JSON.stringify({id, method, params, sessionId}) + '\0');
@@ -150,7 +163,12 @@ class Browser {
   async evaluate(fn, value) {
     const expression = '(' + fn.toString() + ')(' + JSON.stringify(value) + ')';
     const result = await this.call('Runtime.evaluate', {expression, returnByValue: true});
-    if (result.exceptionDetails) throw Error('public page DOM evaluation failed');
+    if (result.exceptionDetails) throw Object.assign(Error('public page DOM evaluation failed'), {
+      method: 'Runtime.evaluate', source_url: this.pageURL,
+      page_error: {text: result.exceptionDetails.text?.slice(0, 500),
+        description: result.exceptionDetails.exception?.description?.slice(0, 2000),
+        line: result.exceptionDetails.lineNumber, column: result.exceptionDetails.columnNumber},
+    });
     return result.result.value;
   }
 }
@@ -218,8 +236,11 @@ async function collect(browser, snapshot, checkpoint) {
         }}}}});
       }
     } catch (error) {
+      const reason = error instanceof SyntaxError ? Error('invalid response JSON') : error;
       responseErrors.push({phase: 'public_response', path: response.path, status: response.status,
-        error: error instanceof SyntaxError ? 'invalid response JSON' : error.message});
+        error: reason.message});
+      reportError(reason, {phase: 'public_response', path: response.path, status: response.status,
+        source_url: browser.pageURL});
     }
   }
   browser.onEvent = ({sessionId, method, params}) => {
@@ -353,9 +374,13 @@ async function collect(browser, snapshot, checkpoint) {
     }
   }
   try {
-    const {targetId} = await browser.call('Target.createTarget', {url: 'about:blank'});
+    // Chrome requires an initial frame before it can create hidden targets.
+    const bootstrap = await browser.call('Target.createTarget', {url: 'about:blank',
+      newWindow: true, windowState: 'minimized', background: true, focus: false});
+    const {targetId} = await browser.call('Target.createTarget', {url: 'about:blank', hidden: true, background: true});
     const {sessionId} = await browser.call('Target.attachToTarget', {targetId, flatten: true});
     browser.session = sessionId;
+    await browser.call('Target.closeTarget', {targetId: bootstrap.targetId});
     await browser.call('Network.enable', {maxResourceBufferSize: 6_000_000, maxTotalBufferSize: 12_000_000});
     for (const region of Object.values(REGIONS)) {
       const complete = snapshot.scopes.filter(s => s.region === region.label).map(s => s.payment);
@@ -392,6 +417,7 @@ async function collect(browser, snapshot, checkpoint) {
           completed.add(regionKey + '|' + sourceURL);
         } catch (error) {
           snapshot.errors.push({phase: 'detail', region_key: regionKey, source_url: sourceURL, observed_at: new Date().toISOString(), error: error.message});
+          reportError(error, {phase: 'detail', region_key: regionKey, source_url: sourceURL});
           if (error.message.startsWith('Chrome ') || denied || captureError || stopped || Date.now() >= endTime) throw error;
         }
         await checkpoint();
@@ -422,14 +448,15 @@ async function main(output) {
   await checkpoint();
   const profile = await mkdtemp(join(tmpdir(), 'loyalty-mir-'));
   const chrome = spawn(CHROME, ['--user-data-dir=' + profile, '--remote-debugging-pipe', '--no-first-run',
-    '--no-default-browser-check', 'about:blank'], {stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']});
+    '--no-default-browser-check', '--no-startup-window'], {stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe']});
   const exit = once(chrome, 'close').catch(() => {});
   const browser = new Browser(chrome);
   try {
     try { await collect(browser, snapshot, checkpoint); }
     catch (error) {
       snapshot.status = snapshot.details.length ? 'partial' : 'failed';
-      snapshot.errors.push({phase: 'run', error: error.message});
+      snapshot.errors.push({phase: 'run', source_url: browser.pageURL, method: error.method, error: error.message});
+      reportError(error, {phase: 'run', source_url: browser.pageURL});
     }
     snapshot.completed_at = new Date().toISOString();
     await checkpoint();
@@ -451,5 +478,5 @@ if (process.argv.length !== 3) {
   console.error('Usage: node mac_mir_capture.mjs OUTPUT.json');
   process.exitCode = 2;
 } else {
-  main(process.argv[2]).catch(error => { console.error(error.message); process.exitCode = 1; });
+  main(process.argv[2]).catch(error => { reportError(error, {phase: 'process'}); process.exitCode = 1; });
 }

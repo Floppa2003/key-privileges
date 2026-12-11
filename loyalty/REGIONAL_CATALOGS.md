@@ -34,7 +34,32 @@ Three cold GitHub discovery trials34772857216 tried the already-observed EKP pub
 
 Google WIF, permissions, disabled periodic schedule, stable IDs, curated tabs and manually edited columns remain unchanged. Only parser_offers A:Y and parser_coverage A:N are managed; Z/O remain manual. Missing previous observations are not deleted or relabelled freshly observed. Public repository/artifacts contain no private spreadsheet export, destination ID or credentials. Temporary discovery/review workflows are removed from the production diff before merge.
 
-## Build the supplementary Мир and СБП listing sheet
+## Publish the supplementary Мир and СБП listing sheet
+
+`sheets_normalized.py --publish` now refreshes `Акции Мир и СБП` from each
+complete validated `mac_mir_snapshot` in its input bundle. The four flags come
+from each record's exact `catalog_listings` relationships. Each regional payment
+profile retains its own source count and observation time. Row 5 records the
+capture's completion time in UTC. Queue delays across midnight retain these
+source times and follow the existing capture validation.
+
+Mac detail receipts bind each original catalogue URL to its payment profiles.
+The publisher reconciles the four source counts against those URL inventories
+and verifies the merged record's regional flags. Different original URLs for
+one native offer retain their separate profile memberships. Earlier bundles
+without this receipt field remain usable when a region has one original URL or
+one payment profile for the record. An earlier multi-URL, multi-profile binding
+requires reimporting the raw capture to establish the exact relationship.
+
+A partial capture or a bundle without this source preserves the previous list
+and its timestamp. A complete capture older than the published timestamp also
+preserves the newer list. Accepted replacements use one atomic Sheets request
+for creation or growth and all literal values in A:H. The same replacement
+clears the obsolete tail of this generated tab. Full readback checks every
+populated cell and the absence of a stale tail before publication reports
+success. Repeating an already applied snapshot verifies the current values.
+
+The legacy standalone command below still supports earlier separate captures.
 
 Save one JSON snapshot per payment tab from the ordinary public catalogue at
 `https://vamprivet.ru/promo/`. Capture each visible card's exact absolute `url`

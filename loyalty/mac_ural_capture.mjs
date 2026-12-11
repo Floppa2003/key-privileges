@@ -1,4 +1,4 @@
-// Read the two public Wings pages in a disposable ordinary Chrome profile on macOS.
+// Read the two public Wings pages in disposable, hidden Chrome targets on macOS.
 // Only publisher offer fields and inert, scoped article/card markup leave the process.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -12,6 +12,14 @@ const PARTNERS = 'https://www.uralairlines.ru/partners/';
 const RULES = 'https://www.uralairlines.ru/wings_rules/';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const LIMIT = 6_000_000;
+
+function reportError(error, context = {}) {
+  console.error(JSON.stringify({event: 'capture_error', observed_at: new Date().toISOString(),
+    ...context, error: error.message, method: error.method,
+    source_url: error.source_url || context.source_url,
+    cdp_code: error.cdp_code, cdp_message: error.cdp_message,
+    page_error: error.page_error, stack: error.stack}));
+}
 
 // Browser-side only. No URL attributes, scripts, images, or interactive fields
 // are serialized. The downstream extractors consume text, lists, and tables.
@@ -91,6 +99,7 @@ class BrowserPipe {
     this.input = child.stdio[3];
     this.pending = new Map();
     this.sequence = 0;
+    this.urls = new Map();
     this.onEvent = () => {};
     let buffer = '';
     const decoder = new StringDecoder('utf8');
@@ -108,32 +117,37 @@ class BrowserPipe {
         }
       }
     });
-    this.input.on('error', () => this.closed());
-    child.once('error', () => this.closed());
+    this.input.on('error', error => this.closed(error));
+    child.once('error', error => this.closed(error));
     child.once('exit', () => this.closed());
   }
-  closed() {
-    for (const callback of this.pending.values()) callback({error: {message: 'Chrome disconnected'}});
+  closed(error = {message: 'Chrome disconnected'}) {
+    for (const callback of this.pending.values()) callback({error});
     this.pending.clear();
   }
   call(method, params = {}, sessionId) {
-    if (this.input.destroyed) return Promise.reject(Error('Chrome unavailable'));
+    if (method === 'Page.navigate') this.urls.set(sessionId, params.url);
+    const sourceURL = params.url || this.urls.get(sessionId);
+    const failure = (message, detail) => Object.assign(Error(message), {
+      method, source_url: sourceURL, cdp_code: detail?.code, cdp_message: detail?.message,
+    });
+    if (this.input.destroyed) return Promise.reject(failure('Chrome unavailable'));
     const id = ++this.sequence;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(Error('Chrome timeout: ' + method));
+        reject(failure('Chrome timeout: ' + method));
       }, 15000);
       this.pending.set(id, msg => {
         clearTimeout(timer);
-        if (msg.error) reject(Error('Chrome command failed: ' + method));
+        if (msg.error) reject(failure('Chrome command failed: ' + method, msg.error));
         else resolve(msg.result);
       });
       this.input.write(JSON.stringify({id, method, params, sessionId}) + '\0');
     });
   }
   async tab() {
-    const {targetId} = await this.call('Target.createTarget', {url: 'about:blank', background: true});
+    const {targetId} = await this.call('Target.createTarget', {url: 'about:blank', hidden: true, background: true});
     const {sessionId} = await this.call('Target.attachToTarget', {targetId, flatten: true});
     return sessionId;
   }
@@ -142,7 +156,12 @@ class BrowserPipe {
       ') return null; const scopedMarkup = ' + scopedMarkup.toString() +
       '; return (' + fn.toString() + ')(' + (argument === undefined ? '' : JSON.stringify(argument)) + '); })()';
     const result = await this.call('Runtime.evaluate', {expression: source, returnByValue: true}, tab);
-    if (result.exceptionDetails) throw Error('source page failed offer extraction');
+    if (result.exceptionDetails) throw Object.assign(Error('source page failed offer extraction'), {
+      method: 'Runtime.evaluate', source_url: expectedURL,
+      page_error: {text: result.exceptionDetails.text?.slice(0, 500),
+        description: result.exceptionDetails.exception?.description?.slice(0, 2000),
+        line: result.exceptionDetails.lineNumber, column: result.exceptionDetails.columnNumber},
+    });
     return result.result.value;
   }
 }
@@ -154,20 +173,45 @@ function isCatalogResponse(value) {
 }
 
 async function capture(browser) {
+  // Chrome requires an initial frame before it can create hidden targets.
+  const bootstrap = await browser.call('Target.createTarget', {url: 'about:blank',
+    newWindow: true, windowState: 'minimized', background: true, focus: false});
   const partnerTab = await browser.tab();
   const rulesTab = await browser.tab();
+  await browser.call('Target.closeTarget', {targetId: bootstrap.targetId});
   const requests = new Set();
   const received = new Set();
-  let readyRequest;
+  const publicRequests = new Map();
+  let readyRequest, networkError;
   browser.onEvent = ({sessionId, method, params}) => {
-    if (sessionId !== partnerTab) return;
+    if (![partnerTab, rulesTab].includes(sessionId)) return;
     const id = params.requestId;
+    if (method === 'Network.requestWillBeSent' &&
+        (params.type === 'Document' || isCatalogResponse(params.request.url))) {
+      const url = new URL(params.request.url);
+      const sourceURL = url.origin + url.pathname;
+      if ([PARTNERS, RULES].includes(sourceURL)) publicRequests.set(id, sourceURL);
+    }
+    if (method === 'Network.responseReceived' && publicRequests.has(id) && params.response.status >= 400) {
+      networkError = Object.assign(Error('HTTP ' + params.response.status), {
+        method: 'Page.navigate', source_url: publicRequests.get(id),
+      });
+    }
+    if (method === 'Network.loadingFailed' && publicRequests.has(id)) {
+      networkError = Object.assign(Error('Network request failed: ' + params.errorText), {
+        method: 'Page.navigate', source_url: publicRequests.get(id),
+      });
+    }
+    if (sessionId !== partnerTab) return;
     if (method === 'Network.requestWillBeSent' && params.request.method === 'GET' && isCatalogResponse(params.request.url)) requests.add(id);
     if (method === 'Network.responseReceived' && requests.has(id) && params.response.status === 200 &&
         isCatalogResponse(params.response.url)) received.add(id);
     if (method === 'Network.loadingFinished' && received.has(id) && params.encodedDataLength <= LIMIT) readyRequest = id;
   };
-  await browser.call('Network.enable', {maxResourceBufferSize: LIMIT, maxTotalBufferSize: LIMIT * 2}, partnerTab);
+  await Promise.all([
+    browser.call('Network.enable', {maxResourceBufferSize: LIMIT, maxTotalBufferSize: LIMIT * 2}, partnerTab),
+    browser.call('Network.enable', {}, rulesTab),
+  ]);
   await Promise.all([
     browser.call('Page.navigate', {url: PARTNERS}, partnerTab),
     browser.call('Page.navigate', {url: RULES}, rulesTab),
@@ -176,12 +220,14 @@ async function capture(browser) {
   let article, cards;
   while (Date.now() < deadline && (!readyRequest || !article || !cards)) {
     await sleep(600);
+    if (networkError) throw networkError;
     if (!article) article = await browser.evaluate(rulesTab, RULES, readArticle);
     if (!cards) cards = await browser.evaluate(partnerTab, PARTNERS, readCards);
   }
-  if (!article) throw Error('tier article unavailable');
-  if (!cards) throw Error('rendered partner cards unavailable');
-  if (!readyRequest) throw Error('independent publisher inventory unavailable');
+  if (networkError) throw networkError;
+  if (!article) throw Object.assign(Error('tier article unavailable'), {source_url: RULES});
+  if (!cards) throw Object.assign(Error('rendered partner cards unavailable'), {source_url: PARTNERS});
+  if (!readyRequest) throw Object.assign(Error('independent publisher inventory unavailable'), {source_url: PARTNERS});
   const raw = await browser.call('Network.getResponseBody', {requestId: readyRequest}, partnerTab);
   const body = raw.base64Encoded ? Buffer.from(raw.body, 'base64').toString('utf8') : raw.body;
   if (Buffer.byteLength(body) > LIMIT) throw Error('oversized publisher catalogue');
@@ -202,7 +248,7 @@ async function capture(browser) {
 async function main(file) {
   const profile = await mkdtemp(join(tmpdir(), 'loyalty-wings-'));
   const chrome = spawn(CHROME, ['--user-data-dir=' + profile, '--remote-debugging-pipe', '--no-first-run',
-    '--no-default-browser-check', 'about:blank'], {stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']});
+    '--no-default-browser-check', '--no-startup-window'], {stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe']});
   const exit = once(chrome, 'close').catch(() => {});
   const browser = new BrowserPipe(chrome);
   let stop;
@@ -222,6 +268,9 @@ async function main(file) {
       await rename(join(dir, 'capture.json'), file);
     } finally { await rm(dir, {recursive: true, force: true}); }
     console.log('Captured public Wings partner cards:', snapshot.partners.cards.length);
+  } catch (error) {
+    reportError(error, {phase: 'run'});
+    process.exitCode = 1;
   } finally {
     clearTimeout(deadline);
     process.removeListener('SIGTERM', stop);
@@ -240,5 +289,5 @@ if (process.argv.length !== 3) {
   console.error('Usage: node mac_ural_capture.mjs OUTPUT.json');
   process.exitCode = 2;
 } else {
-  main(process.argv[2]).catch(error => { console.error(error.message); process.exitCode = 1; });
+  main(process.argv[2]).catch(error => { reportError(error, {phase: 'process'}); process.exitCode = 1; });
 }

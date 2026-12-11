@@ -1,6 +1,8 @@
 """Delivery/catch-up regressions, without inventing promotional content."""
 from datetime import datetime, timedelta, timezone
+import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -9,7 +11,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from mac_ural_job import Github, atomic_write, blob_id, follow_run, is_recent, job, load
+from mac_ural_job import Github, atomic_write, blob_id, capture, follow_run, is_recent, job, load
 
 FIX = Path(__file__).parent / 'fixtures' / 'reconciled'
 PUBLIC = (FIX / 'ural_wings_rules_20261114.html').read_bytes()
@@ -184,6 +186,97 @@ class MacUralDeliveryTests(unittest.TestCase):
                 job(args)
                 self.assertEqual(capture.call_count, 1)
                 client.return_value.upload.assert_not_called()
+
+
+class MacCaptureDiagnosticsTests(unittest.TestCase):
+    def test_failed_attempt_retains_child_output_and_checkpoint_after_successful_retry(self):
+        observed = (FIX / 'mir_mac_partial_20261203.json').read_bytes()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            collector = state / 'mac_mir_capture.mjs'
+            collector.write_text(
+                'from pathlib import Path\nimport sys\n'
+                f'Path(sys.argv[1] + ".partial").write_bytes({observed!r})\n'
+                'print("Finished failed details=0 errors=1", flush=True)\n'
+                'print("Chrome timeout: Target.createTarget", file=sys.stderr, flush=True)\n'
+                'sys.exit(1)\n')
+            args = SimpleNamespace(state=state, source_set='mir', node=Path(sys.executable))
+            with patch('mac_ural_job.__file__', str(state / 'mac_ural_job.py')):
+                with self.assertRaisesRegex(RuntimeError, 'exit 1'):
+                    capture(args, state / 'capture.json')
+                attempts = list((state / 'attempts').glob('*'))
+                self.assertEqual(len(attempts), 1)
+                failed = attempts[0]
+                self.assertIn('Target.createTarget', (failed / 'collector.stderr.log').read_text())
+                self.assertIn('details=0', (failed / 'collector.stdout.log').read_text())
+                self.assertEqual((failed / 'capture.json.partial').read_bytes(), observed)
+                result = load(failed / 'result.json')
+                self.assertEqual((result['status'], result['exit_code']), ('failed', 1))
+                self.assertEqual(result['error']['type'], 'RuntimeError')
+                self.assertIn('Traceback', result['error']['traceback'])
+                collector.write_text('from pathlib import Path\nimport sys\n'
+                                     'Path(sys.argv[1] + ".partial").write_text("replacement")\n'
+                                     'Path(sys.argv[1]).write_text("completed capture")\n'
+                                     'print("Finished complete", flush=True)\n')
+                # Date/parser behavior is covered by the snapshot tests; this
+                # retry checks that the diagnostic files survive replacement.
+                with patch('mac_ural_job.observations', return_value=(datetime.now(timezone.utc),)):
+                    capture(args, state / 'capture.json')
+            self.assertEqual(len(list((state / 'attempts').glob('*'))), 2)
+            self.assertEqual((failed / 'capture.json.partial').read_bytes(), observed)
+            self.assertEqual(load(failed / 'result.json'), result)
+            succeeded = next(p for p in (state / 'attempts').iterdir() if p != failed)
+            self.assertEqual(load(succeeded / 'result.json')['status'], 'success')
+
+    def test_timeout_preserves_partial_child_output_and_exception(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            (state / 'mac_mir_capture.mjs').write_text(
+                'import sys, time\n'
+                'print("waiting for matching public detail", flush=True)\n'
+                'time.sleep(60)\n')
+            args = SimpleNamespace(state=state, source_set='mir', node=Path(sys.executable))
+            with patch('mac_ural_job.__file__', str(state / 'mac_ural_job.py')), \
+                    patch.dict('mac_ural_job.SOURCE_SETS', {'mir': {
+                        'collector': 'mac_mir_capture.mjs', 'timeout': 0.25}}):
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    capture(args, state / 'capture.json')
+            self.assertTrue((state / 'attempts').is_dir())
+            attempt = next((state / 'attempts').iterdir())
+            result = json.loads((attempt / 'result.json').read_text())
+            self.assertEqual(result['error']['type'], 'TimeoutExpired')
+            self.assertEqual(result['status'], 'failed')
+            self.assertIsNotNone(result['exit_code'])
+            self.assertIn('matching public detail', (attempt / 'collector.stdout.log').read_text())
+
+    def test_exit_zero_invalid_output_is_archived_as_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            (state / 'mac_ural_capture.mjs').write_text(
+                'from pathlib import Path\nimport sys\nPath(sys.argv[1]).write_text("{}")\n')
+            args = SimpleNamespace(state=state, source_set='ural', node=Path(sys.executable))
+            with patch('mac_ural_job.__file__', str(state / 'mac_ural_job.py')):
+                with self.assertRaisesRegex(ValueError, 'Unsupported public capture'):
+                    capture(args, state / 'ural.json')
+            attempt = next((state / 'attempts').iterdir())
+            result = load(attempt / 'result.json')
+            self.assertEqual((result['status'], result['exit_code']), ('failed', 0))
+            self.assertEqual(result['error']['type'], 'ValueError')
+            self.assertEqual((attempt / 'ural.json').read_text(), '{}')
+
+    def test_failed_checkpoint_copy_preserves_the_original_exception(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            (state / 'mac_ural_capture.mjs').write_text(
+                'from pathlib import Path\nimport sys\nPath(sys.argv[1]).write_text("{}")\nsys.exit(1)\n')
+            args = SimpleNamespace(state=state, source_set='ural', node=Path(sys.executable))
+            with patch('mac_ural_job.__file__', str(state / 'mac_ural_job.py')), \
+                    patch('mac_ural_job.shutil.copyfile', side_effect=OSError('copy failed')):
+                with self.assertRaisesRegex(RuntimeError, 'exit 1'):
+                    capture(args, state / 'ural.json')
+            result = load(next((state / 'attempts').iterdir()) / 'result.json')
+            self.assertEqual(result['error']['type'], 'RuntimeError')
+            self.assertEqual(result['diagnostic_error']['type'], 'OSError')
 
 
 if __name__ == '__main__':

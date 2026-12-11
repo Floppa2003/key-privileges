@@ -1,0 +1,509 @@
+{
+  "schema_version": 2,
+  "run_id": "48725697053:1",
+  "observed_at": "2026-12-11T06:09:33.711682+00:00",
+  "sources": [
+    {
+      "source_id": "mir",
+      "name": "Привет! / Мир / СБП",
+      "root": "https://vamprivet.ru/promo/",
+      "status": "ok",
+      "discovered": 3,
+      "normalized": 3,
+      "failed": 0,
+      "coverage": "{\"method\": \"Mac Chrome; independently observed regional details\", \"catalogs\": [{\"region_key\": \"msk\", \"region\": \"Москва и МО\", \"payment_type\": \"sbp\", \"expected\": 1, \"observed\": 1, \"pages_visited\": 9, \"page_title\": \"Акции СБП в Москва и мо\", \"source_path\": \"/api/moskva-i-mo/promo/filter-json\", \"observed_at\": \"2026-12-11T03:00:38.688Z\", \"complete\": true}, {\"region_key\": \"msk\", \"region\": \"Москва и МО\", \"payment_type\": \"mir\", \"expected\": 1, \"observed\": 1, \"pages_visited\": 15, \"page_title\": \"Все акции по картам «Мир» в Москва и мо\", \"source_path\": \"/api/moskva-i-mo/promo/filter-json\", \"observed_at\": \"2026-12-11T03:01:27.622Z\", \"complete\": true}, {\"region_key\": \"spb\", \"region\": \"Санкт-Петербург и ЛО\", \"payment_type\": \"sbp\", \"expected\": 1, \"observed\": 1, \"pages_visited\": 8, \"page_title\": \"Акции СБП в Санкт-Петербург и ло\", \"source_path\": \"/api/sankt-peterburg-i-lo/promo/filter-json\", \"observed_at\": \"2026-12-11T03:02:02.853Z\", \"complete\": true}, {\"region_key\": \"spb\", \"region\": \"Санкт-Петербург и ЛО\", \"payment_type\": \"mir\", \"expected\": 1, \"observed\": 1, \"pages_visited\": 14, \"page_title\": \"Все акции по картам «Мир» в Санкт-Петербург и ло\", \"source_path\": \"/api/sankt-peterburg-i-lo/promo/filter-json\", \"observed_at\": \"2026-12-11T05:30:56.268Z\", \"complete\": true}], \"unique_discovered\": 3, \"regional_details_expected\": 4, \"regional_details_validated\": 4, \"record_count\": 3, \"started_at\": \"2026-12-11T02:00:38.169Z\", \"completed_at\": \"2026-12-11T06:06:19.723Z\", \"blob\": \"fd546958f7648bdef25fee75ebed6026c87a60c9\"}",
+      "region": "Москва и МО; Санкт-Петербург и ЛО",
+      "errors": [],
+      "observed_at": "2026-12-11T06:09:33.711682+00:00",
+      "route_kind": "collector",
+      "mac_mir_snapshot": {
+        "blob": "fd546958f7648bdef25fee75ebed6026c87a60c9",
+        "started_at": "2026-12-11T02:00:38.169Z",
+        "completed_at": "2026-12-11T06:06:19.723Z",
+        "complete": true,
+        "records": {
+          "c3a6dcb0e244a240028349e8b7afda1d7d51ef0f4cf8405f8c0c3f2f1551d7d1": {
+            "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+            "observed_at": "2026-12-11T05:33:43.921Z",
+            "receipts": [
+              {
+                "region_key": "msk",
+                "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+                "canonical_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+                "browser_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+                "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+                "observed_at": "2026-12-11T05:33:43.921Z",
+                "detail_sha256": "4bf676b8818b607784c7232fb0043eb4a1fb1ad9e3e8f0562eae41e39cc57ec5"
+              },
+              {
+                "region_key": "spb",
+                "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+                "canonical_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+                "browser_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+                "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+                "observed_at": "2026-12-11T05:52:23.168Z",
+                "detail_sha256": "4bf676b8818b607784c7232fb0043eb4a1fb1ad9e3e8f0562eae41e39cc57ec5"
+              }
+            ]
+          },
+          "e86aed1dd3e6421a3b8eeaf45071ffd4b83438e08d742753bb02a91b1437aef3": {
+            "native_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+            "observed_at": "2026-12-11T05:41:34.712Z",
+            "receipts": [
+              {
+                "region_key": "msk",
+                "source_url": "https://vamprivet.ru/promo/mir-supreme/mir-vpechatleniy-2/",
+                "canonical_url": "https://vamprivet.ru/promo/razvlecheniya/mir-vpechatleniy-2/",
+                "browser_url": "https://vamprivet.ru/promo/mir-supreme/mir-vpechatleniy-2/",
+                "native_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+                "observed_at": "2026-12-11T05:41:34.712Z",
+                "detail_sha256": "14fdb5805edcf67777b1eb52d2a56613804580f633d1fc0e5f85d31977847c25"
+              }
+            ]
+          },
+          "e771c76a54d876e5262579eb13468d5b62c919cb8457ac2ae2105bd15e987e63": {
+            "native_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+            "observed_at": "2026-12-11T06:02:12.811Z",
+            "receipts": [
+              {
+                "region_key": "spb",
+                "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+                "canonical_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+                "browser_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+                "native_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+                "observed_at": "2026-12-11T06:02:12.811Z",
+                "detail_sha256": "7e70c488fe4e9535f86588d13e9c12050bec58ee87c844d93c1c1ceaf66a16d7"
+              }
+            ]
+          }
+        },
+        "records_sha256": "5688e0553e1ba55af526dfeb4ecd7cc83a30e32f7e7ab26c143d6d264efae92c"
+      },
+      "discovered_items": 3,
+      "collection_state": "finished",
+      "execution_seconds": 2.199,
+      "queue_seconds": 0.001
+    }
+  ],
+  "records": [
+    {
+      "schema_version": 2,
+      "adapter_version": "2.9.8",
+      "id": "c3a6dcb0e244a240028349e8b7afda1d7d51ef0f4cf8405f8c0c3f2f1551d7d1",
+      "source_id": "mir",
+      "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+      "program": "Привет! / Мир / СБП",
+      "record_kind": "partner_offer",
+      "partner_name": "Островок!",
+      "title": "Бронируйте отели для путешествия с выгодой",
+      "category": "Сервис онлайн-бронирования отелей",
+      "benefit_text": "Скидка 10% на бронирование отелей и квартир по промокоду при оплате через СБП на сайте",
+      "conditions_text": "Срок проведения\nс 22 октября 2026 по 30 апреля 2027\nУсловия акции\n– Зарегистрируйтесь в программе лояльности на vamprivet.ru или в приложении «Привет!» и нажмите на кнопку «Получить промокод»\n– Ваш уникальный промокод будет отображаться в личном кабинете на vamprivet.ru и в приложении «Привет!» в разделе «Промокоды и подарки». Успейте получить его до 30 апреля 2027, а активировать до 30 мая 2027\n– Перейдите на sbp.ostrovok.ru и выберите подходящий вариант размещения\n– На этапе оплаты примените полученный промокод на скидку в поле «Применить промокод» и получите скидку 10% на размещение\nДополнительно\n– Воспользоваться промокодом можно только один раз\n– Скидка действует без ограничения на направления, типы размещения и итоговую сумму скидки в рублях\n– Скидка действует только при применении промокода на sbp.ostrovok.ru\n– Скидка не суммируется с другими бонусами и промокодами сервиса Островок.ру\nСайт партнёра\nАкция действует с «22» октября 2026 г. по «30» апреля 2027 г. Срок применения промокода с «22» октября 2026 г. по «30» мая 2027 г. Промокод является уникальным и применяется один раз. Сведения об Организаторе Акции, полные правила проведения Акции и правила программы лояльности размещены на сайте",
+      "redemption_text": "",
+      "benefit_types": [
+        "discount"
+      ],
+      "rates": [
+        {
+          "kind": "discount",
+          "value": "10",
+          "unit": "percent",
+          "qualifier": "exact",
+          "basis_amount": null,
+          "basis_unit": null,
+          "evidence": "Скидка 10% на бронирование отелей и квартир по промокоду при оплате через СБП на сайте"
+        }
+      ],
+      "promo_codes": [],
+      "valid_from": "2026-10-22",
+      "valid_until": "2027-04-30",
+      "validity_status": "within_published_period",
+      "source_status": "active",
+      "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+      "benefit_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+      "link_kind": "detail_page",
+      "locator": "promoDetail.promo.promoAction",
+      "tables": [],
+      "details": {
+        "templates": [
+          {
+            "name": "period",
+            "title": "Срок проведения",
+            "text": "с 22 октября 2026 по 30 апреля 2027"
+          },
+          {
+            "name": "conditions",
+            "title": "Условия акции",
+            "text": "– Зарегистрируйтесь в программе лояльности на vamprivet.ru или в приложении «Привет!» и нажмите на кнопку «Получить промокод»\n– Ваш уникальный промокод будет отображаться в личном кабинете на vamprivet.ru и в приложении «Привет!» в разделе «Промокоды и подарки». Успейте получить его до 30 апреля 2027, а активировать до 30 мая 2027\n– Перейдите на sbp.ostrovok.ru и выберите подходящий вариант размещения\n– На этапе оплаты примените полученный промокод на скидку в поле «Применить промокод» и получите скидку 10% на размещение\nДополнительно\n– Воспользоваться промокодом можно только один раз\n– Скидка действует без ограничения на направления, типы размещения и итоговую сумму скидки в рублях\n– Скидка действует только при применении промокода на sbp.ostrovok.ru\n– Скидка не суммируется с другими бонусами и промокодами сервиса Островок.ру"
+          },
+          {
+            "name": "site",
+            "title": "",
+            "text": "Сайт партнёра"
+          },
+          {
+            "name": "disclamer",
+            "title": "",
+            "text": "Акция действует с «22» октября 2026 г. по «30» апреля 2027 г. Срок применения промокода с «22» октября 2026 г. по «30» мая 2027 г. Промокод является уникальным и применяется один раз. Сведения об Организаторе Акции, полные правила проведения Акции и правила программы лояльности размещены на сайте"
+          }
+        ],
+        "payment_badges": [
+          "СБП"
+        ],
+        "rules_urls": [],
+        "source_prize_suspended": false,
+        "limit_source_fields": {
+          "perPromoActionLimit": 1,
+          "clientTimeLimit": null
+        },
+        "source_is_started": true,
+        "lexical_conditions": [
+          {
+            "kind": "stacking_restriction",
+            "evidence": "– Скидка не суммируется с другими бонусами и промокодами сервиса Островок.ру"
+          }
+        ],
+        "promo_code_evidence": [],
+        "promo_code_delivery": [
+          {
+            "kind": "delivery_reference",
+            "method": "app",
+            "evidence": "– Зарегистрируйтесь в программе лояльности на vamprivet.ru или в приложении «Привет!» и нажмите на кнопку «Получить промокод»"
+          },
+          {
+            "kind": "delivery_reference",
+            "method": "account",
+            "evidence": "– Ваш уникальный промокод будет отображаться в личном кабинете на vamprivet.ru и в приложении «Привет!» в разделе «Промокоды и подарки»."
+          },
+          {
+            "kind": "delivery_reference",
+            "method": "app",
+            "evidence": "– Ваш уникальный промокод будет отображаться в личном кабинете на vamprivet.ru и в приложении «Привет!» в разделе «Промокоды и подарки»."
+          }
+        ],
+        "promo_code_status": "mentioned_not_extracted",
+        "table_benefits": {
+          "components": [],
+          "issues": []
+        },
+        "catalog_profiles": [
+          "sbp"
+        ],
+        "catalog_region": "Акции СБП в Москва и мо",
+        "catalog_listings": [
+          {
+            "region_key": "msk",
+            "region": "Москва и МО",
+            "payment_types": [
+              "sbp"
+            ],
+            "page_titles": "Акции СБП в Москва и мо",
+            "detail_checked": true
+          },
+          {
+            "region_key": "spb",
+            "region": "Санкт-Петербург и ЛО",
+            "payment_types": [
+              "sbp"
+            ],
+            "page_titles": "Акции СБП в Санкт-Петербург и ло",
+            "detail_checked": true
+          }
+        ],
+        "mac_mir_observation": {
+          "blob": "fd546958f7648bdef25fee75ebed6026c87a60c9",
+          "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+          "observed_at": "2026-12-11T05:33:43.921Z",
+          "receipts": [
+            {
+              "region_key": "msk",
+              "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+              "canonical_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+              "browser_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+              "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+              "observed_at": "2026-12-11T05:33:43.921Z",
+              "detail_sha256": "4bf676b8818b607784c7232fb0043eb4a1fb1ad9e3e8f0562eae41e39cc57ec5"
+            },
+            {
+              "region_key": "spb",
+              "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+              "canonical_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+              "browser_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/broniruyte-oteli-dlya-puteshestviya-s-vygodoy-2/",
+              "native_id": "aa287ef3-3a06-49d5-a645-acf589ef9d97",
+              "observed_at": "2026-12-11T05:52:23.168Z",
+              "detail_sha256": "4bf676b8818b607784c7232fb0043eb4a1fb1ad9e3e8f0562eae41e39cc57ec5"
+            }
+          ]
+        }
+      },
+      "normalization_status": "source_fields_extracted",
+      "warnings": [
+        "promo_code_mentioned_not_extracted",
+        "listing_region_is_not_a_guarantee_of_eligibility"
+      ],
+      "observed_at": "2026-12-11T05:33:43.921Z",
+      "content_sha256": "132e41dd574dfe10f6329142b155f6ef8017708f433988b6ab6e18024eab9268"
+    },
+    {
+      "schema_version": 2,
+      "adapter_version": "2.9.8",
+      "id": "e86aed1dd3e6421a3b8eeaf45071ffd4b83438e08d742753bb02a91b1437aef3",
+      "source_id": "mir",
+      "native_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+      "program": "Привет! / Мир / СБП",
+      "record_kind": "partner_offer",
+      "partner_name": "Яндекс Афиша",
+      "title": "Мир впечатлений",
+      "category": "Онлайн-сервис по продаже билетов",
+      "benefit_text": "Кешбэк до 5% за покупку билетов на vamprivet.ru",
+      "conditions_text": "Срок проведения\nс 1 июля 2026 по 1 июля 2027\nЗарегистрируйте карту «Мир» банка-участника программы лояльности АО «НСПК» на сайте или в мобильном приложении «Привет!» перед оплатой\nУсловия акции\n– Выбирайте билеты на любые мероприятия на сайте vamprivet.ru, в разделе «Яндекс Афиша»\n– Оплачивайте билеты зарегистрированной картой «Мир» и получайте кешбэк:\n5% — для премиальных карт Mir Supreme\n3% — для других карт «Мир»\n– Кешбэк не начисляется баллами Яндекс Плюс\n– Размер начисляемого кешбэка зависит от уровня вашей карты «Мир». Перед оплатой проверьте уровень карты в Личном кабинете.\nБанк может менять уровень вашей карты в зависимости от выполнения вами условий тарифного обслуживания: с обычного на премиальный Mir Supreme и обратно, независимо от уровня карты при выпуске\n– Для оплаты в интернете выбирайте способ оплаты «Банковская карта», указав её номер\nСервис Яндекс Афиша, предоставляющий пользователю возможность приобретения электронных билетов на культурно-развлекательные мероприятия, является сервисом ООО «Яндекс Музыка». Условия использования сервиса Яндекс Афиша размещены в сети Интернет по адресу: https://yandex.ru/legal/afisha_termsofuse/\nОбращаем внимание, что при оплате билетов на сайте vamprivet.ru в разделе «Яндекс Афиша» баллы Яндекс Плюса не начисляются.\nСроки начисления\nОбычно кешбэк поступает на карту «Мир» в течение 5–7 рабочих дней после оплаты. В отдельных случаях начисление может занять больше времени. Подробнее о кешбэке\nСайт партнёра\nСрок проведения Акции с 01.07.2026 по 01.07.2027 Организатор акции — ООО «ЯНДЕКС МУЗЫКА», ОГРН: 1187746644920. Кешбэк начисляется при оплате картой «Мир», зарегистрированной в программе лояльности АО «НСПК». Кешбэк не начисляется за покупки билетов в категории «Кино».\nСервис Яндекс Афиша, предоставляющий пользователю возможность приобретения электронных билетов на культурно-развлекательные мероприятия, является сервисом ООО «Яндекс Музыка». Условия использования сервиса Яндекс Афиша размещены в сети Интернет по адресу: https://yandex.ru/legal/afisha_termsofuse/.\nИнформация об организаторе акции, правилах программы лояльности АО «НСПК», правилах и условиях проведения акции, партнёрах акции, в том числе о порядке получения кешбэка*, доступны на сайте vamprivet.ru.\n*Кешбэк — денежное поощрение в виде возврата части средств, затраченных покупателем на приобретение товаров (работ, услуг). Cardholder name — имя владельца карты. Valid thru — действует до. MIR Supreme — премиальная банковская карта от платёжной системы «Мир».",
+      "redemption_text": "Яндекс Афиша с нами, а это значит, что вас ждут кешбэк и зрелища! Приобретайте билеты на долгожданный спектакль, концерт любимого исполнителя, на выставку или в музей на нашем сайте vamprivet.ru в разделе «Яндекс Афиша» и получайте кешбэк 3%.\nА для обладателей премиальной карты Mir Supreme — кешбэк 5% за оплату билетов.\nКак получить кешбэк\nПеред оплатой проверьте регистрацию в программе лояльности на vamprivet.ru или в мобильном приложении «Привет!»\nВыбирайте билеты на мероприятия на сайте vamprivet.ru, в разделе «Яндекс Афиша»\nОплачивайте картой «Мир» и получайте кешбэк 3%. А при оплате картой Mir Supreme — кешбэк 5%\nКупить билет\nАкция действует с 01.07.2026 по 01.07.2027\nКешбэк начисляется при оплате картой «Мир». При оформлении билетов выберите способ оплаты «Банковская карта» и укажите её номер.\nКешбэк будет начислен на вашу карту «Мир» не ранее 3 рабочих дней с момента покупки. В среднем кешбэк начисляется в течение 5–7 рабочих дней. Подробнее о сроках здесь.\nОбращаем внимание, что при оплате билетов на сайте vamprivet.ru в разделе «Яндекс Афиша» баллы Яндекс Плюса не начисляются.\nЧастые вопросы\nКак зарегистрировать карту «Мир» в программе лояльности?\nЗаполните форму регистрации на сайте или в мобильном приложении «Привет!».\nПолучу ли я кешбэк по этой акции, если оплачу картой «Мир» на официальном сайте Яндекс Афиши?\nПолучить кешбэк по этой акции можно только при покупке билета на нашем сайте по специальной ссылке: vamprivet.ru/afisha/.\nМогу ли я купить билеты и получить кешбэк, если у меня нет Яндекс ID?\nДа.\nНачисляются ли баллы Яндекс Плюс за покупки на сайте vamprivet.ru?\nПри оплате билетов на сайте vamprivet.ru в разделе «Яндекс Афиша» баллы Яндекс Плюс не начисляются.\nС информацией о том, как вернуть билеты, изменить заказ, что делать, если билет не пришёл на почту и многое другое вы можете ознакомиться на сайте Яндекс Афиши в разделе «Частые вопросы» или по телефону 8 800 600-90-90\nС полной информацией о Программе лояльности АО «НСПК» вы можете ознакомиться здесь.\nКупить билет\nПри покупке билетов действуют определённые условия и правила, которые могут различаться в зависимости от организатора мероприятия. Рекомендуем ознакомиться с ними перед оформлением покупки.\nСрок проведения Акции с 01.07.2026 по 01.07.2027. Организатор акции — ООО «ЯНДЕКС МУЗЫКА», ОГРН: 1187746644920. Кешбэк начисляется при оплате картой «Мир», зарегистрированной в программе лояльности АО «НСПК». Кешбэк не начисляется за покупки билетов в категории «Кино».\nСервис Яндекс Афиша, предоставляющий пользователю возможность приобретения электронных билетов на культурно-развлекательные мероприятия, является сервисом ООО «Яндекс Музыка». Условия использования сервиса Яндекс Афиша размещены в сети Интернет по адресу: https://yandex.ru/legal/afisha_termsofuse/.\nИнформация об организаторе акции, правилах программы лояльности АО «НСПК», правилах и условиях проведения акции, партнёрах акции, в том числе о порядке получения кешбэка*, доступны на сайте vamprivet.ru.\n*Кешбэк — денежное поощрение в виде возврата части средств, затраченных покупателем на приобретение товаров (работ, услуг). Cardholder name — имя владельца карты. Valid thru — действует до. MIR Supreme — премиальная банковская карта от платёжной системы «Мир».",
+      "benefit_types": [
+        "cashback"
+      ],
+      "rates": [
+        {
+          "kind": "cashback",
+          "value": "5",
+          "unit": "percent",
+          "qualifier": "up_to",
+          "basis_amount": null,
+          "basis_unit": null,
+          "evidence": "Кешбэк до 5% за покупку билетов на vamprivet.ru"
+        }
+      ],
+      "promo_codes": [],
+      "valid_from": "2026-07-01",
+      "valid_until": "2027-07-01",
+      "validity_status": "within_published_period",
+      "source_status": "active",
+      "source_url": "https://vamprivet.ru/promo/razvlecheniya/mir-vpechatleniy-2/",
+      "benefit_url": "https://vamprivet.ru/promo/razvlecheniya/mir-vpechatleniy-2/",
+      "link_kind": "detail_page",
+      "locator": "promoDetail.promo.promoAction",
+      "tables": [],
+      "details": {
+        "templates": [
+          {
+            "name": "period",
+            "title": "Срок проведения",
+            "text": "с 1 июля 2026 по 1 июля 2027"
+          },
+          {
+            "name": "need_to_register_cards",
+            "title": "",
+            "text": "Зарегистрируйте карту «Мир» банка-участника программы лояльности АО «НСПК» на сайте или в мобильном приложении «Привет!» перед оплатой"
+          },
+          {
+            "name": "conditions",
+            "title": "Условия акции",
+            "text": "– Выбирайте билеты на любые мероприятия на сайте vamprivet.ru, в разделе «Яндекс Афиша»\n– Оплачивайте билеты зарегистрированной картой «Мир» и получайте кешбэк:\n5% — для премиальных карт Mir Supreme\n3% — для других карт «Мир»\n– Кешбэк не начисляется баллами Яндекс Плюс\n– Размер начисляемого кешбэка зависит от уровня вашей карты «Мир». Перед оплатой проверьте уровень карты в Личном кабинете.\nБанк может менять уровень вашей карты в зависимости от выполнения вами условий тарифного обслуживания: с обычного на премиальный Mir Supreme и обратно, независимо от уровня карты при выпуске\n– Для оплаты в интернете выбирайте способ оплаты «Банковская карта», указав её номер\nСервис Яндекс Афиша, предоставляющий пользователю возможность приобретения электронных билетов на культурно-развлекательные мероприятия, является сервисом ООО «Яндекс Музыка». Условия использования сервиса Яндекс Афиша размещены в сети Интернет по адресу: https://yandex.ru/legal/afisha_termsofuse/\nОбращаем внимание, что при оплате билетов на сайте vamprivet.ru в разделе «Яндекс Афиша» баллы Яндекс Плюса не начисляются."
+          },
+          {
+            "name": "calc_period_cards",
+            "title": "Сроки начисления",
+            "text": "Обычно кешбэк поступает на карту «Мир» в течение 5–7 рабочих дней после оплаты. В отдельных случаях начисление может занять больше времени. Подробнее о кешбэке"
+          },
+          {
+            "name": "site",
+            "title": "",
+            "text": "Сайт партнёра"
+          },
+          {
+            "name": "disclamer",
+            "title": "",
+            "text": "Срок проведения Акции с 01.07.2026 по 01.07.2027 Организатор акции — ООО «ЯНДЕКС МУЗЫКА», ОГРН: 1187746644920. Кешбэк начисляется при оплате картой «Мир», зарегистрированной в программе лояльности АО «НСПК». Кешбэк не начисляется за покупки билетов в категории «Кино».\nСервис Яндекс Афиша, предоставляющий пользователю возможность приобретения электронных билетов на культурно-развлекательные мероприятия, является сервисом ООО «Яндекс Музыка». Условия использования сервиса Яндекс Афиша размещены в сети Интернет по адресу: https://yandex.ru/legal/afisha_termsofuse/.\nИнформация об организаторе акции, правилах программы лояльности АО «НСПК», правилах и условиях проведения акции, партнёрах акции, в том числе о порядке получения кешбэка*, доступны на сайте vamprivet.ru.\n*Кешбэк — денежное поощрение в виде возврата части средств, затраченных покупателем на приобретение товаров (работ, услуг). Cardholder name — имя владельца карты. Valid thru — действует до. MIR Supreme — премиальная банковская карта от платёжной системы «Мир»."
+          }
+        ],
+        "payment_badges": [
+          "",
+          "ВЫГОДНЕЕ С MIR SUPREME"
+        ],
+        "rules_urls": [],
+        "source_prize_suspended": false,
+        "limit_source_fields": {
+          "perPromoActionLimit": null,
+          "clientTimeLimit": null
+        },
+        "source_is_started": true,
+        "lexical_conditions": [],
+        "promo_code_evidence": [],
+        "promo_code_delivery": [],
+        "promo_code_status": "not_mentioned",
+        "table_benefits": {
+          "components": [],
+          "issues": []
+        },
+        "catalog_profiles": [
+          "mir"
+        ],
+        "catalog_region": "Все акции по картам «Мир» в Москва и мо",
+        "catalog_listings": [
+          {
+            "region_key": "msk",
+            "region": "Москва и МО",
+            "payment_types": [
+              "mir"
+            ],
+            "page_titles": "Все акции по картам «Мир» в Москва и мо",
+            "detail_checked": true
+          }
+        ],
+        "mac_mir_observation": {
+          "blob": "fd546958f7648bdef25fee75ebed6026c87a60c9",
+          "native_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+          "observed_at": "2026-12-11T05:41:34.712Z",
+          "receipts": [
+            {
+              "region_key": "msk",
+              "source_url": "https://vamprivet.ru/promo/mir-supreme/mir-vpechatleniy-2/",
+              "canonical_url": "https://vamprivet.ru/promo/razvlecheniya/mir-vpechatleniy-2/",
+              "browser_url": "https://vamprivet.ru/promo/mir-supreme/mir-vpechatleniy-2/",
+              "native_id": "25c78fb2-535c-4312-a5a2-83bb91e993dc",
+              "observed_at": "2026-12-11T05:41:34.712Z",
+              "detail_sha256": "14fdb5805edcf67777b1eb52d2a56613804580f633d1fc0e5f85d31977847c25"
+            }
+          ]
+        }
+      },
+      "normalization_status": "source_fields_extracted",
+      "warnings": [
+        "listing_region_is_not_a_guarantee_of_eligibility"
+      ],
+      "observed_at": "2026-12-11T05:41:34.712Z",
+      "content_sha256": "979d1d1c2c61863e17990c40d0c8e04099def64c0b1326d21384925d5a2a814c"
+    },
+    {
+      "schema_version": 2,
+      "adapter_version": "2.9.8",
+      "id": "e771c76a54d876e5262579eb13468d5b62c919cb8457ac2ae2105bd15e987e63",
+      "source_id": "mir",
+      "native_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+      "program": "Привет! / Мир / СБП",
+      "record_kind": "partner_offer",
+      "partner_name": "Level.Travel",
+      "title": "Покупайте туры и бронируйте отели с выгодой",
+      "category": "Онлайн-сервис для поиска турa",
+      "benefit_text": "Кешбэк 5% за любую оплату на специальном сайте по Единой карте петербуржца, Единой карте петербуржца «Ленинградская» или по карте «Серебряный возраст»",
+      "conditions_text": "Срок проведения\nс 15 апреля по 31 декабря 2026\nЗарегистрируйте Единую карту петербуржца, Единую карту петербуржца «Ленинградская» или карту «Серебряный возраст» сайте или в мобильном приложении «Привет!» перед оплатой. Подробную информацию о возможностях Карты жителя вашего региона можно найти на специальной странице\nУсловия акции\n– Оплачивайте бронирование туров и отелей на специальном сайте и получайте кешбэк 5%\n– Важно: кешбэк начисляется только при оплате на специальном сайте spb-social.level.travel при выборе способа оплаты «Оплатить картой». Кешбэк не начисляется при оплате на level.travel, других сайтах и в мобильном приложении компании\n– Максимальный размер кешбэка на клиента в период акции не ограничен\n– Кешбэк начисляется при оплате картой «Мир». Для оплаты в интернете выбирайте способ оплаты «Оплатить картой», указав её номер\nСроки начисления\nКешбэк будет начислен на вашу Единую карту петербуржца, Единую карту петербуржца «Ленинградская» или карту «Серебряный возраст» не ранее 3 рабочих дней с момента покупки. В среднем кешбэк начисляется в течение 5–7 рабочих дней. Подробнее о сроках здесь\nСведения об организаторе Акции, Правилах проведения Акции, а также размер Премии, начисляемой Клиенту, размещены на vamprivet.ru. Написанные с заглавной буквы термины, определение которых не приведено, употребляются в том же значении, которое определено в Правилах Программы лояльности. С Правилами Программы лояльности можно ознакомиться по ссылке. Информация об Акции, а также товарах (работах, услугах), предоставляется Организатором Акции.",
+      "redemption_text": "",
+      "benefit_types": [
+        "cashback"
+      ],
+      "rates": [
+        {
+          "kind": "cashback",
+          "value": "5",
+          "unit": "percent",
+          "qualifier": "exact",
+          "basis_amount": null,
+          "basis_unit": null,
+          "evidence": "Кешбэк 5% за любую оплату на специальном сайте по Единой карте петербуржца, Единой карте петербуржца «Ленинградская» или по карте «Серебряный возраст»"
+        }
+      ],
+      "promo_codes": [],
+      "valid_from": "2026-04-15",
+      "valid_until": "2026-12-31",
+      "validity_status": "within_published_period",
+      "source_status": "active",
+      "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+      "benefit_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+      "link_kind": "detail_page",
+      "locator": "promoDetail.promo.promoAction",
+      "tables": [],
+      "details": {
+        "templates": [
+          {
+            "name": "period",
+            "title": "Срок проведения",
+            "text": "с 15 апреля по 31 декабря 2026"
+          },
+          {
+            "name": "need_to_register_cards",
+            "title": "",
+            "text": "Зарегистрируйте Единую карту петербуржца, Единую карту петербуржца «Ленинградская» или карту «Серебряный возраст» сайте или в мобильном приложении «Привет!» перед оплатой. Подробную информацию о возможностях Карты жителя вашего региона можно найти на специальной странице"
+          },
+          {
+            "name": "conditions",
+            "title": "Условия акции",
+            "text": "– Оплачивайте бронирование туров и отелей на специальном сайте и получайте кешбэк 5%\n– Важно: кешбэк начисляется только при оплате на специальном сайте spb-social.level.travel при выборе способа оплаты «Оплатить картой». Кешбэк не начисляется при оплате на level.travel, других сайтах и в мобильном приложении компании\n– Максимальный размер кешбэка на клиента в период акции не ограничен\n– Кешбэк начисляется при оплате картой «Мир». Для оплаты в интернете выбирайте способ оплаты «Оплатить картой», указав её номер"
+          },
+          {
+            "name": "calc_period_cards",
+            "title": "Сроки начисления",
+            "text": "Кешбэк будет начислен на вашу Единую карту петербуржца, Единую карту петербуржца «Ленинградская» или карту «Серебряный возраст» не ранее 3 рабочих дней с момента покупки. В среднем кешбэк начисляется в течение 5–7 рабочих дней. Подробнее о сроках здесь"
+          },
+          {
+            "name": "disclamer",
+            "title": "",
+            "text": "Сведения об организаторе Акции, Правилах проведения Акции, а также размер Премии, начисляемой Клиенту, размещены на vamprivet.ru. Написанные с заглавной буквы термины, определение которых не приведено, употребляются в том же значении, которое определено в Правилах Программы лояльности. С Правилами Программы лояльности можно ознакомиться по ссылке. Информация об Акции, а также товарах (работах, услугах), предоставляется Организатором Акции."
+          }
+        ],
+        "payment_badges": [
+          "КАРТА ЖИТЕЛЯ"
+        ],
+        "rules_urls": [],
+        "source_prize_suspended": false,
+        "limit_source_fields": {
+          "perPromoActionLimit": null,
+          "clientTimeLimit": null
+        },
+        "source_is_started": true,
+        "lexical_conditions": [],
+        "promo_code_evidence": [],
+        "promo_code_delivery": [],
+        "promo_code_status": "not_mentioned",
+        "table_benefits": {
+          "components": [],
+          "issues": []
+        },
+        "catalog_profiles": [
+          "mir"
+        ],
+        "catalog_region": "Все акции по картам «Мир» в Санкт-Петербург и ло",
+        "catalog_listings": [
+          {
+            "region_key": "spb",
+            "region": "Санкт-Петербург и ЛО",
+            "payment_types": [
+              "mir"
+            ],
+            "page_titles": "Все акции по картам «Мир» в Санкт-Петербург и ло",
+            "detail_checked": true
+          }
+        ],
+        "mac_mir_observation": {
+          "blob": "fd546958f7648bdef25fee75ebed6026c87a60c9",
+          "native_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+          "observed_at": "2026-12-11T06:02:12.811Z",
+          "receipts": [
+            {
+              "region_key": "spb",
+              "source_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+              "canonical_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+              "browser_url": "https://vamprivet.ru/promo/puteshestviya-i-otdyh/pokupayte-tury-i-broniruyte-oteli-s-vygodoy-80/",
+              "native_id": "1b39bfb0-e193-498d-a8a6-ce8e454f3a97",
+              "observed_at": "2026-12-11T06:02:12.811Z",
+              "detail_sha256": "7e70c488fe4e9535f86588d13e9c12050bec58ee87c844d93c1c1ceaf66a16d7"
+            }
+          ]
+        }
+      },
+      "normalization_status": "source_fields_extracted",
+      "warnings": [
+        "listing_region_is_not_a_guarantee_of_eligibility"
+      ],
+      "observed_at": "2026-12-11T06:02:12.811Z",
+      "content_sha256": "106aede09c6b6c5551b0e416adf8af7529a9c5a1ef1b3d760b6f5e60e0a94891"
+    }
+  ],
+  "collection_runtime": {
+    "version": 1,
+    "state": "complete",
+    "timeout_seconds": 1000,
+    "elapsed_seconds": 2.26,
+    "selected_sources": 1,
+    "completed_sources": 1
+  },
+  "_fixture": "Three complete public records from run 48725697053:1. Catalogue counts and digest are narrowed to this fixture, while native IDs, text, payment/region memberships and observation timestamps are unchanged."
+}

@@ -12,10 +12,12 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import shutil
 import signal
 import subprocess
 import sys
 import tempfile
+import traceback
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
@@ -265,19 +267,68 @@ def follow_run(gh, receipt, path, now):
 def capture(args, destination):
     profile = SOURCE_SETS[args.source_set]
     argv = [str(args.node), str(Path(__file__).resolve().with_name(profile['collector'])), str(destination)]
-    child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, start_new_session=True)
+    started = datetime.now(UTC)
+    attempts = args.state / 'attempts'
+    attempts.mkdir(mode=0o700, exist_ok=True)
+    directory = Path(tempfile.mkdtemp(prefix=started.strftime('%Y%m%dT%H%M%SZ-'), dir=attempts))
+    result = {'source_set': args.source_set, 'started_at': started.isoformat(), 'status': 'failed'}
+    child = None
     try:
-        code = child.wait(timeout=profile['timeout'])
-        if code:
-            raise RuntimeError('Public Chrome collection failed (exit %s)' % code)
+        with (directory / 'collector.stdout.log').open('wb', buffering=0) as stdout, \
+                (directory / 'collector.stderr.log').open('wb', buffering=0) as stderr:
+            child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
+                                     start_new_session=True)
+            code = child.wait(timeout=profile['timeout'])
+            if code:
+                raise RuntimeError('Public Chrome collection failed (exit %s); diagnostics: %s' % (code, directory))
+            if destination.stat().st_size > MAX_BYTES:
+                raise ValueError('Oversized local capture')
+            raw = destination.read_bytes()
+            times = observations(raw, args.source_set)
+            if any(t.astimezone(MOSCOW).date() != started.astimezone(MOSCOW).date() or
+                   t > datetime.now(UTC) + timedelta(minutes=5) for t in times):
+                raise ValueError('Local capture date differs from scheduled slot')
+            result['status'] = 'success'
+            return raw
+    except Exception as exc:
+        result['error'] = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+        raise
     finally:
-        if child.poll() is None:
-            os.killpg(child.pid, signal.SIGTERM)
+        if child is not None and child.poll() is None:
+            try:
+                os.killpg(child.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
             try:
                 child.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                os.killpg(child.pid, signal.SIGKILL)
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 child.wait()
+        result['exit_code'] = child.returncode if child is not None else None
+        result['finished_at'] = datetime.now(UTC).isoformat()
+        try:
+            if result['status'] == 'failed':
+                checkpoint = destination
+                if args.source_set == 'mir' and result['exit_code'] != 0:
+                    checkpoint = Path(str(destination) + '.partial')
+                if checkpoint.exists():
+                    size = checkpoint.stat().st_size
+                    result['checkpoint'] = {'name': checkpoint.name, 'bytes': size}
+                    if size <= MAX_BYTES:
+                        shutil.copyfile(checkpoint, directory / checkpoint.name)
+        except OSError as exc:
+            result['diagnostic_error'] = {'type': type(exc).__name__, 'message': str(exc)}
+            traceback.print_exc()
+        try:
+            save(directory / 'result.json', result)
+        except OSError:
+            if result['status'] == 'success':
+                raise
+            traceback.print_exc()
+        print(started.isoformat(), 'Capture diagnostics:', directory, flush=True)
 
 
 def job(args):
@@ -306,14 +357,7 @@ def job(args):
         with workspace as folder:
             name = 'capture.json' if args.source_set == 'mir' else SOURCE_SETS[args.source_set]['file']
             dest = Path(folder) / name
-            capture(args, dest)
-            if dest.stat().st_size > MAX_BYTES:
-                raise ValueError('Oversized local capture')
-            raw = dest.read_bytes()
-            times = observations(raw, args.source_set)
-            if any(t.astimezone(MOSCOW).date() != local.date() or
-                   t > datetime.now(UTC) + timedelta(minutes=5) for t in times):
-                raise ValueError('Local capture date differs from scheduled slot')
+            raw = capture(args, dest)
             atomic_write(stage, raw)
     sha = gh.upload(raw, datetime.now(UTC))
     if receipt.get('day') != day or receipt.get('blob') != sha:
@@ -384,4 +428,5 @@ if __name__ == '__main__':
         main()
     except (KeyError, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print(datetime.now(UTC).isoformat(), type(exc).__name__, str(exc), file=sys.stderr)
+        traceback.print_exc()
         sys.exit(1)
