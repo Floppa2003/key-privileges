@@ -57,31 +57,38 @@ Mir visits the anonymous catalogue in a normal browser, follows its visible pagi
 ### SOLO Club
 
 `solo_public_offers` reads the bank's anonymous offers API through one active
-profile, `solo_cards_combined`, corresponding to the
-[combined catalogue](https://bankofgeorgia.ge/en/offers-hub/catalog?soloCampaign=true&productId=3%3B10%3B8%3B9).
-Its native filters are `soloCampaign=true` and `productId=3;10;8;9`, without
-category or brand restrictions. It retains complete owned conditions, stable
+profile, `solo_card_products`, corresponding to the
+[card-product catalogue](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=3%3B10%3B8%3B9).
+Its native filter is `productId=3;10;8;9`, with no `soloCampaign`, category or
+brand restriction. It retains complete owned conditions, stable
 campaign IDs, dates, card/product restrictions, city scope and linked terms.
 
-The `soloCampaign=true` flag is an effective source filter, not presentation:
-it excludes campaigns not marked for SOLO even if they match a selected card
-product. Future card-only campaigns with `soloCampaign=false` are therefore
-outside this source's scope. Catalogue membership still does not waive the
-card, package, spending or other restrictions in an offer's own conditions.
+The selected products cover SOLO, Mastercard World Elite, Visa Platinum and
+Visa Signature. Campaigns marked `soloCampaign=false` are included when they
+match this product selection. Their own card, package, spending and activation
+conditions remain binding. The single catalogue walk preserves differences
+between cards' benefits and limits; catalogue membership does not establish
+personal eligibility.
 
-In the fixtures checked on 2026-12-12 (Moscow time), all 109 IDs from the former six-profile union are
-present in the combined catalogue, with no added or missing IDs; owned fields
-also match the fresh SOLO capture. This is a verified snapshot comparison,
-not a fixed expected count or a guarantee of future equivalence. A separate
-complete six-page read without `soloCampaign=true` returned 110 IDs: the same
-109 with unchanged owned fields, plus M Clinic Georgia (`campaign:16545`).
-That additional campaign is marked `soloCampaign=false` and its own conditions
-require a Wealth Management card; matching `MASTERCARD_WORLD_ELITE` alone does
-not establish eligibility for a SOLO Club card. The former
+In the fixtures checked on 2026-12-12 (Moscow time), the complete six-page walk
+returns 110 unique IDs: all 109 IDs from the former six-profile union, with
+unchanged owned fields, plus M Clinic Georgia (`campaign:16545`). With the four
+reviewed exclusions retained, this capture produces 106 accepted offers and
+the separate 18 rule records, for 124 records in total. These are observed
+snapshot counts, not fixed expectations for future captures.
+
+M Clinic Georgia is marked `soloCampaign=false`; its text requires payment
+with a Wealth Management card. Its literal `Until May 31` wording also
+conflicts with the catalogue end date of `31.12.2026`. Both date statements
+and the Wealth restriction are retained for review; a matching Mastercard
+product does not confirm that a SOLO Club customer can use this offer.
+
+The comparison profile `solo_cards_combined` retains `soloCampaign=true` for
+historical and comparative evidence replay. It and the former
 `solo`, `visa_travel`, `mastercard_travel`, `visa_platinum_shopping`,
 `mastercard_shopping` and `visa_signature_shopping` profiles remain supported
-for historical evidence replay only; scheduled collection uses the combined
-profile. Their mappings are retained in `solo_catalog_profiles.py`.
+for replay only; scheduled collection uses only `solo_card_products`.
+Their mappings are retained in `solo_catalog_profiles.py`.
 
 Coverage records the requested filters, pages and campaign inventory, while
 stable campaign IDs prevent duplicate publication. Failed or inconsistent pages

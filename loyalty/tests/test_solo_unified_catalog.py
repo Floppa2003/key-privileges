@@ -111,9 +111,8 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
             self.fail('The verified unified query needs a bounded profile: ' + str(exc))
         self.assertEqual(actual, API)
 
-    def test_unified_read_rejects_missing_false_duplicate_or_extra_filters(self):
-        for invalid in (API.replace('soloCampaign=true&', ''),
-                        API.replace('soloCampaign=true', 'soloCampaign=false'),
+    def test_unified_read_rejects_false_duplicate_or_extra_filters(self):
+        for invalid in (API.replace('soloCampaign=true', 'soloCampaign=false'),
                         API.replace('soloCampaign=true', 'soloCampaign=True'),
                         API + '&soloCampaign=true', API + '&productId=3%3B10%3B8%3B9',
                         API + '&categoryId=12', API + '&activate=true',
@@ -122,6 +121,7 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
             with self.subTest(url=invalid):
                 self.assertFalse(catalog_post_allowed(invalid, {}))
         self.assertFalse(catalog_post_allowed(API, {'activate': True}))
+        self.assertTrue(catalog_post_allowed(API.replace('soloCampaign=true&', ''), {}))
 
     def test_six_real_pages_keep_the_previous_109_inventory_and_105_published_ids(self):
         rows, report, bundle, client = self.collect()
@@ -155,6 +155,13 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
             self.assertEqual(evidence['catalogue_profile'], PROFILE)
             self.assertEqual(evidence['page']['profile'], PROFILE)
             validate_offer(row)
+        # A separately allowed product-only request cannot replace the exact
+        # request bound to an existing flag-restricted evidence profile.
+        changed = copy.deepcopy(rows[0]['details']['public_reward_evidence'])
+        changed['page']['url'] = changed['page']['url'].replace('soloCampaign=true&', '')
+        changed['page_sha256'] = solo_catalog.digest(changed['page'])
+        with self.assertRaises((ParseError, ValueError)):
+            solo_catalog.source_fields(changed)
 
     def test_unified_records_reject_false_solo_flag_or_an_unselected_product(self):
         for field, value in (('soloCampaign', False), ('productCodes', 'VISA_CARDS'),

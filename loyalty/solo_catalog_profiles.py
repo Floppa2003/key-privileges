@@ -10,6 +10,7 @@ HOST = 'https://bankofgeorgia.ge'
 API = HOST + '/api/bog-b/offers-hub/get-offers'
 PAGE_SIZE = 20
 PROFILE_FILTERS = {
+    'solo_card_products': {'productId': '3;10;8;9'},
     'solo_cards_combined': {'soloCampaign': 'true', 'productId': '3;10;8;9'},
     # Saved v3 evidence binds these exact historical names and filters.
     'solo': {'productId': '3'},

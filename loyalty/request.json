@@ -1,9 +1,9 @@
 {
-  "request_id": "2026-12-12-solo-combined-catalog-v3",
+  "request_id": "2026-12-12-solo-card-products-v3",
   "source_ids": [
     "solo_public_offers",
     "solo_public_rules"
   ],
-  "reason": "Verify the single user-selected SOLO/card catalogue against the previous complete inventory, preserve card-specific rules and publish the complete capture.",
+  "reason": "Collect the single user-selected product catalogue without the SOLO-only flag, preserve every offer's card and package restrictions, and publish the complete capture with the separate card rules.",
   "publish": true
 }

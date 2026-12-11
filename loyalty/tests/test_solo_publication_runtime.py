@@ -24,10 +24,12 @@ from catalogue_view import record_row
 from document_catalogue import document_sources
 fixture = json.loads(Path(sys.argv[2]).read_text())
 records = fixture['records']
-if sys.argv[3] in ('card_profiles', 'combined_catalog'):
+if sys.argv[3] in ('card_profiles', 'combined_catalog', 'card_products'):
     from public_reward_projection import make_record
     from solo_catalog import digest, page_url
     profile = 'solo_cards_combined' if sys.argv[3] == 'combined_catalog' else 'solo'
+    if sys.argv[3] == 'card_products':
+        profile = 'solo_card_products'
     for index, row in enumerate(records):
         if row['native_id'] not in ('campaign:14806', 'campaign:14810'):
             continue
@@ -59,7 +61,7 @@ print(json.dumps(dict(prepared=len(prepared['parser_offers']), normalized=len(re
                      document_count=len({document['sha256'] for document in documents}))))
 '''
         for variant, versions in (('historical', [2, 2]), ('card_profiles', [3, 3]),
-                                  ('combined_catalog', [3, 3])):
+                                  ('combined_catalog', [3, 3]), ('card_products', [3, 3])):
             with self.subTest(variant=variant):
                 result = subprocess.run(
                     [sys.executable, '-I', '-c', script, str(loyalty), str(fixture), variant],
