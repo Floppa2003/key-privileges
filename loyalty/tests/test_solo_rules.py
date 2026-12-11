@@ -2,8 +2,10 @@
 import copy
 import json
 import sys
+import types
 import unittest
 from pathlib import Path
+from unittest.mock import AsyncMock, patch
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 try:
@@ -79,8 +81,17 @@ class SoloRules(unittest.IsolatedAsyncioTestCase):
 
     async def collect(self, data=None, limit=500, failure=None):
         report = {'source_id': 'solo_public_rules', 'errors': []}
-        rows = await solo.collect(PublicJSON(data or payloads(), failure),
-                                  {'id': 'solo_public_rules', 'url': ROOT}, report, NOW, limit)
+        # This suite owns the eleven CMS rules. External profiles have live
+        # fixtures and failure tests in their own suites and combined tests.
+        profiles = {}
+        for name in ('solo_visa_travel', 'solo_visa_services'):
+            module = types.ModuleType(name)
+            module.NATIVE_IDS = ()
+            module.collect = AsyncMock(return_value=([], {}))
+            profiles[name] = module
+        with patch.dict(sys.modules, profiles):
+            rows = await solo.collect(PublicJSON(data or payloads(), failure),
+                                      {'id': 'solo_public_rules', 'url': ROOT}, report, NOW, limit)
         return {r['native_id']: r for r in rows}, report
 
     async def test_real_public_owners_yield_exactly_eleven_rules(self):
@@ -197,7 +208,7 @@ class SoloRules(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rows, {})
         self.assertEqual(report['errors'][0]['reason'], 'solo_rule_table_cell_identity')
         self.assertIn('selector', report['errors'][0])
-        self.assertNotIn('native_inventory_v1', report)
+        self.assertFalse(report['native_inventory_v1']['complete'])
 
     async def test_duplicate_club_column_is_not_accepted(self):
         data = payloads()
@@ -214,7 +225,7 @@ class SoloRules(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rows, {})
         self.assertTrue(report['errors'])
         self.assertIn('selector', report['errors'][0])
-        self.assertNotIn('native_inventory_v1', report)
+        self.assertFalse(report['native_inventory_v1']['complete'])
 
     async def test_record_evidence_excludes_nonrendered_card_modals(self):
         data = payloads()
@@ -280,13 +291,13 @@ class SoloRules(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ParseError):
             fields('solo_public_rules', evidence)
 
-    async def test_one_missing_page_returns_no_partial_inventory(self):
+    async def test_one_missing_page_cannot_complete_base_inventory(self):
         rows, report = await self.collect(failure='insurance')
         self.assertEqual(rows, {})
         self.assertEqual(report['errors'][0]['reason'], 'http_403')
         self.assertEqual(report['errors'][0]['category'], 'access_denied')
         self.assertIn('65f0138ef050c50008543908', report['errors'][0]['path'])
-        self.assertNotIn('native_inventory_v1', report)
+        self.assertFalse(report['native_inventory_v1']['complete'])
 
     async def test_missing_source_shape_has_specific_selector_and_no_complete_manifest(self):
         data = payloads()
@@ -295,13 +306,13 @@ class SoloRules(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rows, {})
         self.assertEqual(report['errors'][0]['reason'], 'solo_rule_source_shape')
         self.assertIn('packagesSection', report['errors'][0]['selector'])
-        self.assertNotIn('native_inventory_v1', report)
+        self.assertFalse(report['native_inventory_v1']['complete'])
 
     async def test_small_limit_is_failure_not_eleven_row_retirement(self):
         rows, report = await self.collect(limit=1)
         self.assertEqual(rows, {})
         self.assertEqual(report['errors'][0]['reason'], 'solo_rules_record_limit')
-        self.assertNotIn('native_inventory_v1', report)
+        self.assertFalse(report['native_inventory_v1']['complete'])
 
     async def test_identical_repeat_has_stable_ids_and_source_fields(self):
         first, _ = await self.collect()

@@ -67,10 +67,27 @@ exclusions. Named special tariffs may remain without an invented percentage;
 disagreeing rates and dates are visibly marked for clarification.
 
 `solo_public_rules` separately reads public CMS objects for package cards,
-concierge, card-specific insurance and PLUS/MR earning rules. Airport limits
-are not inferred from misaligned comparison cells. Wealth terms, resident and
+concierge, card-specific insurance and PLUS/MR earning rules. It also reads the
+official Visa Georgia pages for DragonPass, international Fast Track, Tbilisi
+Fast Track and Visa Concierge, plus their required linked legal PDFs and the
+issuer's DragonPass FAQ. The seven card-specific Visa rules supplement the
+eleven CMS rules; the two Mastercard airport offers retain their existing
+campaign IDs and require their own current issuer FAQ PDFs.
+
+Limits come from owned FAQ answers, card blocks and numbered PDF clauses.
+The current bank offer, Visa page and linked PDF remain separately attributed
+when they disagree on quotas, validity, spending windows, guests or activation.
+Tbilisi access is not labelled free without a literal source price statement.
+Airport limits are not inferred from misaligned comparison cells. Wealth terms, resident and
 nonresident package branches, points, GEL and USD remain separate. A check mark
 does not prove every related charge is waived or that the user is eligible.
+
+PDF links are discovered in current source-owned content. The only cross-host
+PDF route is the reviewed bank `/files/<uuid>.pdf` to the same UUID under
+`ramad.bog.ge/s3/cms/static/files/`; arbitrary redirects are rejected before
+following them. Original bytes are archived by SHA256. A primary document is
+linked in the reader, and all required documents, including a second issuer
+FAQ where applicable, enter the existing Documents/history catalogue.
 
 Both routes use direct anonymous HTTP in GitHub, without a user browser session
 or a Mac job. The existing workflow also runs this pair alone daily at **06:43
@@ -78,6 +95,11 @@ UTC / 09:43 Moscow time**, with a separate collection budget and the same
 publication queue. The original full-registry schedule remains enabled.
 Complete inventories, exclusions, page fingerprints and bounded diagnostics
 accompany each capture. Partial captures never retire missing older records;
+the independent CMS/Visa groups can refresh successfully while another group
+fails. A required PDF failure skips the affected semantic record, preserving
+its last complete conditions and observation time instead of publishing a
+fresh API-only replacement. Diagnostic events include the failing phase,
+request path, native identity and checked selector or HTTP status when known;
 the reader uses the existing seven-day observation freshness rule. Future
 campaigns stay excluded until their start date. Stable IDs make repeats updates.
 

@@ -1,0 +1,15 @@
+{
+  "requested_url": "https://www.visa.com.ge/content/dam/VCOM/regional/cemea/genericcis/paywithvisa/promotions/airport-lounge-access/dragonpass-rules-en.pdf",
+  "final_url": "https://www.visa.com.ge/content/dam/VCOM/regional/cemea/genericcis/paywithvisa/promotions/airport-lounge-access/dragonpass-rules-en.pdf",
+  "status": 200,
+  "content_type": "application/pdf",
+  "bytes": 103497,
+  "sha256": "04c9ca81832916dfe1a95f999859f357015f8903f37873af42562f796c805f0f",
+  "observed_at": "2026-12-11T18:22:06.831861+00:00",
+  "completed_at": "2026-12-11T18:22:11.494687+00:00",
+  "response_date": "Fri, 11 Dec 2026 18:22:11 GMT",
+  "last_modified": "Tue, 01 Sep 2026 10:39:54 GMT",
+  "linked_from_fixture": "visa-lounge.html",
+  "link_label": "Rules of the Promo",
+  "redirects": []
+}

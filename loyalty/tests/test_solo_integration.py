@@ -87,7 +87,8 @@ class SoloRegistrationTests(unittest.TestCase):
                 self.assertEqual(cfg['url'], url)
                 self.assertEqual(collector.source_budget(cfg), 420)
                 self.assertIn(cfg, selected)
-                self.assertEqual(normalized.HOSTS[source], [host])
+                self.assertEqual(normalized.HOSTS[source],
+                                 [host, 'www.visa.com.ge'] if source == 'solo_public_rules' else [host])
                 self.assertIn(source, expansion_common.SOURCES)
                 self.assertIn(source, projection.SOURCES)
                 self.assertEqual(expansion_common.PROGRAMS[source], PROGRAM)

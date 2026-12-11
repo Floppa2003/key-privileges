@@ -1,0 +1,64 @@
+{
+  "visa-fast-track.html": {
+    "url": "https://www.visa.com.ge/en_GE/pay-with-visa/promotions/fast-track-georgia.html",
+    "observed_at": "2026-12-11T18:23:17.925724+00:00",
+    "language": "en",
+    "status": 200,
+    "final_url": "https://www.visa.com.ge/en_GE/pay-with-visa/promotions/fast-track-georgia.html",
+    "content_type": "text/html;charset=utf-8",
+    "sha256": "420301d71bc2b8916f660b896f2875a680c014ccbe440036dbc8b50a0dc8c5d2",
+    "bytes": 41583
+  },
+  "visa-concierge.html": {
+    "url": "https://www.visa.com.ge/en_GE/pay-with-visa/promotions/concierge.html",
+    "observed_at": "2026-12-11T18:23:17.926686+00:00",
+    "language": "en",
+    "status": 200,
+    "final_url": "https://www.visa.com.ge/en_GE/pay-with-visa/promotions/concierge.html",
+    "content_type": "text/html;charset=utf-8",
+    "sha256": "d2ee454fd79623769ad2d7c325c8ebd5d5987a1a175f4c784e499bf93d4b0bf1",
+    "bytes": 67270
+  },
+  "bank-detail-15369.json": {
+    "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=15369",
+    "observed_at": "2026-12-11T18:23:23.416046+00:00",
+    "language": "en",
+    "status": 200,
+    "final_url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=15369",
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "8b348be029dae08da882abe3e92db5e793f8c7d95d24c09862117501c3228f41",
+    "bytes": 29386
+  },
+  "bank-detail-15372.json": {
+    "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=15372",
+    "observed_at": "2026-12-11T18:23:24.768248+00:00",
+    "language": "en",
+    "status": 200,
+    "final_url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=15372",
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "f9eddfe9be540e89c1d31c78f9d860ffa26f67075fde53b090f368a7f3d8d74c",
+    "bytes": 27770
+  },
+  "solo-fast-track-cms.json": {
+    "url": "https://www.solo.ge/api/pages/pages/68ad86021da31f0007b3eaeb",
+    "observed_at": "2026-12-11T18:23:42.648203+00:00",
+    "language": "ka",
+    "method": "GET",
+    "status": 200,
+    "final_url": "https://www.solo.ge/api/pages/pages/68ad86021da31f0007b3eaeb",
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "100b9e7fbcd31b8df11b3e4996b0cb63830e943c7255806283841f23af6edac4",
+    "bytes": 4943
+  },
+  "solo-tree.json": {
+    "url": "https://www.solo.ge/api/tree/getTree",
+    "observed_at": "2026-12-11T18:23:42.647184+00:00",
+    "language": "ka",
+    "method": "POST",
+    "status": 200,
+    "final_url": "https://www.solo.ge/api/tree/getTree",
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "f300531751aeacb4f1a212063e2221c669a5d3a5dfb54b68360ed20e09c0f8b4",
+    "bytes": 184327
+  }
+}

@@ -1,8 +1,8 @@
-"""Anonymous SOLO Club package/card rules from the public site's owned JSON blocks.
+"""Anonymous SOLO Club rules from owned bank blocks and official Visa sources.
 
 The CMS contains old modal copy and unrelated products. Only the exact blocks
-rendered by the reviewed page components are used. Airport quotas belong to
-their detailed offers, and are deliberately outside this comparison adapter.
+rendered by the reviewed page components are used. Independent external groups
+preserve card-specific airport and concierge rules from current HTML and PDFs.
 """
 from __future__ import annotations
 
@@ -40,6 +40,9 @@ INSURED_CARDS = {
     'SOLO CLUB Visa Signature': 'insurance:visa-signature',
     'SOLO Premium Visa Platinum': 'insurance:visa-platinum',
     'AmEx Platinum': 'insurance:amex-platinum',
+}
+BASE_NATIVE_IDS = frozenset(TABLE_RULES) | frozenset(INSURED_CARDS.values()) | {
+    'concierge:personal', 'points:plus', 'points:mr',
 }
 NUMBER = r'([0-9]+(?:[.,][0-9]+)?)'
 
@@ -260,6 +263,15 @@ def _entries(key, response):
 
 def source_fields(evidence):
     e = _dict(evidence, 'public_reward_evidence')
+    family = e.get('projection_family')
+    if family == 'solo_visa_travel_v1':
+        from solo_visa_travel import source_fields as external_fields
+        return external_fields(e)
+    if family == 'solo_visa_services_v1':
+        from solo_visa_services import source_fields as external_fields
+        return external_fields(e)
+    if family is not None:
+        _fail('solo_rule_evidence_family', 'projection_family')
     try:
         identity(e, SOURCE)
     except ValueError:
@@ -362,34 +374,62 @@ def source_fields(evidence):
                 title=benefit, benefit=benefit, conditions=conditions, activation=activation,
                 url=e['url'], category=category, kind='tier_benefit', link_kind='page_block',
                 locator=locator, terms=terms or [dict(kind='partner_privilege', fragment=benefit)],
-                scope=scope, warnings=warnings)
+                scope=scope, warnings=warnings, document_details={})
 
 
 async def collect(client, cfg, report, now, limit):
     if cfg.get('id') != SOURCE or cfg.get('url') != ROOT:
         _fail('solo_rules_config_identity', 'source_config')
+    if type(limit) is not int or not 1 <= limit <= 2500:
+        _fail('solo_rules_record_limit', 'native_inventory')
+    from solo_visa_travel import collect as travel_collect, NATIVE_IDS as TRAVEL_IDS
+    from solo_visa_services import collect as services_collect, NATIVE_IDS as SERVICES_IDS
+    inventory = sorted(BASE_NATIVE_IDS | set(TRAVEL_IDS) | set(SERVICES_IDS))
     entries = []
+    rows = []
     api_url = ROOT
-    report['transport'] = 'same_origin_public_json'
+    report['transport'] = 'reviewed_public_json_html_pdf'
+    groups = {'base': {'complete': False, 'public_pages': len(PAGES)}}
     try:
         for key, (_, api_url) in PAGES.items():
             payload = await within_source_budget(client, lambda: client.json(api_url, language='en'))
             entries.extend(_entries(key, payload))
         if len(entries) > limit:
             _fail('solo_rules_record_limit', 'native_inventory', len(entries))
-        rows = []
+        base_rows = []
         for entry in entries:
             api_url = entry['api_url']
-            rows.append(make_record(SOURCE, entry, now))
-        inventory = [e['native'] for e in entries]
-        reported(report, rows, inventory, {}, scope='reviewed_club_package_card_rules',
-                 public_pages=len(PAGES), airport_limits_included=False, hotel_status_included=False)
-        return rows
+            base_rows.append(make_record(SOURCE, entry, now))
+        if {row['native_id'] for row in base_rows} != BASE_NATIVE_IDS:
+            _fail('solo_rules_base_inventory', 'native_inventory')
+        rows.extend(base_rows)
+        groups['base']['complete'] = True
     except Exception as exc:
         # No successful inventory can retire old rules after a missing page,
         # changed owner, unsupported rate or truncated run.
         report['errors'].append(error_record(exc, 'base_rules', api_url))
-        report['discovered'] = len(entries)
-        report['coverage'] = json.dumps({'scope': 'reviewed_club_package_card_rules',
-                                         'complete': False, 'validated_blocks': len(entries)})
-        return []
+        groups['base']['validated_blocks'] = len(entries)
+    for name, collector, expected in (('visa_travel', travel_collect, set(TRAVEL_IDS)),
+                                      ('visa_services', services_collect, set(SERVICES_IDS))):
+        try:
+            previous_errors = len(report['errors'])
+            external_rows, coverage = await collector(client, report, now)
+            natives = [row['native_id'] for row in external_rows]
+            if len(natives) != len(set(natives)) or not set(natives) <= expected:
+                _fail('solo_rules_external_inventory_invalid', name)
+            rows.extend(external_rows)
+            groups[name] = coverage
+            if set(natives) != expected and len(report['errors']) == previous_errors:
+                _fail('solo_rules_external_inventory_incomplete', name)
+        except Exception as exc:
+            # Profile collectors isolate their own subgroups; this guard keeps
+            # a programming/schema failure from discarding already read rules.
+            report['errors'].append(error_record(exc, name, ROOT))
+            groups[name] = {'complete': False}
+    if len(rows) > limit:
+        report['errors'].append(error_record(ParseError('solo_rules_record_limit',
+            selector='native_inventory', matches=len(rows)), 'rules', ROOT))
+        rows = rows[:limit]
+    reported(report, rows, inventory, {}, scope='reviewed_club_package_card_and_external_rules',
+             groups=groups, airport_limits_included=True, hotel_status_included=False)
+    return rows

@@ -303,9 +303,9 @@ def meaningful_claim(raw, terms):
     # headline to the owned campaign. Airport/card access and named special
     # rates need not contain the generic reader's Russian or numeric markers.
     details = raw.get('details', {})
-    if details.get('public_reward_source') == 'solo_public_offers':
-        from solo_catalog import source_fields
-        owned = source_fields(details.get('public_reward_evidence', {}))
+    if details.get('public_reward_source') in ('solo_public_offers', 'solo_public_rules'):
+        from public_reward_projection import fields
+        owned = fields(details['public_reward_source'], details.get('public_reward_evidence', {}))
         if (raw.get('origin') != 'parser_offers' or raw.get('benefit') != owned['benefit']
                 or raw.get('program') != owned['program'] or raw.get('source_url') != owned['url']):
             raise ValueError('solo_reader_evidence_mismatch')

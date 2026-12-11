@@ -74,6 +74,20 @@ def document_sources(inputs):
             'incomplete':bool(details.get('document_errors') or details.get('document_text_incomplete')
                 or any(page.get('method')=='missing_text' for page in details.get('pages',[]))),
             'labels':sorted({compact(value) for value in labels if isinstance(value,str) and compact(value)})})
+        # A reviewed SOLO rule may require both the card network's legal rules
+        # and the issuer's FAQ. Keep the primary reader link unchanged while
+        # retaining every original in the existing Documents/history pipeline.
+        if details.get('additional_documents'):
+            if details.get('public_reward_source') not in ('solo_public_rules', 'solo_public_offers'):
+                raise ValueError('unreviewed_additional_documents')
+            from public_reward_projection import DOCUMENT_DETAIL_KEYS, document_details
+            verified = document_details({'document_details': {
+                key: details[key] for key in DOCUMENT_DETAIL_KEYS if key in details}})
+            for extra in verified['additional_documents']:
+                secondary_details = {key: value for key, value in details.items()
+                                     if key not in DOCUMENT_DETAIL_KEYS}
+                secondary_details.update(extra)
+                result.extend(document_sources([{**raw, 'details': secondary_details}]))
     return result
 
 

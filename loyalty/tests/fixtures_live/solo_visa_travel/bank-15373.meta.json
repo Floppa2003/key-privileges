@@ -1,0 +1,9 @@
+{
+  "requested_url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=15373",
+  "final_url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=15373",
+  "status": 200,
+  "observed_at": "2026-12-11T18:35:27.254138+00:00",
+  "sha256": "5735f6967d0ef863ccc9f02f2180a63da7cfc6bcd30e495fddbab49e1f8aa0e2",
+  "fixture_sha256": "de849222035776be9560b85010805fa173f966bca4eb4ee5dc0c350de43bba51",
+  "fixture_representation": "Complete parsed public response, pretty printed JSON; sha256 above hashes original HTTP response bytes."
+}
