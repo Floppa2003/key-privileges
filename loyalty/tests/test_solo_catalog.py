@@ -3,9 +3,12 @@ import asyncio
 import copy
 import importlib
 import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
@@ -14,6 +17,9 @@ from source_diagnostics import ParseError, ReadError
 from sheets_normalized import prepare, SCHEMAS
 from unified_normalization import make_input, normalize_record
 from catalogue_view import record_row
+from public_transport import PublicSource
+from types import SimpleNamespace
+from test_solo_mastercard_rules import PdfBrowser, CDN, FILES, binary
 
 FIXTURE = Path(__file__).parent / 'fixtures_live' / 'solo' / 'catalog-pages.json'
 NOW = '2026-12-11T16:35:51+00:00'
@@ -37,9 +43,12 @@ def common(row):
     return normalize_record(raw, as_of=NOW[:10])
 
 
-class ReplayClient:
+class ReplayClient(PublicSource):
     """Only the known public query is served; all parsing/projection stays real."""
-    def __init__(self, pages=None, fallback=None):
+    def __init__(self, pages=None, fallback=None, pdf_failures=None):
+        super().__init__(PdfBrowser(pdf_failures), ROOT)
+        self.context = SimpleNamespace(request=SimpleNamespace(fetch=self.browser.fetch))
+        self.request_interval = 0
         self.pages = pages if pages is not None else fixture()['pages']
         self.fallback = fallback
 
@@ -73,11 +82,71 @@ class SoloCatalogTests(unittest.TestCase):
                 raise
             self.fail('SOLO catalogue collection and source-owned projection are not implemented')
 
-    def collect(self, pages=None, now=NOW, limit=1200, fallback=None):
+    def collect(self, pages=None, now=NOW, limit=1200, fallback=None, pdf_failures=None):
         report = {'source_id': SOURCE, 'errors': []}
         rows = asyncio.run(self.solo.collect(
-            ReplayClient(pages, fallback), {'id': SOURCE, 'url': ROOT}, report, now, limit))
+            ReplayClient(pages, fallback, pdf_failures), {'id': SOURCE, 'url': ROOT}, report, now, limit))
         return rows, report
+
+    def test_mastercard_pdf_failure_does_not_replace_complete_terms_with_api_only(self):
+        url = CDN + FILES[14810]
+        rows, report = self.collect(fallback=fixture()['fallback_detail_ka'],
+                                   pdf_failures={url: ReadError('http_403', status=403)})
+        self.assertEqual(len(rows), 104)
+        self.assertNotIn('campaign:14810', {row['native_id'] for row in rows})
+        self.assertIn('campaign:14806', {row['native_id'] for row in rows})
+        self.assertFalse(report['native_inventory_v1']['complete'])
+        error, = report['errors']
+        self.assertEqual(error['native'], 'campaign:14810')
+        self.assertEqual(error['phase'], 'linked_pdf')
+        self.assertEqual(error['reason'], 'http_403')
+
+    def test_two_current_mastercard_cards_require_pdf_evidence_without_id_changes(self):
+        rows, report = self.collect(fallback=fixture()['fallback_detail_ka'])
+        self.assertTrue(report['native_inventory_v1']['complete'])
+        for campaign in (14810, 14806):
+            row = next(row for row in rows if row['native_id'] == 'campaign:' + str(campaign))
+            self.assertEqual(row['details']['public_reward_evidence']['projection_version'], 2)
+            self.assertIn('mastercard_pdf', row['details']['public_reward_evidence'])
+            self.assertIn('document_sha256', row['details'])
+            self.assertIn('Frequently Asked Questions', row['conditions_text'])
+
+    def test_previous_version_without_pdf_still_replays_with_the_same_identity(self):
+        from public_reward_projection import make_record
+        rows, _ = self.collect()
+        current = next(row for row in rows if row['native_id'] == 'campaign:14810')
+        evidence = copy.deepcopy(current['details']['public_reward_evidence'])
+        evidence['projection_version'] = 1
+        del evidence['mastercard_pdf']
+        previous = make_record(SOURCE, evidence, NOW)
+        validate_offer(previous)
+        self.assertEqual(previous['id'], current['id'])
+        self.assertNotIn('document_sha256', previous['details'])
+        self.assertNotIn('USD 35 per person per visit', previous['conditions_text'])
+        evidence['mastercard_pdf'] = current['details']['public_reward_evidence']['mastercard_pdf']
+        with self.assertRaises(ParseError):
+            self.solo.source_fields(evidence)
+
+    def test_actual_reader_retains_pdf_clauses_verified_copy_and_bound_metadata(self):
+        from pdf_archive import capture_pdf
+        rows, _ = self.collect()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'PDF_ARCHIVE_DIR': directory}):
+            for campaign in (14810, 14806):
+                capture_pdf(binary(campaign), directory=directory)
+                row = next(row for row in rows if row['native_id'] == 'campaign:' + str(campaign))
+                shown, reason = record_row(common(row), NOW[:10])
+                self.assertIsNone(reason)
+                self.assertIn('Frequently Asked Questions', shown[5])
+                self.assertTrue(shown[17].endswith('/' + row['details']['document_sha256'] + '.pdf'))
+                if campaign == 14810:
+                    self.assertIn('USD 35 per person per visit', shown[5])
+                    self.assertIn('Apple Pay or Google Pay', '\n'.join(shown[4:6]))
+                    self.assertEqual(shown[12], 'Условия требуют уточнения')
+                bad = copy.deepcopy(row)
+                bad['details']['document_sha256'] = 'f' * 64
+                bad['content_sha256'] = content_hash(bad)
+                with self.assertRaises(ValueError):
+                    validate_offer(bad)
 
     def test_missing_conditions_remain_error_when_original_language_is_also_empty(self):
         rows, report = self.collect()

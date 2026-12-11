@@ -42,6 +42,10 @@ def allowed_request(url: str, host: str) -> bool:
 def catalog_post_allowed(url: str, data) -> bool:
     """Only observed anonymous catalogue reads may use POST, never operations."""
     u = urlsplit(url)
+    if (u.scheme == 'https' and u.netloc == 'www.solo.ge'
+            and u.path == '/api/tree/getTree' and not u.query and not u.fragment
+            and type(data) is dict and data == {'checksum': None}):
+        return True  # Reviewed public CMS navigation inventory, no account action.
     if u.path.endswith('/promo/filter-json'):
         return True  # Existing reviewed Mir catalogue contract.
     if (u.scheme != 'https' or u.netloc != 'bankofgeorgia.ge'

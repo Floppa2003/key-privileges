@@ -1,0 +1,10 @@
+{
+  "url": "https://bankofgeorgia.ge/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf",
+  "observed_at": "2026-12-11T18:24:06.548396+00:00",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://ramad.bog.ge/s3/cms/static/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf",
+  "content_type": "application/pdf",
+  "sha256": "a9c57636da6e8ba92ba86da607a4e5de160b27f5ecc1493550f72454b6d606d2",
+  "bytes": 1487737
+}

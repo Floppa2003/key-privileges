@@ -102,10 +102,17 @@ def validate_item(data, language='en'):
 
 def validate_evidence(evidence):
     if (not isinstance(evidence, dict) or type(evidence.get('projection_version')) is not int
-            or evidence['projection_version'] != 1 or evidence.get('source_language') != 'en'):
+            or evidence['projection_version'] not in (1, 2) or evidence.get('source_language') != 'en'):
         raise ParseError('solo_evidence_version')
     data = evidence.get('data')
     validate_item(data)
+    if evidence['projection_version'] == 2:
+        from solo_mastercard_rules import CAMPAIGNS, source_fields as pdf_fields
+        if data['campaignId'] not in CAMPAIGNS or not isinstance(evidence.get('mastercard_pdf'), dict):
+            raise ParseError('solo_linked_pdf_version_scope')
+        pdf_fields(data, evidence['mastercard_pdf'])
+    elif 'mastercard_pdf' in evidence:
+        raise ParseError('solo_linked_pdf_version_scope')
     native = 'campaign:' + str(data['campaignId'])
     locale = 'ka' if evidence.get('terms_fallback') is not None else 'en'
     if (evidence.get('native') != native
@@ -301,16 +308,27 @@ def source_fields(evidence):
              'personal_card_eligibility_verified': False,
              'published_eligibility_clauses': [line for line in body.splitlines()
                  if re.search(r'\b(SOLO|Visa|Mastercard|Club|cardholders)\b', line, re.I)]}
-    return dict(native=evidence['native'], program=PROGRAM, partner=compact(data['title']),
+    result = dict(native=evidence['native'], program=PROGRAM, partner=compact(data['title']),
                 title=compact(data['title']), benefit=benefit, conditions=conditions,
                 activation=action, url=evidence['url'], category=compact(data['categoryDesc']),
                 valid_from=source_date(data['startDate']), valid_until=source_date(data['endDate']),
                 locator='offers-hub/get-offers; productId=3; campaignId=' + str(data['campaignId']) + '; longDesc',
                 terms=terms, scope=scope,
-                date_conflict_evidence=date_conflicts,
+                date_conflict_evidence=date_conflicts, document_details={},
                 warnings=['source_product_is_not_personal_card_entitlement',
                           'source_language_en_preserved', 'linked_terms_not_fetched'] +
                          (['source_conditions_language_ka_fallback'] if evidence.get('terms_fallback') else []) + warnings)
+    if evidence['projection_version'] == 2:
+        from solo_mastercard_rules import source_fields as pdf_fields
+        attachment = pdf_fields(data, evidence['mastercard_pdf'])
+        result['conditions'] += '\n\n' + attachment['conditions']
+        result['activation'] += '\n\n' + attachment['activation']
+        result['scope']['mastercard_pdf'] = attachment['scope']
+        result['warnings'] = [warning for warning in result['warnings'] if warning != 'linked_terms_not_fetched']
+        result['warnings'].extend(attachment['warnings'] + ['other_linked_terms_not_fetched'])
+        result['document_details'] = attachment['document_details']
+        result['locator'] += '; owned FAQ a[href]; PDF numbered questions'
+    return result
 
 
 def page_items(response, page_number, expected, seen):
@@ -355,6 +373,7 @@ async def collect(client, cfg, report, now, limit):
     inventory = []
     pages = []
     fallback_reads = []
+    pdf_reads = []
     page_number = 0
     expected = None
     seen = set()
@@ -390,6 +409,7 @@ async def collect(client, cfg, report, now, limit):
                         'data': item, 'offer_sha256': digest(item), 'page': page,
                         'page_sha256': page_hash}
             active_request_url = url
+            phase = 'detail'
             try:
                 if not plain(item.get('longDesc') or ''):
                     detail_url = HOST + '/api/bog-b/offers-hub/get-offer-details?id=' + str(item['campaignId'])
@@ -409,18 +429,29 @@ async def collect(client, cfg, report, now, limit):
                     evidence['url'] = HOST + '/ka/offers-hub/details/' + str(item['campaignId'])
                 fields = source_fields(evidence)
                 check_period(fields['valid_from'], fields['valid_until'], now)
+                from solo_mastercard_rules import CAMPAIGNS, collect as collect_pdf, document_link
+                if item['campaignId'] in CAMPAIGNS:
+                    phase = 'linked_pdf'
+                    active_request_url = document_link(item)['url']
+                    attachment = await collect_pdf(client, item)
+                    evidence['projection_version'] = 2
+                    evidence['mastercard_pdf'] = attachment
+                    pdf_reads.append({'native': native, 'url': attachment['url'],
+                                      'final_url': attachment['final_url'],
+                                      'document_sha256': attachment['document_sha256'],
+                                      'pages': len(attachment['pages'])})
                 rows.append(make_record(SOURCE, evidence, now))
             except ExcludedOffer as exc:
                 excluded[native] = str(exc)
             except Exception as exc:
-                append_error(report, exc, 'detail', native, active_request_url, page_number)
+                append_error(report, exc, phase, native, getattr(exc, 'source_url', active_request_url), page_number)
                 if stops_catalog(exc):
                     stopped = True
                     break
         page_number += 1
         if stopped or page_number >= expected[1]:
             break
-    coverage = dict(pages=pages, fallback_reads=fallback_reads,
+    coverage = dict(pages=pages, fallback_reads=fallback_reads, linked_pdf_reads=pdf_reads,
                     scope='public_SOLO_product_catalogue_not_personal_card_entitlement',
                     source_language='en', filter='productId=3',
                     expected_total=expected[0] if expected else None)

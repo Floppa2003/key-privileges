@@ -24,10 +24,10 @@ class DocumentArchiveSheets(Sheets):
     schemas = {ARCHIVE_TAB: ARCHIVE_HEADERS}
 
 
-def metadata_row(row, source_row, stamp):
+def metadata_rows(row, source_row, stamp):
     padded = (row + [''] * 25)[:25]
     if not padded[0]:
-        return None
+        return []
     details = json.loads(padded[20] or '{}')
     if not isinstance(details, dict):
         raise ValueError('Document source details changed')
@@ -35,34 +35,36 @@ def metadata_row(row, source_row, stamp):
         'id': padded[0], 'program': padded[1], 'partner': padded[2],
         'title': padded[3], 'source_url': padded[17], 'benefit_url': padded[16],
         'observed_at': padded[22], 'source_status': padded[15], 'details': details}])
-    if not sources:
-        return None
-    source = sources[0]
-    # An explicit allowlist: pages, tables, extracted prose, codes, notes and
-    # arbitrary parser details cannot pass through into new archive records.
-    retained = {
-        'archive_metadata_version': 1,
-        'document_sha256': source['sha256'], 'public_aliases': source['urls'],
-        'discovery_labels': source['labels'], 'extraction_method': source['method'],
-        'ocr_pages': int(source['ocr']), 'document_text_incomplete': source['incomplete']}
-    result = [''] * 28
-    result[:6] = [padded[0], source['program'], source['partner'], source['title'],
-                  padded[4], padded[5]]
-    for index in (15, 16, 17, 18, 22):
-        result[index] = padded[index]
-    result[20] = json.dumps(retained, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-    result[26:28] = [str(source_row or ''), stamp]
-    for value in result:
-        cell(value)
-    return (padded[0], source['sha256']), result
+    output = []
+    for source in sources:
+        # An explicit allowlist: pages, tables, extracted prose, codes, notes and
+        # arbitrary parser details cannot pass through into new archive records.
+        # Each required document gets its own stable (offer, SHA) identity, so a
+        # replaced secondary issuer FAQ survives independently of the primary.
+        retained = {
+            'archive_metadata_version': 1,
+            'document_sha256': source['sha256'], 'public_aliases': source['urls'],
+            'discovery_labels': source['labels'], 'extraction_method': source['method'],
+            'ocr_pages': int(source['ocr']), 'document_text_incomplete': source['incomplete']}
+        result = [''] * 28
+        result[:6] = [padded[0], source['program'], source['partner'], source['title'],
+                      padded[4], padded[5]]
+        for index in (15, 16, 17, 18, 22):
+            result[index] = padded[index]
+        result[20] = json.dumps(retained, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+        result[26:28] = [str(source_row or ''), stamp]
+        for value in result:
+            cell(value)
+        output.append(((padded[0], source['sha256']), result))
+    return output
 
 
 def retain_documents(client, before_offers, incoming, *, pending_grid_cells=None):
     """Verify immutable identities and current metadata before offer overwrite."""
     stamp = datetime.now(timezone.utc).isoformat()
-    candidates = [item for item in
-        [metadata_row(row, number, stamp) for number, row in enumerate(before_offers[1:], 2)] +
-        [metadata_row(row, '', stamp) for row in incoming] if item is not None]
+    candidates = [item for number, row in enumerate(before_offers[1:], 2)
+                  for item in metadata_rows(row, number, stamp)]
+    candidates.extend(item for row in incoming for item in metadata_rows(row, '', stamp))
     if not candidates:
         return 0
 
@@ -82,8 +84,11 @@ def retain_documents(client, before_offers, incoming, *, pending_grid_cells=None
     props, before, _ = snapshot()
     managed = {}
     for number, row in enumerate(before[1:], 1):
-        item = metadata_row(row, '', stamp)
-        if item is not None and json.loads(row[20]).get('archive_metadata_version') == 1:
+        items = metadata_rows(row, '', stamp)
+        if items and json.loads(row[20]).get('archive_metadata_version') == 1:
+            if len(items) != 1:
+                raise ValueError('Owned archive row has multiple document identities')
+            item = items[0]
             if item[0] in managed:
                 raise ValueError('Duplicate owned document metadata identity')
             managed[item[0]] = number

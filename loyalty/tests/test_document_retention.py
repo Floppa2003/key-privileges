@@ -175,6 +175,47 @@ class DocumentRetentionTests(unittest.TestCase):
                 reader = publication.NormalizedSheets('fixture-sheet', 'fixture-token')
                 return build_documents(read_archived_documents(reader))
 
+    def test_solo_secondary_document_survives_replacement_and_repeat(self):
+        import public_reward_projection as projection
+        import solo_rules
+        from test_solo_rules import payloads
+        evidence = solo_rules._entries('debit', payloads()['debit'])[0]
+        original_fields = projection.fields
+        secondary_sha = RGO_SHA
+        primary = {'document_sha256': SHA, 'public_aliases': [URL],
+                   'discovery_label': 'Primary public rules', 'extraction_method': 'solo_source_owned_pdf_v1'}
+        def fields(source, current):
+            result = original_fields(source, current)
+            result['document_details'] = {**primary, 'additional_documents': [{
+                'document_sha256': secondary_sha, 'public_aliases': [RGO_URL],
+                'discovery_label': 'Secondary issuer FAQ', 'extraction_method': 'solo_source_owned_pdf_v1'}]}
+            return result
+        def bundle(stamp, run):
+            row = projection.make_record('solo_public_rules', evidence, stamp)
+            return {'schema_version': 2, 'run_id': run, 'observed_at': stamp,
+                    'records': [row], 'sources': [{
+                        'source_id': 'solo_public_rules', 'name': row['program'], 'root': solo_rules.ROOT,
+                        'status': 'ok', 'discovered': 1, 'normalized': 1, 'failed': 0, 'errors': [],
+                        'coverage': 'secondary document storage transition', 'region': None, 'observed_at': stamp}]}
+        memory = WorkbookHTTP()
+        with patch.object(projection, 'fields', side_effect=fields):
+            initial = bundle('2026-12-10T18:00:00+00:00', 'solo-retention:1')
+            docs = self.publish(memory, initial)
+            self.assertEqual({row[8] for row in docs}, {SHA, RGO_SHA})
+            # A different valid digest represents a storage version transition,
+            # not a claim that the fixtures are successive issuer terms.
+            secondary_sha = 'd' * 64
+            changed = bundle('2026-12-11T18:00:00+00:00', 'solo-retention:2')
+            docs = self.publish(memory, changed)
+            self.assertEqual({row[8] for row in docs}, {SHA, RGO_SHA, secondary_sha})
+            archived = memory.tabs[ARCHIVE]['values'][1:]
+            identities = [(row[0], json.loads(row[20])['document_sha256']) for row in archived]
+            self.assertEqual(len(identities), 3)
+            self.assertEqual(len(set(identities)), 3)
+            before = copy.deepcopy(memory.tabs[ARCHIVE])
+            self.publish(memory, changed)
+            self.assertEqual(memory.tabs[ARCHIVE], before)
+
     def test_mixed_key_and_pdf_growth_is_checked_before_archive_write(self):
         from test_key_hotel_pipeline import bundle as key_bundle, snapshot
         memory=WorkbookHTTP()

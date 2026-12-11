@@ -1,0 +1,14 @@
+{
+  "requested_url": "https://www.visa.com.ge/en_GE/pay-with-visa/promotions/airport-lounge-access.html",
+  "final_url": "https://www.visa.com.ge/en_GE/pay-with-visa/promotions/airport-lounge-access.html",
+  "status": 200,
+  "content_type": "text/html;charset=utf-8",
+  "bytes": 79376,
+  "sha256": "cc683786f06c443d3351720ddd0753ac74798fdff60ab7090ac4ec1b74b16773",
+  "observed_at": "2026-12-11T18:21:15.999027+00:00",
+  "completed_at": "2026-12-11T18:21:21.319006+00:00",
+  "response_date": "Fri, 11 Dec 2026 18:21:21 GMT",
+  "last_modified": "Fri, 11 Dec 2026 11:47:16 GMT",
+  "etag": null,
+  "redirects": []
+}
