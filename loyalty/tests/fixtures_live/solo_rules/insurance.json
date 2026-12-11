@@ -1,0 +1,40 @@
+{
+  "data": {
+    "actionCardTitle": "Free insurance for SOLO customers",
+    "actionCardDescription": "As a SOLO package owner, you can use travel insurance services for free and download the policy from your mobile bank",
+    "actionCards": [
+      {
+        "name": "within the SOLO CLUB package",
+        "title": "within the SOLO CLUB package",
+        "description": "Within the scope of the SOLO CLUB package, a complete package of insurance for SOLO CLUB Visa Signature, SOLO Premium Visa Platinum and AmEx Platinum cards",
+        "icon": "bd:favorite_outline",
+        "chips": "",
+        "seeMore": "Learn more",
+        "image": {
+          "title": "",
+          "alt": ""
+        },
+        "url": {
+          "link": "https://solo.ge/en/solo/packages",
+          "target": "_self"
+        }
+      },
+      {
+        "name": "Within the SOLO X and SOLO PREMIUM package",
+        "title": "Within the SOLO X and SOLO PREMIUM package",
+        "description": "Flight delay and baggage insurance on SOLO X Visa Platinum and SOLO PREMIUM Visa Platinum cards",
+        "icon": "bd:icon_deposit_premium",
+        "chips": "",
+        "seeMore": "Learn more",
+        "image": {
+          "title": "",
+          "alt": ""
+        },
+        "url": {
+          "link": "https://solo.ge/en/solo/packages",
+          "target": "_self"
+        }
+      }
+    ]
+  }
+}

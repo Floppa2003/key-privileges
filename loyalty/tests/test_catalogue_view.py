@@ -111,4 +111,13 @@ class ReaderTests(unittest.TestCase):
         self.assertFalse(any('\\n' in v for v in row))
     def test_padding_readback(self):
         self.assertEqual(padded([['a'],['b','c']],2),[['a',''],['b','c']])
+    def test_georgian_names_and_conditions_survive_reader_projection(self):
+        name='ქართული პარტნიორი'
+        condition='სხვა აქციებთან არ ჯამდება.'
+        row=self.row(record('Discount 20%',partner=name,title=name,
+                            conditions=condition,activation='Pay with the eligible SOLO card.'))
+        self.assertIsNotNone(row)
+        self.assertEqual(row[0],name)
+        self.assertIn(condition,row[5])
+        self.assertEqual(clean_plain('✅\n—\n'+condition+'\n!!!'),condition)
 if __name__=='__main__':unittest.main()

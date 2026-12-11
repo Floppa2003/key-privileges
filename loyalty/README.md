@@ -54,6 +54,44 @@ Writes are literal, ID-upserted and read back. Failed/missing source observation
 
 Mir visits the anonymous catalogue in a normal browser, follows its visible pagination controls and observes the page's own public responses. Production does not send independent filter API requests. The public SBP/Mir switch is observed, both accessible catalog profiles are traversed and overlapping offer IDs deduplicated. Counts are regional and profile-specific, not an all-Russia/personal-account total. Later-page failures retain earlier-page evidence; regional read failures retain their typed HTTP diagnostics.
 
+### SOLO Club
+
+`solo_public_offers` reads the bank's anonymous offers API with its actual SOLO
+product filter (`productId=3`) and retains complete owned conditions, stable
+campaign IDs, dates, card/product restrictions, city scope and linked terms.
+The `/catalog/solo` theme and `segment=SOLO` parameter alone do not restrict
+the catalogue to SOLO cards. A missing English description may use the same
+campaign's verified Georgian detail, keeping its language and paired evidence.
+Generic advertisements without a concrete benefit are accounted for as explicit
+exclusions. Named special tariffs may remain without an invented percentage;
+disagreeing rates and dates are visibly marked for clarification.
+
+`solo_public_rules` separately reads public CMS objects for package cards,
+concierge, card-specific insurance and PLUS/MR earning rules. Airport limits
+are not inferred from misaligned comparison cells. Wealth terms, resident and
+nonresident package branches, points, GEL and USD remain separate. A check mark
+does not prove every related charge is waived or that the user is eligible.
+
+Both routes use direct anonymous HTTP in GitHub, without a user browser session
+or a Mac job. The existing workflow also runs this pair alone daily at **06:43
+UTC / 09:43 Moscow time**, with a separate collection budget and the same
+publication queue. The original full-registry schedule remains enabled.
+Complete inventories, exclusions, page fingerprints and bounded diagnostics
+accompany each capture. Partial captures never retire missing older records;
+the reader uses the existing seven-day observation freshness rule. Future
+campaigns stay excluded until their start date. Stable IDs make repeats updates.
+
+```sh
+python loyalty/collect_normalized.py --limit 500 \
+  --sources solo_public_offers,solo_public_rules
+python loyalty/sheets_normalized.py --input loyalty-output/normalized.json
+```
+
+The second command validates without writing to Sheets. Curated SOLO rows may
+only be disabled after equivalent automated conditions are independently read
+back. Additional official Visa limits and unresolved source conflicts remain
+separate evidence; partial overlap is not a duplicate.
+
 The independent KEY collector remains unchanged. The public repository/artifacts must never contain spreadsheet exports, destination IDs, Google tokens or personal browser sessions. Artifacts expire after seven days. Following explicit authorization on 2026-09-15, collection runs daily at 05:23 UTC in this repository. The old `LOYALTY_SCHEDULE_ENABLED` opt-in condition is no longer used; the separate existing `LOYALTY_SHEETS_SYNC` publication guard remains. Disable the workflow in Actions to pause it. See `OPERATIONS.md`.
 
 Source access is variable; some registry entries remain probes rather than implemented parsers. Do not infer catalogue completeness from the number of registered routes or from a successful CI badge.

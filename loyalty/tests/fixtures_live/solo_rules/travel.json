@@ -1,0 +1,70 @@
+{
+  "data": {
+    "concierge": {
+      "title": "Personal Concierge",
+      "description": "created to make your everyday easier, exclusively for SOLO Club and WM members",
+      "cards": [
+        {
+          "name": "Personal concierge for SOLO CLUB members",
+          "image": {
+            "title": "Personal Concierge; Concierge Service",
+            "alt": "Personal Concierge; Concierge Service",
+            "url": "/images/c4d19bee-eabc-4c90-a0eb-3be07fbfda8e.png"
+          },
+          "title": "Personal concierge for SOLO CLUB members",
+          "description": "The concierge can support and assist with any matter — travel planning, reservations, car services, and more",
+          "features": [],
+          "promotionText": "",
+          "buttonTitle": "See details",
+          "url": {
+            "link": "https://solo.ge/en/solo/lifestyle#concierge",
+            "target": "_self"
+          },
+          "file": {},
+          "illustration": {
+            "title": "",
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "faq": {
+      "name": "Frequently Asked Questions",
+      "faqTitle": "Frequently Asked Questions",
+      "faq": [
+        {
+          "title": "How do I activate travel insurance?",
+          "text": "You can easily activate travel insurance from Mobile Banking.\nOpen \"My Space\" and tap \"Add\", then select \"Insurance\" and follow the instructions.",
+          "additionalText": "",
+          "name": "How do I activate travel insurance?"
+        },
+        {
+          "title": "Where can I see the number of visits in airport lounges?",
+          "text": "Effective interest rate",
+          "additionalText": "",
+          "name": "Where can I see the number of visits in airport lounges?",
+          "htmlText": "<div>\n<p>You can check your free visits to airport VIP lounges through the mobile apps:</p>\n<p>Lounge Key for MasterCard World Elite card</p>\n<p>Dragon Pass for Visa Platinum and VISA Signature cards.</p>\n</div>"
+        },
+        {
+          "title": "How can I contact my personal concierge?",
+          "text": "To get in touch with your personal concierge, please contact your banker.\nNote that concierge service is available only for SOLO Club and WM clients.",
+          "additionalText": "",
+          "name": "How can I contact my personal concierge?"
+        },
+        {
+          "title": "Can I use Mobilebank abroad?",
+          "text": "Of course. You can access and use Mobile Banking from anywhere in the world.\nTo receive one-time codes, we recommend adding your favorite email address.",
+          "additionalText": "",
+          "name": "Can I use Mobilebank abroad?"
+        },
+        {
+          "title": "Where can I apply for a loan?",
+          "text": "You can easily request a loan through Internet or Mobile Bank.",
+          "additionalText": "",
+          "name": "Where can I apply for a loan?"
+        }
+      ],
+      "contentType": "App.Common.faq"
+    }
+  }
+}

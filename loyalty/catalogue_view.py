@@ -286,6 +286,10 @@ def record_row(n, as_of):
     if start and start>as_of:status="Ещё не началось"
     warn=" ".join(n.get("quality",{}).get("issues",raw.get("source_warnings",[])))
     if "conflict" in warn or "expiry_metadata" in warn:status="Проверь срок"
+    if (d.get('public_reward_source') == 'solo_public_offers'
+            and 'source_summary_rate_conflict' in warn
+            and n.get('validity', {}).get('status') != 'source_date_conflict'):
+        status='Условия требуют уточнения'
     if not period:
         v=raw.get("validity_raw")
         if v and not is_boilerplate(text(v)):period=text(v)

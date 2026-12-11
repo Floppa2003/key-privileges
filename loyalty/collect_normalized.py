@@ -263,6 +263,12 @@ async def one(browser,cfg,now,limit,mac_snapshot=None,mac_blob=''):
                 elif mode=='gorod_public':records=await collect_gorod(client,cfg,report,now,limit)
                 elif mode=='tsvetnoy_public':records=await collect_tsvetnoy(client,cfg,report,now,limit)
                 elif mode=='flystation_public':records=await collect_flystation(client,cfg,report,now,limit)
+                elif mode=='solo_public_offers':
+                    from solo_catalog import collect as collect_solo_catalog
+                    records=await collect_solo_catalog(client,cfg,report,now,limit)
+                elif mode=='solo_public_rules':
+                    from solo_rules import collect as collect_solo_rules
+                    records=await collect_solo_rules(client,cfg,report,now,limit)
                 elif mode=='backit':records=await collect_backit(client,cfg,report,now,limit)
                 elif mode=='avolta':records=await collect_avolta(client,cfg,report,now,limit)
                 elif mode=='mantera':records=await collect_mantera(client,cfg,report,now,limit)

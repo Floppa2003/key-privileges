@@ -130,7 +130,7 @@ def clean_plain(value):
     lines=[]
     for line in value.splitlines():
         line=line.strip()
-        if not re.search(r"[A-Za-zА-Яа-яЁё0-9]",line):continue
+        if not any(char.isalnum() for char in line):continue
         line=re.sub(r"^[•●▪▫►▶➤✓✔✅🔸🔹🟡🟢⚪❤️\s]+","",line).strip()
         if TECHNICAL.fullmatch(line):continue
         if lines and line==lines[-1]:continue
@@ -299,6 +299,17 @@ def benefit_claim(s, raw=None):
 
 
 def meaningful_claim(raw, terms):
+    # SOLO's reviewed adapter already rejects generic ads and binds its full
+    # headline to the owned campaign. Airport/card access and named special
+    # rates need not contain the generic reader's Russian or numeric markers.
+    details = raw.get('details', {})
+    if details.get('public_reward_source') == 'solo_public_offers':
+        from solo_catalog import source_fields
+        owned = source_fields(details.get('public_reward_evidence', {}))
+        if (raw.get('origin') != 'parser_offers' or raw.get('benefit') != owned['benefit']
+                or raw.get('program') != owned['program'] or raw.get('source_url') != owned['url']):
+            raise ValueError('solo_reader_evidence_mismatch')
+        return clean_plain(owned['benefit'])
     benefit=clean_plain(raw.get("benefit"))
     candidates=units(benefit)
     for i,v in enumerate(candidates[:-1]):

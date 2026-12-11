@@ -1,0 +1,666 @@
+{
+  "data": {
+    "creditCards": {
+      "title": "Credit Cards",
+      "titleResponsive": "Select your SOLO package and choose your preferred card",
+      "description": "Choose the card you prefer, either by providing proof of income or by securing it with a deposit",
+      "items": [
+        {
+          "name": "American Express Green",
+          "packageName": "",
+          "title": "American Express Green",
+          "description": "Select your SOLO package and choose your preferred card",
+          "price": "",
+          "priceCCy": "",
+          "priceMonth": "",
+          "monthlyFeeAmount": "",
+          "annualFeeAmount": "",
+          "content": [
+            {
+              "name": "Limit up to 3599 GEL",
+              "title": "Limit up to 3599 GEL",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            },
+            {
+              "name": "1 GEL = 1.5 MR points",
+              "title": "1 GEL = 1.5 MR points",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            },
+            {
+              "name": "55 days of grace period ",
+              "title": "55 days of grace period ",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            }
+          ],
+          "icon": "",
+          "image": {
+            "title": "",
+            "alt": "American Express Green; amex cards",
+            "url": "/images/2e7e3d81-4d97-43b2-bc37-e1412c80b6e9.png"
+          },
+          "responsiveImage": {
+            "title": "",
+            "alt": "American Express Green; amex cards"
+          },
+          "badge": "",
+          "topButtonLabel": "",
+          "topButtonUrl": {
+            "link": null,
+            "target": "_self"
+          },
+          "firstButtonLabel": "Learn More",
+          "firstButtonUrl": {
+            "link": "/en/solo/loans/consumer-loan-application",
+            "target": "_self"
+          },
+          "secondButtonLabel": "Terms",
+          "secondButtonUrl": {
+            "link": "#Terms",
+            "target": "_self"
+          },
+          "infoDrawerUrl": "",
+          "drawerEndPoint": "",
+          "oldInfoDrawer": {
+            "title": "Terms",
+            "subTitle": "",
+            "button": "",
+            "buttonUrl": {
+              "link": null,
+              "target": "_self"
+            },
+            "items": [
+              {
+                "name": "General Terms",
+                "title": "General Terms",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "Validity Period ",
+                    "text": "4 years",
+                    "additionalText": "",
+                    "name": "Validity Period "
+                  },
+                  {
+                    "title": "Card Price ",
+                    "text": "85 GEL annually\n",
+                    "additionalText": "",
+                    "name": "Card Price "
+                  },
+                  {
+                    "title": "Additional card cost",
+                    "text": "7.10 GEL monthly",
+                    "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 85 GEL",
+                    "name": "Additional card cost"
+                  },
+                  {
+                    "title": "Currency ",
+                    "text": "GEL, USD, EURO\n",
+                    "additionalText": "",
+                    "name": "Currency "
+                  },
+                  {
+                    "title": "Credit Limit",
+                    "text": "Up to 6 000 GEL\n",
+                    "additionalText": "",
+                    "name": "Credit Limit"
+                  },
+                  {
+                    "title": "Maximum credit limit",
+                    "text": "300% of free income\n",
+                    "additionalText": "",
+                    "name": "Maximum credit "
+                  },
+                  {
+                    "title": "Minimum Income",
+                    "text": "1 000 GEL (equivalent in other currencies)\n",
+                    "additionalText": "",
+                    "name": "Minimum Income "
+                  }
+                ]
+              },
+              {
+                "name": "Annual Interest",
+                "title": "Annual Interest",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "On payment",
+                    "text": "20% (effective from 22% to -29.5%)\n",
+                    "additionalText": "",
+                    "name": "On payment"
+                  },
+                  {
+                    "title": "On withdrawal",
+                    "text": "26% (effective from 37.6% to -47%)\n",
+                    "additionalText": "",
+                    "name": "On withdrawal"
+                  }
+                ]
+              },
+              {
+                "name": "Withdrawal Daily limit",
+                "title": "Withdrawal Daily limit",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "ATM",
+                    "text": "1 500 GEL\n",
+                    "additionalText": "",
+                    "name": "ATM"
+                  }
+                ]
+              },
+              {
+                "name": "Withdrawal Fee",
+                "title": "Withdrawal Fee",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "ATM",
+                    "text": "3.9% minimum: 5.9 GEL / 3.9 USD / 2.9 EURO \n",
+                    "additionalText": "",
+                    "name": "ATM"
+                  },
+                  {
+                    "title": "Branches",
+                    "text": "5.9%, minimum 7.9 GEL / 4.9 USD / 3.9 EURO",
+                    "additionalText": "",
+                    "name": "Branches"
+                  }
+                ]
+              },
+              {
+                "name": "Advantages",
+                "title": "Advantages",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "MR Points",
+                    "text": "1 GEL = 1.5 MR",
+                    "additionalText": "",
+                    "name": "MR Points"
+                  },
+                  {
+                    "title": "",
+                    "text": "Travel insurance",
+                    "additionalText": "Not sold separately",
+                    "name": "Travel insurance"
+                  }
+                ]
+              },
+              {
+                "name": "Courses",
+                "title": "Courses",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "",
+                    "text": "",
+                    "additionalText": "",
+                    "name": "Amex Exchange Rates",
+                    "htmlText": "<div><a href=\"https://bankofgeorgia.ge/files/30b291f1-4cd1-48a9-aec4-d49887aee7eb.xlsx\">Amex Exchange Rates</a></div>"
+                  }
+                ]
+              },
+              {
+                "name": "Agreements",
+                "title": "Agreements",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "",
+                    "text": "",
+                    "additionalText": "",
+                    "name": "Important Terms of the Fixed Rate Credit Card Agreement",
+                    "htmlText": "<div><a href=\"https://conditions.bog.ge/en/conditions-accounts\">Important Terms of the Fixed Rate Credit Card Agreement</a></div>"
+                  }
+                ]
+              }
+            ],
+            "name": "Terms",
+            "contentType": "App.Common.OldInfoDrawer"
+          }
+        },
+        {
+          "name": "American Express Gold",
+          "packageName": "",
+          "title": "American Express Gold",
+          "description": "For SOLO X and SOLO PREMIUM package customers",
+          "price": "",
+          "priceCCy": "",
+          "priceMonth": "",
+          "monthlyFeeAmount": "",
+          "annualFeeAmount": "",
+          "content": [
+            {
+              "name": "Limit up to 20 000 GEL",
+              "title": "Limit up to 20 000 GEL",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            },
+            {
+              "name": "1 GEL = 2 MR Points",
+              "title": "55 days of grace period",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            },
+            {
+              "name": "55 days of grace period",
+              "title": "55 days of grace period",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            }
+          ],
+          "icon": "",
+          "image": {
+            "title": "American Express Gold; amex gold",
+            "alt": "American Express Gold; amex gold",
+            "url": "/images/59fe4d7a-5f42-4478-b9ff-db381501a432.png"
+          },
+          "responsiveImage": {
+            "title": "American Express Gold; amex gold",
+            "alt": "American Express Gold; amex gold"
+          },
+          "badge": "",
+          "topButtonLabel": "",
+          "topButtonUrl": {
+            "link": null,
+            "target": "_self"
+          },
+          "firstButtonLabel": "Learn More",
+          "firstButtonUrl": {
+            "link": "/en/solo/loans/consumer-loan-application",
+            "target": "_self"
+          },
+          "secondButtonLabel": "Terms",
+          "secondButtonUrl": {
+            "link": "#Terms",
+            "target": "_self"
+          },
+          "infoDrawerUrl": "",
+          "drawerEndPoint": "",
+          "oldInfoDrawer": {
+            "title": "Terms",
+            "subTitle": "",
+            "button": "",
+            "buttonUrl": {
+              "link": null,
+              "target": "_self"
+            },
+            "items": [
+              {
+                "name": "General Terms",
+                "title": "General Terms",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "Validity Period ",
+                    "text": "4 years",
+                    "additionalText": "",
+                    "name": "Validity Period "
+                  },
+                  {
+                    "title": "Card Price",
+                    "text": "For SOLO clients - 90 GEL within the PLUS points project",
+                    "additionalText": "",
+                    "name": "Card Price"
+                  },
+                  {
+                    "title": "Additional card cost",
+                    "text": "15 GEL monthly",
+                    "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 180 GEL",
+                    "name": "Additional card cost"
+                  },
+                  {
+                    "title": "Currency ",
+                    "text": "GEL, USD, EURO",
+                    "additionalText": "",
+                    "name": "Currency "
+                  },
+                  {
+                    "title": "Credit Limit",
+                    "text": "\nUp to 20 000 GEL\n",
+                    "additionalText": "",
+                    "name": "Credit Limit"
+                  },
+                  {
+                    "title": "Maximum Credit Limit",
+                    "text": "300% of disposable income\n",
+                    "additionalText": "",
+                    "name": "Maximum Credit Limit"
+                  },
+                  {
+                    "title": "Minimum income",
+                    "text": "2 000 GEL (eq. in other currencies)\n",
+                    "additionalText": "",
+                    "name": "Minimum income"
+                  }
+                ]
+              },
+              {
+                "name": "Fee",
+                "title": "Fee",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "ATM withdrawal fee",
+                    "text": "\n3.9%, minimum: 5.9 GEL / 3.9 USD / 2.9 EURO\n",
+                    "additionalText": "",
+                    "name": "ATM withdrawal fee"
+                  },
+                  {
+                    "title": "Withdrawal fee at Bank of Georgia branches ",
+                    "text": "5.9%, minimum: 7.9 GEL / 4.9 USD / 3.9 EURO\n",
+                    "additionalText": "",
+                    "name": "Withdrawal fee at Bank of Georgia branches "
+                  },
+                  {
+                    "title": "Effective Interest Rate",
+                    "text": "\nPayments from 18.9%; withdrawals from 48.7%\n",
+                    "additionalText": "",
+                    "name": "Effective Interest Rate"
+                  }
+                ]
+              },
+              {
+                "name": " Annual Interest Rate",
+                "title": " Annual Interest Rate",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "Payments",
+                    "text": "\nPayment: 18% (effective from 18.9% up to 27.2 %)\n",
+                    "additionalText": "",
+                    "name": "Payments"
+                  },
+                  {
+                    "title": "Withdrawal",
+                    "text": "\n26% (effective from 36.4% up to 47 %)\n",
+                    "additionalText": "",
+                    "name": "Withdrawal"
+                  }
+                ]
+              },
+              {
+                "name": "Withdrawal daily limit",
+                "title": "Withdrawal daily limit",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "Daily ATM withdrawal limit",
+                    "text": "4 000 GEL\n",
+                    "additionalText": "",
+                    "name": "Daily ATM withdrawal limit"
+                  }
+                ]
+              },
+              {
+                "name": "Withdrawal fee",
+                "title": "Withdrawal fee",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "ATM",
+                    "text": "\n3.9% Minimum: 5.9 GEL / 3.9 USD / 2.9 EURO\n",
+                    "additionalText": "",
+                    "name": "ATM"
+                  },
+                  {
+                    "title": "Branch",
+                    "text": "\n5.9%, Minimum 7.9GEL / 4.9 USD / 3.9 EURO\n",
+                    "additionalText": "",
+                    "name": "Branch"
+                  }
+                ]
+              },
+              {
+                "name": "Advantages",
+                "title": "Advantages",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "MR Points",
+                    "text": "\n1 GEL = 2 MR\n",
+                    "additionalText": "",
+                    "name": "MR Points"
+                  },
+                  {
+                    "title": "",
+                    "text": "Travel insurance",
+                    "additionalText": "Not sold separately",
+                    "name": "Travel insurance"
+                  }
+                ]
+              },
+              {
+                "name": "Courses",
+                "title": "Courses",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "",
+                    "text": "",
+                    "additionalText": "",
+                    "name": "Courses",
+                    "htmlText": "<div><a href=\"https://bankofgeorgia.ge/files/0b6beb42-67cc-4cfe-8c4b-eb1139f6ffab.xlsx\">Amex Exchange Rates</a></div>\n<div>&nbsp;</div>"
+                  }
+                ]
+              },
+              {
+                "name": "Agreements",
+                "title": "Agreements",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "",
+                    "text": "",
+                    "additionalText": "",
+                    "name": "Important Terms of the Fixed Rate Credit Card Agreement",
+                    "htmlText": "<div><a href=\"https://conditions.bog.ge/en/conditions-accounts\">Important Terms of the Fixed Rate Credit Card Agreement</a></div>"
+                  }
+                ]
+              }
+            ],
+            "name": "Terms",
+            "contentType": "App.Common.OldInfoDrawer"
+          }
+        },
+        {
+          "name": "American Express Platinum",
+          "packageName": "Exclusively for SOLO CLUB customers ",
+          "title": "American Express Platinum",
+          "description": "Exclusively for SOLO CLUB customers ",
+          "price": "",
+          "priceCCy": "",
+          "priceMonth": "",
+          "monthlyFeeAmount": "",
+          "annualFeeAmount": "",
+          "content": [
+            {
+              "name": "Limit up to 50 000 GEL",
+              "title": "Limit up to 50 000 GEL",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            },
+            {
+              "name": "1 GEL = 3 MR points",
+              "title": "1 GEL = 3 MR points",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            },
+            {
+              "name": "55 days of grace period",
+              "title": "55 days of grace period",
+              "iconName": "bd:check",
+              "tooltipInfo": "",
+              "additionalText": ""
+            }
+          ],
+          "icon": "",
+          "image": {
+            "title": "American Express Platinum; amex",
+            "alt": "American Express Platinum; amex",
+            "url": "/images/02ca9609-b389-4ca7-a797-727f60a0343f.png"
+          },
+          "responsiveImage": {
+            "title": "American Express Platinum; amex",
+            "alt": "American Express Platinum; amex"
+          },
+          "badge": "",
+          "topButtonLabel": "",
+          "topButtonUrl": {
+            "link": null,
+            "target": "_self"
+          },
+          "firstButtonLabel": "Learn More",
+          "firstButtonUrl": {
+            "link": "/en/solo/loans/consumer-loan-application",
+            "target": "_self"
+          },
+          "secondButtonLabel": "Terms",
+          "secondButtonUrl": {
+            "link": "#Terms",
+            "target": "_self"
+          },
+          "infoDrawerUrl": "",
+          "drawerEndPoint": "",
+          "oldInfoDrawer": {
+            "title": "Terms",
+            "subTitle": "",
+            "button": "",
+            "buttonUrl": {
+              "link": null,
+              "target": "_self"
+            },
+            "items": [
+              {
+                "name": "General Terms",
+                "title": "General Terms",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "Issue / Service",
+                    "text": "550 GEL (as a gift for SOLO CLUB members)",
+                    "additionalText": "",
+                    "name": "Issue / Service"
+                  },
+                  {
+                    "title": "Additional card cost",
+                    "text": "45. 85 ₾ GEL monthly",
+                    "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 550 GEL",
+                    "name": "Additional card cost"
+                  },
+                  {
+                    "title": "Currency ",
+                    "text": "\nSingle currency, GEL / USD / EURO\n",
+                    "additionalText": "",
+                    "name": "Currency "
+                  },
+                  {
+                    "title": "Period",
+                    "text": "\n4 years\n",
+                    "additionalText": "",
+                    "name": "Period"
+                  },
+                  {
+                    "title": "Credit limit",
+                    "text": "50 000 GEL; Even more can be considered in individual cases \n\n",
+                    "additionalText": "",
+                    "name": "Credit limit"
+                  },
+                  {
+                    "title": "Grace Period",
+                    "text": "Up to 55 days",
+                    "additionalText": "",
+                    "name": "Grace Period"
+                  }
+                ]
+              },
+              {
+                "name": "Fee",
+                "title": "Fee",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "ATM daily withdrawal limit",
+                    "text": "\n10 000 GEL (in equivalent currency)\n",
+                    "additionalText": "",
+                    "name": "ATM daily withdrawal limit"
+                  },
+                  {
+                    "title": "Daily withdrawal limit at Bank of Georgia branches",
+                    "text": "\nUnlimited\n",
+                    "additionalText": "",
+                    "name": "Daily withdrawal limit at Bank of Georgia branches"
+                  },
+                  {
+                    "title": "ATM withdrawal fee",
+                    "text": "\n3.9%, Minimum: 5.9 GEL / 3.9 USD / 2.9 EURO\n",
+                    "additionalText": "",
+                    "name": "ATM withdrawal fee"
+                  },
+                  {
+                    "title": "Payment transaction fees at retail facilities ",
+                    "text": "\n0%\n",
+                    "additionalText": "",
+                    "name": "Payment transaction fees at retail facilities "
+                  },
+                  {
+                    "title": "Annual Interest Rate",
+                    "text": "\n15% on the funds utilized in retail facilities; 22% on funds utilized by withdrawal transactions\n",
+                    "additionalText": "",
+                    "name": "Annual Interest Rate"
+                  },
+                  {
+                    "title": "Effective Interest Rate",
+                    "text": "Effective Interest Rate\nFrom 14.2% on the amount utilized in retail facilities; from 29.6% on funds utilized by withdrawal transactions\n",
+                    "additionalText": "",
+                    "name": "Effective Interest Rate"
+                  }
+                ]
+              },
+              {
+                "name": "Advantages",
+                "title": "Advantages",
+                "icon": "bd:check",
+                "texts": [
+                  {
+                    "title": "",
+                    "text": "Travel insurance",
+                    "additionalText": "Not sold separately",
+                    "name": "Travel insurance"
+                  },
+                  {
+                    "title": "",
+                    "text": "Personal concierge service",
+                    "additionalText": "Not sold separately",
+                    "name": "Personal concierge service"
+                  },
+                  {
+                    "title": "",
+                    "text": "5 visits with PRIORITY PASS card 0 GEL",
+                    "additionalText": "32USD\n",
+                    "name": "5 visits with PRIORITY PASS card 0 GEL"
+                  }
+                ]
+              }
+            ],
+            "name": "Terms",
+            "contentType": "App.Common.OldInfoDrawer"
+          }
+        }
+      ]
+    }
+  }
+}

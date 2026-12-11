@@ -1,0 +1,72 @@
+{
+  "observed_on": "2026-12-11",
+  "purpose": "Owned public CMS response subtrees; no account or activation requests",
+  "sources": {
+    "packages": {
+      "name": "packages-api",
+      "url": "https://www.solo.ge/api/new-become-solo/pages/637354f4c84fb1f774d16bae",
+      "status": 200,
+      "bytes": 179794,
+      "sha256": "e419f15696a2b962c9e11e349ed9a350aad8b36638fcc790e53f85bcc27973f2",
+      "observed_at": "2026-12-11T16:32:02.483403+00:00",
+      "kept_paths": [
+        "data.packageStep.packagesSection"
+      ]
+    },
+    "debit": {
+      "name": "debit-api",
+      "url": "https://www.solo.ge/api/debit-cards/pages/641db04d62f905f77cca2b97",
+      "status": 200,
+      "bytes": 40455,
+      "sha256": "32ad858cc6c5d8af188fc373918370b4b852338d5a4bb29f512496849f76c365",
+      "observed_at": "2026-12-11T16:31:48.346766+00:00",
+      "kept_paths": [
+        "data.packages"
+      ]
+    },
+    "credit": {
+      "name": "credit-api",
+      "url": "https://www.solo.ge/api/pages/pages/641dcadbc84fb1f774d18501",
+      "status": 200,
+      "bytes": 26784,
+      "sha256": "f6f6ff11d107198062f75b123fa9bbd57bca95cc25d8de6f98761a92204ebacb",
+      "observed_at": "2026-12-11T16:32:02.431863+00:00",
+      "kept_paths": [
+        "data.creditCards"
+      ]
+    },
+    "insurance": {
+      "name": "insurance-api",
+      "url": "https://www.solo.ge/api/pages/pages/65f0138ef050c50008543908",
+      "status": 200,
+      "bytes": 17692,
+      "sha256": "f1ef59c635d9c480cdfa86b23a545e09b21d583a8596c48148b2b5df06a39207",
+      "observed_at": "2026-12-11T16:31:48.347911+00:00",
+      "kept_paths": [
+        "data.actionCardTitle",
+        "data.actionCardDescription",
+        "data.actionCards"
+      ]
+    },
+    "travel": {
+      "name": "travel-api",
+      "url": "https://www.solo.ge/api/pages/pages/6866321686a0570007b37142",
+      "status": 200,
+      "bytes": 25079,
+      "sha256": "656e0c142d6f65f2e045b195b3345f3e3ca9e5493a5ba600d19f14b86d94d4e3",
+      "observed_at": "2026-12-11T16:32:02.466915+00:00",
+      "kept_paths": [
+        "data.concierge",
+        "data.faq"
+      ]
+    }
+  },
+  "frontend_proof": {
+    "app": "https://www.solo.ge/app.fa1e8c21.js",
+    "comparison_component": "6967.d8de76c0.js",
+    "table_label": "data.features[section].items[index]",
+    "table_cell": "selected packages[package].features[section].items[index]",
+    "display_order": "title, else icon, else bd:subtract",
+    "become_solo_table_input": "data.packageStep.packagesSection"
+  }
+}
