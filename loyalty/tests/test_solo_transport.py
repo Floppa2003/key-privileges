@@ -60,6 +60,38 @@ class SoloTransportTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result, {'data': {'packages': {}}})
         self.assertEqual(client.context.request.fetch.await_args.kwargs['headers'], {'Accept-Language': 'en'})
 
+    async def test_reviewed_card_catalogues_reach_api_without_broadening_scope(self):
+        # These are the requests emitted by the current public catalogue, after
+        # resolving the two obsolete Visa deep-link selectors via get-categories.
+        queries = [
+            'productId=3%3B13&categoryId=12&brandId=133882%3B134068%3B134149%3B134125%3B133723%3B134171%3B134074%3B133986%3B134204',
+            'productId=3%3B10&categoryId=12&brandId=134167%3B133800%3B134072%3B133802%3B123028%3B134070%3B134189%3B134169%3B134147%3B133995',
+            'productId=8&categoryId=109',
+            'productId=9&categoryId=109',
+            'productId=10&categoryId=109',
+        ]
+        prefix = 'https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?'
+        for query in queries:
+            url = prefix + query + '&pageInfo=true&pageNumber=0&pageSize=20'
+            with self.subTest(query=query):
+                client = self.client(url)
+                self.assertEqual(await client.json(url, method='POST', data={}, language='en'),
+                                 {'code': 0, 'result': {'offers': []}})
+                self.assertEqual(client.context.request.fetch.await_count, 1)
+
+    async def test_card_catalogue_post_rejects_unknown_legacy_or_widened_filters(self):
+        prefix = 'https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?'
+        for query in ('productId=13', 'productId=3%3B13&categoryId=12',
+                      'productId=8&categoryId=12', 'productId=10&categoryId=109&activate=true',
+                      'productCode=VISA_CREDIT_PLATINUM&categories=109',
+                      'productId=8&categoryId=109&categoryId=109'):
+            url = prefix + query + '&pageInfo=true&pageNumber=0&pageSize=20'
+            with self.subTest(query=query):
+                client = self.client(url)
+                with self.assertRaisesRegex(RuntimeError, 'non_catalog_post_refused'):
+                    await client.json(url, method='POST', data={}, language='en')
+                client.context.request.fetch.assert_not_awaited()
+
     async def test_invalid_language_never_reaches_network(self):
         client = self.client()
         with self.assertRaisesRegex(ValueError, 'invalid_source_language'):

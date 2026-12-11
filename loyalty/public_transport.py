@@ -48,19 +48,8 @@ def catalog_post_allowed(url: str, data) -> bool:
         return True  # Reviewed public CMS navigation inventory, no account action.
     if u.path.endswith('/promo/filter-json'):
         return True  # Existing reviewed Mir catalogue contract.
-    if (u.scheme != 'https' or u.netloc != 'bankofgeorgia.ge'
-            or u.path != '/api/bog-b/offers-hub/get-offers'
-            or u.fragment or type(data) is not dict or data):
-        return False
-    pairs = parse_qsl(u.query, keep_blank_values=True)
-    query = dict(pairs)
-    if (len(pairs) != len(query)
-            or set(query) != {'productId', 'pageInfo', 'pageNumber', 'pageSize'}):
-        return False
-    return (query['productId'] == '3' and query['pageInfo'] == 'true'
-            and query['pageSize'] == '20'
-            and re.fullmatch(r'0|[1-9][0-9]{0,3}', query['pageNumber']) is not None
-            and int(query['pageNumber']) < 2500)
+    from solo_catalog_profiles import catalog_post_allowed as solo_catalog_post_allowed
+    return solo_catalog_post_allowed(url, data)
 
 
 def check_response(status: int, body: str) -> None:

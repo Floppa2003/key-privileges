@@ -56,12 +56,41 @@ Mir visits the anonymous catalogue in a normal browser, follows its visible pagi
 
 ### SOLO Club
 
-`solo_public_offers` reads the bank's anonymous offers API with its actual SOLO
-product filter (`productId=3`) and retains complete owned conditions, stable
-campaign IDs, dates, card/product restrictions, city scope and linked terms.
-The `/catalog/solo` theme and `segment=SOLO` parameter alone do not restrict
-the catalogue to SOLO cards. A missing English description may use the same
-campaign's verified Georgian detail, keeping its language and paired evidence.
+`solo_public_offers` reads the bank's anonymous offers API through six reviewed
+query profiles, retaining complete owned conditions, stable campaign IDs, dates,
+card/product restrictions, city scope and linked terms:
+
+| Profile | Native filters |
+| --- | --- |
+| `solo` | `productId=3` |
+| `visa_travel` | `productId=3;13`, `categoryId=12`, reviewed Visa brand list |
+| `mastercard_travel` | `productId=3;10`, `categoryId=12`, reviewed Mastercard brand list |
+| `visa_platinum_shopping` | `productId=8`, `categoryId=109` |
+| `mastercard_shopping` | `productId=10`, `categoryId=109` |
+| `visa_signature_shopping` | `productId=9`, `categoryId=109` |
+
+The two travel profiles preserve the exact brand lists from the reviewed card
+deep links in `solo_catalog_profiles.py`; this scope does not include every
+generic Visa or Mastercard bank offer. The current catalogue client ignores the
+legacy `productCode` and `categories` query keys. The verified replacements for
+the Visa shopping links are [Platinum](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=8&categoryId=109)
+and [Signature](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=9&categoryId=109).
+The `/catalog/solo` theme and `segment=SOLO` parameter alone also do not restrict
+the catalogue to SOLO cards.
+
+Coverage records each profile's pages, inventory and campaign memberships.
+Shared campaign IDs publish once. In the 2026-12-11 fixtures, the union contains
+109 IDs: each travel profile returns six existing SOLO IDs (12 overlaps), and
+the three shopping profiles return zero. These are observed fixture counts,
+not fixed expectations for future captures. A successful card-profile response
+with zero totals and an empty offer list is a complete empty inventory; an HTTP
+or parse failure is not. Conflicting owned conditions for a shared ID block that
+record and mark coverage incomplete. Profile failures remain visible in partial
+coverage. Other validated rows can refresh; missing or blocked rows retain their
+last complete published conditions and observation times.
+
+A missing English description may use the same campaign's verified Georgian
+detail, keeping its language and paired evidence.
 Generic advertisements without a concrete benefit are accounted for as explicit
 exclusions. Named special tariffs may remain without an invented percentage;
 disagreeing rates and dates are visibly marked for clarification.

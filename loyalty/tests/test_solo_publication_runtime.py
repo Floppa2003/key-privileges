@@ -11,7 +11,7 @@ class SoloPublicationRuntime(unittest.TestCase):
         loyalty = Path(__file__).parents[1]
         fixture = Path(__file__).parent / 'fixtures' / 'solo_external_publication_20261211.json'
         script = '''
-import collections, json, sys
+import collections, copy, json, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 # A fresh process prevents an already imported collector from concealing the
@@ -24,6 +24,17 @@ from catalogue_view import record_row
 from document_catalogue import document_sources
 fixture = json.loads(Path(sys.argv[2]).read_text())
 records = fixture['records']
+if sys.argv[3] == 'card_profiles':
+    from public_reward_projection import make_record
+    from solo_catalog import digest
+    for index, row in enumerate(records):
+        if row['native_id'] not in ('campaign:14806', 'campaign:14810'):
+            continue
+        evidence = copy.deepcopy(row['details']['public_reward_evidence'])
+        evidence.update(projection_version=3, catalogue_profile='solo')
+        evidence['page']['profile'] = 'solo'
+        evidence['page_sha256'] = digest(evidence['page'])
+        records[index] = make_record(row['source_id'], evidence, row['observed_at'])
 counts = collections.Counter(row['source_id'] for row in records)
 reports = [dict(source_id=source, name='SOLO Club — Bank of Georgia', root='https://www.solo.ge',
                 status='ok', discovered=count, normalized=count, failed=0,
@@ -41,22 +52,27 @@ documents = document_sources([row['raw'] for row in result['records']])
 print(json.dumps(dict(prepared=len(prepared['parser_offers']), normalized=len(result['records']),
                      visible=sum(row is not None and reason is None for row, reason in visible),
                      native_ids=sorted(row['native_id'] for row in records),
+                     catalogue_versions=sorted(row['details']['public_reward_evidence']['projection_version']
+                                               for row in records if row['source_id'] == 'solo_public_offers'),
                      document_count=len({document['sha256'] for document in documents}))))
 '''
-        result = subprocess.run(
-            [sys.executable, '-I', '-c', script, str(loyalty), str(fixture)],
-            capture_output=True, text=True, timeout=30,
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), {
-            'prepared': 9, 'normalized': 9, 'visible': 9, 'document_count': 5,
-            'native_ids': sorted([
-                'campaign:14806', 'campaign:14810',
-                'visa:dragonpass:signature', 'visa:dragonpass:platinum',
-                'visa:fasttrack_international:signature', 'visa:fasttrack_international:platinum',
-                'visa:fasttrack_tbilisi:signature', 'visa:fasttrack_tbilisi:platinum', 'visa:concierge',
-            ]),
-        })
+        for variant, versions in (('historical', [2, 2]), ('card_profiles', [3, 3])):
+            with self.subTest(variant=variant):
+                result = subprocess.run(
+                    [sys.executable, '-I', '-c', script, str(loyalty), str(fixture), variant],
+                    capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout), {
+                    'prepared': 9, 'normalized': 9, 'visible': 9, 'document_count': 5,
+                    'catalogue_versions': versions,
+                    'native_ids': sorted([
+                        'campaign:14806', 'campaign:14810',
+                        'visa:dragonpass:signature', 'visa:dragonpass:platinum',
+                        'visa:fasttrack_international:signature', 'visa:fasttrack_international:platinum',
+                        'visa:fasttrack_tbilisi:signature', 'visa:fasttrack_tbilisi:platinum', 'visa:concierge',
+                    ]),
+                })
 
 
 if __name__ == '__main__':

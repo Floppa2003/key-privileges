@@ -32,15 +32,16 @@ def fixture():
 
 
 def common(row):
+    observed = row['observed_at']
     report = dict(source_id=SOURCE, name=row['program'], root=ROOT, status='ok',
                   normalized=1, discovered=1, failed=0, coverage='fixture',
-                  errors=[], region=None, observed_at=NOW)
-    values = prepare(dict(schema_version=2, run_id='solo:fixture', observed_at=NOW,
+                  errors=[], region=None, observed_at=observed)
+    values = prepare(dict(schema_version=2, run_id='solo:fixture', observed_at=observed,
                           records=[row], sources=[report]))['parser_offers'][0]
     raw = make_input(dict(id=row['id'], origin='parser_offers', row=2,
                           fields={key: {'value': value} for key, value in
                                   zip(SCHEMAS['parser_offers'], values)}))
-    return normalize_record(raw, as_of=NOW[:10])
+    return normalize_record(raw, as_of=observed[:10])
 
 
 class ReplayClient(PublicSource):
@@ -106,7 +107,7 @@ class SoloCatalogTests(unittest.TestCase):
         self.assertTrue(report['native_inventory_v1']['complete'])
         for campaign in (14810, 14806):
             row = next(row for row in rows if row['native_id'] == 'campaign:' + str(campaign))
-            self.assertEqual(row['details']['public_reward_evidence']['projection_version'], 2)
+            self.assertEqual(row['details']['public_reward_evidence']['projection_version'], 3)
             self.assertIn('mastercard_pdf', row['details']['public_reward_evidence'])
             self.assertIn('document_sha256', row['details'])
             self.assertIn('Frequently Asked Questions', row['conditions_text'])
@@ -252,7 +253,7 @@ class SoloCatalogTests(unittest.TestCase):
     def test_detail_limit_retains_observed_inventory_without_retirement(self):
         rows, report = self.collect(limit=5)
         self.assertEqual(len(rows), 5)
-        self.assertEqual(report['discovered'], 20)
+        self.assertEqual(report['discovered'], 109)
         self.assertFalse(report['native_inventory_v1']['complete'])
         self.assertEqual(report['errors'][0]['reason'], 'solo_detail_limit_reached')
 
