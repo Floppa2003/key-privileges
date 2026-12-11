@@ -10,7 +10,6 @@ from bs4 import BeautifulSoup
 
 from expansion_common import compact, sha
 from public_reward_projection import make_record, plain
-from public_transport import PublicSource
 from read_budget import within_source_budget
 from source_diagnostics import ParseError, error_record
 
@@ -397,6 +396,9 @@ def source_fields(evidence):
 
 
 async def collect(client, report, now):
+    # Saved source_fields replay is independent of the collector's browser SDK.
+    from public_transport import PublicSource
+
     rows, groups, reads = [], {}, []
     for group, natives in (('tbilisi', NATIVE_IDS[:2]), ('concierge', NATIVE_IDS[2:])):
         active_url = PAGES[group]

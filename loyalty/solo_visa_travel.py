@@ -17,7 +17,6 @@ from bs4 import BeautifulSoup
 from expansion_common import compact, identity, sha
 from known_pdf import pdf_pages
 from public_reward_projection import make_record
-from public_transport import PublicSource
 from read_budget import within_source_budget
 from solo_pdf_transport import checked_pair, checked_url, read_pdf as read_bound_pdf
 from source_diagnostics import ParseError, ReadError, error_record
@@ -545,6 +544,9 @@ async def _read(client, operation):
 
 
 async def collect(client, report, now):
+    # The publisher validates saved HTML/PDF evidence without browser imports.
+    from public_transport import PublicSource
+
     rows = []
     covered = {}
     for group, cfg in GROUPS.items():

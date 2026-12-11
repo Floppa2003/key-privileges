@@ -3,7 +3,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import time
+import traceback
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
@@ -28,6 +30,26 @@ SCHEMAS = {
 
 def dump(value) -> str:
     return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+
+
+def publication_failure(exc: Exception) -> dict:
+    """Record actionable stack locations without exception payloads or locals."""
+    errors = []
+    seen = set()
+    current = exc
+    while current is not None and id(current) not in seen and len(errors) < 5:
+        seen.add(id(current))
+        item = {'type': type(current).__name__, 'frames': [
+            {'file': frame.filename.replace('\\', '/').rsplit('/', 1)[-1],
+             'line': frame.lineno, 'function': frame.name}
+            for frame in traceback.extract_tb(current.__traceback__)[-20:]
+        ]}
+        if isinstance(current, ModuleNotFoundError) and isinstance(current.name, str):
+            if len(current.name) <= 160 and re.fullmatch(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*', current.name, re.ASCII):
+                item['missing_module'] = current.name
+        errors.append(item)
+        current = current.__cause__ or (None if current.__suppress_context__ else current.__context__)
+    return {'mode': 'normalized_publication_failed', 'verified': False, 'errors': errors}
 
 
 def prepare(bundle: dict) -> dict[str,list[list[str]]]:
@@ -191,5 +213,5 @@ def main():
 if __name__=='__main__':
     try:main()
     except Exception as exc:
-        print(f'Normalized publication failed ({type(exc).__name__}); not a verified sync.')
+        print(dump(publication_failure(exc)))
         raise SystemExit(1)

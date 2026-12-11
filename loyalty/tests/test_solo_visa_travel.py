@@ -140,7 +140,7 @@ class VisaTravel(unittest.IsolatedAsyncioTestCase):
         parent = parent or Parent()
         transport = Transport(parent, data or fixtures())
         report = {'source_id': 'solo_public_rules', 'errors': []}
-        with patch.object(visa, 'PublicSource', transport.source):
+        with patch('public_transport.PublicSource', transport.source):
             rows, coverage = await visa.collect(parent, report, NOW)
         return {r['native_id']: r for r in rows}, report, coverage, transport
 
