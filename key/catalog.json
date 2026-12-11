@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-10T22:37:31.738Z",
-  "completed_at": "2026-12-10T22:41:38.015Z",
-  "source_mode": "netlify+supabase",
-  "remote_ok": true,
+  "fetched_at": "2026-12-11T15:01:17.692Z",
+  "completed_at": "2026-12-11T15:05:21.413Z",
+  "source_mode": "netlify",
+  "remote_ok": false,
   "source_urls": {
     "base_catalog": "https://traveltg-bot.netlify.app/lib/data.js",
     "content_contract": "https://traveltg-bot.netlify.app/lib/content/contract.js",
@@ -13,12 +13,8 @@
     "hotel_offer_endpoint": "https://traveltg-bot.netlify.app/.netlify/functions/hotel-collection-offers",
     "hotel_offer_detail_prefix": "https://traveltg-bot.netlify.app/partners?offer="
   },
-  "remote_snapshot": {
-    "version": 2,
-    "published_at": null,
-    "schema_version": 1
-  },
-  "content_sha256": "126a5dce69e797c94bb8ce432bf0049cd7bf8a3d26c5878fe8853712834b2b4f",
+  "remote_snapshot": null,
+  "content_sha256": "afbb99d2f8bbfd63b6590d6c3c81d1a7773fcb9d23c0efe08e6b86caca73b7d9",
   "partners": [
     {
       "id": "four-seasons",
@@ -186889,102 +186885,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "01a19c94-950e-7353-acd6-a8ed6b18ea9e",
-        "hotel": "93ca2133-dfc7-42b9-ad14-873380ed0b45",
-        "title": "Полупансион с выбором ресторанов",
-        "terms": [
-          "Не суммируется с другими предложениями."
-        ],
-        "book": [
-          "2026-09-01",
-          "2026-12-10"
-        ],
-        "stay": [
-          "2026-09-01",
-          "2027-08-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": [
-          [
-            "2026-11-02",
-            "2026-11-04"
-          ],
-          [
-            "2026-11-10",
-            "2026-11-11"
-          ],
-          [
-            "2026-11-23",
-            "2026-11-25"
-          ],
-          [
-            "2026-12-06",
-            "2026-12-09"
-          ],
-          [
-            "2026-12-27",
-            "2027-01-02"
-          ]
-        ]
-      },
-      {
-        "id": "01a19c94-950e-7353-acd6-a8ff5d61fd38",
-        "hotel": "93ca2133-dfc7-42b9-ad14-873380ed0b45",
-        "title": "Дополнительный кредит в отеле",
-        "terms": [
-          "Пять ночей в Executive Room, Deluxe Corner Suite или Executive Suite. Кредит $100 на питание и спа. Исключены Izel Lounge, JW Market, Neo-Temaki, Lush Burger и VNTG."
-        ],
-        "book": [
-          "2026-09-01",
-          "2026-12-10"
-        ],
-        "stay": [
-          "2026-09-01",
-          "2027-08-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
-        "id": "01a19c94-950e-7353-acd6-a903a665b10e",
-        "hotel": "93ca2133-dfc7-42b9-ad14-873380ed0b45",
-        "title": "Условия для длительного проживания",
-        "terms": [
-          "Минимум 4 ночи."
-        ],
-        "book": [
-          "2026-09-01",
-          "2026-12-10"
-        ],
-        "stay": [
-          "2026-09-01",
-          "2027-08-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": [
-          [
-            "2026-11-02",
-            "2026-11-04"
-          ],
-          [
-            "2026-11-10",
-            "2026-11-11"
-          ],
-          [
-            "2026-11-23",
-            "2026-11-25"
-          ],
-          [
-            "2026-12-06",
-            "2026-12-09"
-          ],
-          [
-            "2026-12-22",
-            "2027-01-02"
-          ]
-        ]
-      },
-      {
         "id": "01a1c22c-9f65-7803-9263-23e6e79b0138",
         "hotel": "93ed0735-6126-412c-9d7c-cd04fd56963f",
         "title": "Четвёртая ночь в подарок",
@@ -199482,10 +199382,10 @@
       },
       "public_offers": {
         "scope": "public-property",
-        "as_of_date": "2026-12-10",
+        "as_of_date": "2026-12-11",
         "complete": true,
-        "planned": 967,
-        "succeeded": 967,
+        "planned": 966,
+        "succeeded": 966,
         "failed": 0,
         "not_attempted": 0,
         "succeeded_ids": [
@@ -200051,7 +199951,6 @@
           "92de997e-0a7f-47b6-ad21-5d388150ff1b",
           "92e361f9-bf78-47b4-8bda-01200604c89d",
           "932e9ef4-edb7-4ebe-aa5f-6ee61b668cb2",
-          "93ca2133-dfc7-42b9-ad14-873380ed0b45",
           "93ed0735-6126-412c-9d7c-cd04fd56963f",
           "93f448e0-475e-481d-b157-57ce07992dd8",
           "93f72a69-6fd4-4657-8159-8863a05d9da0",
@@ -200459,14 +200358,14 @@
         ],
         "failed_properties": [],
         "not_attempted_properties": [],
-        "active_offer_count": 1553,
+        "active_offer_count": 1550,
         "receipt_budget_bytes": 20000000,
-        "receipt_bytes_charged": 621839
+        "receipt_bytes_charged": 620350
       },
       "private_content_collected": false
     },
     "provenance": {
-      "fetched_at": "2026-12-10T22:37:31.738Z",
+      "fetched_at": "2026-12-11T15:01:17.692Z",
       "catalog_sha256": "04d78eecae9c82f624a14eaa8f1fd8d1032addbe11406c9aad0bad4703d36ab9",
       "public_offer_receipt_sha256": {
         "001f4aa0-ed3f-4974-a8da-51b9228c7876": "4775edeebb57417c6029571c20b10e891ae0e4f893838a89b472ae7f1cf665e1",
@@ -201031,7 +200930,6 @@
         "92de997e-0a7f-47b6-ad21-5d388150ff1b": "b238366643e70fe73f5f5cfc9efb8540ad6071b55456248bb65f108e180e3bd6",
         "92e361f9-bf78-47b4-8bda-01200604c89d": "f0d220abbbead57916ae4ca072f152ff90cfac8731e288f16d9d7ffdd8754303",
         "932e9ef4-edb7-4ebe-aa5f-6ee61b668cb2": "482558fe187212e9c5e9cb74066c225b73025177644116cf4ff70a270d6f2fcd",
-        "93ca2133-dfc7-42b9-ad14-873380ed0b45": "3d9a7852ec0bef14761c6a2eb69d227699d913737b178d1fd98bd56e3ce40cdb",
         "93ed0735-6126-412c-9d7c-cd04fd56963f": "7c4ccf6a97c99f5b18206d25af9f4660d39adedb255c04e622dc9fce4cd191d4",
         "93f448e0-475e-481d-b157-57ce07992dd8": "9f9572642780cb7673034555e895175f9d28298cd09f5af06ae19c11da8935bb",
         "93f72a69-6fd4-4657-8159-8863a05d9da0": "6b45d21057ae4fddc3145e710deb23a968e9667c8b8b5afa527b6ae3f45478cb",
