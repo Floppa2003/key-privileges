@@ -1,0 +1,1563 @@
+{
+  "data": {
+    "packages": {
+      "title": "Debit Cards",
+      "description": "Select your SOLO package and choose a desired card from the package",
+      "tabs": [
+        {
+          "name": "SOLO X",
+          "title": "SOLO X",
+          "hash": "#solo-x",
+          "items": [
+            {
+              "name": "SOLO X Visa",
+              "packageName": "SOLO X Visa",
+              "title": "SOLO X Visa",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Daily withdrawal limit 50 000 GEL",
+                  "title": "Daily withdrawal limit 50 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports",
+                  "title": "Lounge Key in more than 1 200 airports",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Fast Track Benefits",
+                  "title": "Fast Track Benefits",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "",
+                "alt": "SOLO X Visa; SOLO X",
+                "url": "/images/b814e4f9-289d-4585-b164-a2b156a95378.png"
+              },
+              "responsiveImage": {
+                "title": "",
+                "alt": "SOLO X Visa; SOLO X"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "https://solo.ge/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service ",
+                        "text": "\n1 digital or plastic card as a gift for SOLO users",
+                        "additionalText": "",
+                        "name": "Issue / Service "
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "5 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is charged annually and amounts to 60 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency",
+                        "text": "GEL, USD, EURO, GBP\n",
+                        "additionalText": "",
+                        "name": "Currency"
+                      },
+                      {
+                        "title": "Term",
+                        "text": "4 years \n",
+                        "additionalText": "",
+                        "name": "Term"
+                      }
+                    ]
+                  },
+                  {
+                    "name": " ATM withdrawal limit for all debit cards",
+                    "title": " ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": "\n50 000 GEL\n",
+                        "additionalText": "",
+                        "name": "Daily"
+                      },
+                      {
+                        "title": "Monthly",
+                        "text": "150 000 GEL\n",
+                        "additionalText": "",
+                        "name": "Monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other bank ATMs ",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit",
+                    "title": "Payment Limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "100 000 GEL (no fee)\n",
+                        "additionalText": "",
+                        "name": "Daily "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Advantages",
+                    "title": "Advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": "Flight delay and baggage insurance on the card",
+                        "additionalText": "Not sold separately",
+                        "name": "Flight delay and baggage insurance on the card"
+                      },
+                      {
+                        "title": "",
+                        "text": "DragonPass (up to 6 visits per year, based on spending)",
+                        "additionalText": "32 USD",
+                        "name": "LOUNGE KEY "
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            },
+            {
+              "name": "SOLO X Mastercard",
+              "packageName": "SOLO X Mastercard",
+              "title": "SOLO X Mastercard",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Withdrawal Daily limit: 50 000 GEL",
+                  "title": "Withdrawal Daily limit: 50 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Earn 2.25 PLUS Points for every GEL 1 paid, in accordance with the PLUS Program Terms and Conditions",
+                  "title": "Earn 2.25 PLUS Points for every GEL 1 paid, in accordance with the PLUS Program Terms and Conditions",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports ",
+                  "title": "Lounge Key in more than 1 200 airports ",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "",
+                "alt": "SOLO X Mastercard; mastercard",
+                "url": "/images/9ed9a7f9-ed55-4f2b-bb19-fc8f162ef9c8.png"
+              },
+              "responsiveImage": {
+                "title": "",
+                "alt": "SOLO X Mastercard; mastercard"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "#Orderhttps://solo.ge/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": " General Terms",
+                    "title": " General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service ",
+                        "text": "as a gift for SOLO customers ",
+                        "additionalText": "",
+                        "name": "Issue / Service"
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "5 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 60 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency ",
+                        "text": "GEL, USD, EURO, GBP",
+                        "additionalText": "",
+                        "name": "Currency "
+                      },
+                      {
+                        "title": "Term ",
+                        "text": "4 years",
+                        "additionalText": "",
+                        "name": "Term "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ATM withdrawal limit for all debit cards",
+                    "title": "ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": "50 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily "
+                      },
+                      {
+                        "title": "Monthly ",
+                        "text": "150 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other ATMs ",
+                        "text": "2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other ATMs "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit",
+                    "title": "Payment Limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": "100 000 GEL (No fee)",
+                        "additionalText": "",
+                        "name": "Daily "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Advantages",
+                    "title": "Advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": "LoungeKey (up to 6 visits per year, based on spending)",
+                        "additionalText": "32 USD",
+                        "name": "LOUNGE KEY "
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            },
+            {
+              "name": "SOLO Gold",
+              "packageName": "SOLO Gold",
+              "title": "SOLO Gold",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Withdrawal Daily Limit 50 000 GEL",
+                  "title": "Withdrawal Daily Limit 50 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Daily payment limit 100,000 GEL",
+                  "title": "Daily payment limit 100,000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "",
+                "alt": "SOLO gold; debit cards",
+                "url": "/images/2341540f-2e55-472a-a77f-cb5c4106bf22.svg"
+              },
+              "responsiveImage": {
+                "title": "",
+                "alt": "SOLO gold; debit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order ",
+              "firstButtonUrl": {
+                "link": "/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Annual Service Fee ",
+                        "text": "30 GEL",
+                        "additionalText": "",
+                        "name": "Annual Service Fee "
+                      },
+                      {
+                        "title": "Currency ",
+                        "text": "GEL, USD, EURO, GBP\n",
+                        "additionalText": "",
+                        "name": "Currency "
+                      },
+                      {
+                        "title": "Term",
+                        "text": "4 years",
+                        "additionalText": "",
+                        "name": "Term"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ATM withdrawal limit for all debit cards",
+                    "title": "ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "50 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily "
+                      },
+                      {
+                        "title": "Monthly",
+                        "text": " 150 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other Bank ATMs",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other Bank ATMs "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit ",
+                    "title": "Payment Limit ",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Payment Limit",
+                        "text": "\nDaily 100 000 GEL (No fee)\n",
+                        "additionalText": "",
+                        "name": "Payment Limit"
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOLO premium",
+          "title": "SOLO premium",
+          "hash": "#solo-premium",
+          "items": [
+            {
+              "name": "SOLO Premium Visa",
+              "packageName": "SOLO Premium Visa",
+              "title": "SOLO Premium Visa",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Daily withdrawal limit 50 000 GEL",
+                  "title": "Daily withdrawal limit 50 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Fast Track Benefits",
+                  "title": "Fast Track Benefits",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports",
+                  "title": "Lounge Key in more than 1 200 airports",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "SOLO Premium Visa; cards; credit cards",
+                "alt": "SOLO Premium Visa; cards; credit cards",
+                "url": "/images/67ba3108-c617-459d-9831-bfc69a316d5e.png"
+              },
+              "responsiveImage": {
+                "title": "SOLO Premium Visa; cards; credit cards",
+                "alt": "SOLO Premium Visa; cards; credit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "/ka/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service",
+                        "text": " As a gift for SOLO customers ",
+                        "additionalText": "",
+                        "name": "Issue / Service"
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "5 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 60 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency ",
+                        "text": "GEL, USD, EURO, GBP",
+                        "additionalText": "",
+                        "name": "Currency "
+                      },
+                      {
+                        "title": "Term ",
+                        "text": "4 years",
+                        "additionalText": "",
+                        "name": "Term "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ATM withdrawal limit for all debit cards",
+                    "title": "ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": " 50 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily"
+                      },
+                      {
+                        "title": "Monthly ",
+                        "text": "150 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other bank ATMs",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit",
+                    "title": "Payment Limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "100 000 GEL (no fee)",
+                        "additionalText": "",
+                        "name": "Daily "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Advantages",
+                    "title": "Advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": "Flight delay and baggage insurance on the card",
+                        "additionalText": "Not sold separately",
+                        "name": "Flight delay and baggage insurance on the card"
+                      },
+                      {
+                        "title": "",
+                        "text": "DragonPass (up to 6 visits per year, based on spending)",
+                        "additionalText": "32 USD",
+                        "name": "LOUNGE KEY "
+                      },
+                      {
+                        "title": "",
+                        "text": "Visa Concierge",
+                        "additionalText": "Not sold separately",
+                        "name": "Visa Concierge"
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            },
+            {
+              "name": "SOLO Premium Mastercard",
+              "packageName": "SOLO Premium Mastercard",
+              "title": "SOLO Premium Mastercard",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Daily withdrawal limit 50 000 GEL",
+                  "title": "Daily withdrawal limit 50 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Earn 2.25 PLUS Points for every GEL 1 paid, in accordance with the PLUS Program Terms and Conditions",
+                  "title": "Earn 2.25 PLUS Points for every GEL 1 paid, in accordance with the PLUS Program Terms and Conditions",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports",
+                  "title": "Lounge Key in more than 1 200 airports",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "SOLO Premium Mastercard; cards; credit cards",
+                "alt": "SOLO Premium Mastercard; cards; credit cards",
+                "url": "/images/37cc20c1-74b5-473c-b52b-f19025e95438.png"
+              },
+              "responsiveImage": {
+                "title": "SOLO Premium Mastercard; cards; credit cards",
+                "alt": "SOLO Premium Mastercard; cards; credit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service ",
+                        "text": "\nAs a gift for SOLO customers \n",
+                        "additionalText": "",
+                        "name": "Issue / Service "
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "5 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 60 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency",
+                        "text": "GEL, USD, EURO, GBP\n",
+                        "additionalText": "",
+                        "name": "Currency"
+                      },
+                      {
+                        "title": "Term",
+                        "text": "\n4 years\n",
+                        "additionalText": "",
+                        "name": "Term"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ATM withdrawal limit for all debit cards",
+                    "title": "ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": " 50 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily"
+                      },
+                      {
+                        "title": "Monthly",
+                        "text": " 150 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other bank ATMs ",
+                        "text": "2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment limit",
+                    "title": "Payment limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "100 000 GEL (no fee)",
+                        "additionalText": "",
+                        "name": "Daily "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Advantages",
+                    "title": "Advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": " LoungeKey (up to 10 visits per year, based on spending)",
+                        "additionalText": "Until the end of 2023, unlimited visits to the lounge are 0 GEL",
+                        "name": "LOUNGE KEY "
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            },
+            {
+              "name": "SOLO Gold",
+              "packageName": "SOLO Gold",
+              "title": "SOLO Gold",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Withdrawal Daily Limit 50 000 GEL",
+                  "title": "Withdrawal Daily Limit 50 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Daily Payment Limit 100 000 GEL",
+                  "title": "Daily Payment Limit 100 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "SOLO Gold; cards; credit cards",
+                "alt": "SOLO Gold; cards; credit cards",
+                "url": "/images/7cf8cca8-1611-4c02-9c00-6b19ee923286.png"
+              },
+              "responsiveImage": {
+                "title": "SOLO Gold; cards; credit cards",
+                "alt": "SOLO Gold; cards; credit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Term",
+              "secondButtonUrl": {
+                "link": "#Term",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Term",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Annual Service ",
+                        "text": "30 GEL",
+                        "additionalText": "",
+                        "name": "Annual Service "
+                      },
+                      {
+                        "title": "Currency ",
+                        "text": "\nGEL, USD, EURO, GBP\n",
+                        "additionalText": "",
+                        "name": "Currency "
+                      },
+                      {
+                        "title": "Validity Period ",
+                        "text": "\n4 years\n",
+                        "additionalText": "",
+                        "name": "Validity Period "
+                      }
+                    ]
+                  },
+                  {
+                    "name": " ATM withdrawal limit for all debit cards",
+                    "title": " ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "50 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily "
+                      },
+                      {
+                        "title": "Monthly",
+                        "text": " 150 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM",
+                        "text": " 0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM"
+                      },
+                      {
+                        "title": "Other bank ATMs",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit",
+                    "title": "Payment Limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": " 100 000 GEL (No fee)",
+                        "additionalText": "",
+                        "name": "Daily"
+                      }
+                    ]
+                  }
+                ],
+                "name": "Term",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            }
+          ]
+        },
+        {
+          "name": "SOLO CLUB",
+          "title": "SOLO CLUB",
+          "hash": "#solo-club",
+          "items": [
+            {
+              "name": "SOLO CLUB Visa Platinum",
+              "packageName": "SOLO CLUB Visa Platinum",
+              "title": "SOLO CLUB Visa Platinum",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Daily withdrawal limit 100,000 GEL",
+                  "title": "Daily withdrawal limit 100,000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Fast Track Benefits",
+                  "title": "Fast Track Benefits",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports",
+                  "title": "Lounge Key in more than 1 200 airports",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "SOLO gold; debit cards",
+                "alt": "SOLO gold; debit cards",
+                "url": "/images/82faefb4-1e3f-455b-b31f-80430307fb11.png"
+              },
+              "responsiveImage": {
+                "title": "SOLO gold; debit cards",
+                "alt": "SOLO gold; debit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Term",
+              "secondButtonUrl": {
+                "link": "#Term",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Term",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service",
+                        "text": " As a gift for SOLO customers ",
+                        "additionalText": "",
+                        "name": "Issue / Service"
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "5 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 60 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency ",
+                        "text": "GEL, USD, EURO, GBP",
+                        "additionalText": "",
+                        "name": "Currency "
+                      },
+                      {
+                        "title": "Term ",
+                        "text": "4 years",
+                        "additionalText": "",
+                        "name": "Term "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ATM withdrawal limit for all debit cards",
+                    "title": "ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": "100,000 GEL",
+                        "additionalText": "",
+                        "name": "Daily"
+                      },
+                      {
+                        "title": "Monthly ",
+                        "text": "150 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other bank ATMs",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit",
+                    "title": "Payment Limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "100 000 GEL (no fee)",
+                        "additionalText": "",
+                        "name": "Daily "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Advantages",
+                    "title": "Advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": "Flight delay and baggage insurance on the card",
+                        "additionalText": "Not sold separately",
+                        "name": "Flight delay and baggage insurance on the card"
+                      },
+                      {
+                        "title": "",
+                        "text": "DragonPass (up to 6 visits per year, based on spending)",
+                        "additionalText": "32 USD",
+                        "name": "LOUNGE KEY "
+                      },
+                      {
+                        "title": "",
+                        "text": "Visa Concierge",
+                        "additionalText": "Not sold separately",
+                        "name": "Visa Concierge"
+                      }
+                    ]
+                  }
+                ],
+                "name": "Term",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            },
+            {
+              "name": "SOLO club Visa",
+              "packageName": "SOLO club Visa",
+              "title": "SOLO club Visa",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Daily withdrawal limit 100 000 GEL",
+                  "title": "Daily withdrawal limit 100 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Fast Track Benefits",
+                  "title": "Fast Track Benefits",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports",
+                  "title": "Lounge Key in more than 1 200 airports",
+                  "iconName": "",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "SOLO Club Visa; debit cards",
+                "alt": "SOLO Club Visa; debit cards",
+                "url": "/images/47e1f028-42e0-41f3-a21c-a396e1d5e438.png"
+              },
+              "responsiveImage": {
+                "title": "SOLO Club Visa; debit cards",
+                "alt": "SOLO Club Visa; debit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service ",
+                        "text": "As a gift for SOLO customers\n",
+                        "additionalText": "",
+                        "name": "Issue / Service "
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "10 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 120 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency",
+                        "text": "\nGEL, USD, EURO, GBP\n",
+                        "additionalText": "",
+                        "name": "Currency"
+                      },
+                      {
+                        "title": "Validity Period ",
+                        "text": "4 years\n",
+                        "additionalText": "",
+                        "name": "Validity Period "
+                      }
+                    ]
+                  },
+                  {
+                    "name": " ATM withdrawal limit for all debit cards",
+                    "title": " ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "100 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily "
+                      },
+                      {
+                        "title": "Monthly ",
+                        "text": "300 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM",
+                        "text": " 0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM"
+                      },
+                      {
+                        "title": "Other bank ATMs",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs"
+                      },
+                      {
+                        "title": "ATMs abroad",
+                        "text": "0% (depends on the specific bank)",
+                        "additionalText": "",
+                        "name": "ATMs abroad"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment Limit",
+                    "title": "Payment Limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily ",
+                        "text": "100 000 GEL (No fee)",
+                        "additionalText": "",
+                        "name": "Daily "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "advantages",
+                    "title": "advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": "Travel insurance",
+                        "additionalText": "Not sold separately",
+                        "name": "Travel insurance"
+                      },
+                      {
+                        "title": "",
+                        "text": "Visa Concierge",
+                        "additionalText": "Not sold separately",
+                        "name": "Visa Concierge"
+                      },
+                      {
+                        "title": "",
+                        "text": "DragonPass (up to 10 visits per year, based on spending)",
+                        "additionalText": "32 USD",
+                        "name": "LOUNGE KEY "
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            },
+            {
+              "name": "SOLO Club Mastercard",
+              "packageName": "SOLO Club Mastercard",
+              "title": "SOLO Club Mastercard",
+              "description": "",
+              "price": "",
+              "priceCCy": "",
+              "priceMonth": "",
+              "monthlyFeeAmount": "",
+              "annualFeeAmount": "",
+              "content": [
+                {
+                  "name": "Daily withdrawal limit 100 000 GEL",
+                  "title": "Daily withdrawal limit 100 000 GEL",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Earn 2.5 PLUS Points for every GEL 1 paid, in accordance with the PLUS Program Terms and Conditions",
+                  "title": "Earn 2.5 PLUS Points for every GEL 1 paid, in accordance with the PLUS Program Terms and Conditions",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                },
+                {
+                  "name": "Lounge Key in more than 1 200 airports",
+                  "title": "Lounge Key in more than 1 200 airports",
+                  "iconName": "bd:check",
+                  "tooltipInfo": "",
+                  "additionalText": ""
+                }
+              ],
+              "icon": "",
+              "image": {
+                "title": "SOLO Club Mastercard; debit cards",
+                "alt": "SOLO Club Mastercard; debit cards",
+                "url": "/images/d84a7741-4be7-4257-a8b3-4a8d3bace8a2.png"
+              },
+              "responsiveImage": {
+                "title": "SOLO Club Mastercard; debit cards",
+                "alt": "SOLO Club Mastercard; debit cards"
+              },
+              "badge": "",
+              "topButtonLabel": "",
+              "topButtonUrl": {
+                "link": null,
+                "target": "_self"
+              },
+              "firstButtonLabel": "Order",
+              "firstButtonUrl": {
+                "link": "/en/solo/register-card",
+                "target": "_self"
+              },
+              "secondButtonLabel": "Terms",
+              "secondButtonUrl": {
+                "link": "#Terms",
+                "target": "_self"
+              },
+              "infoDrawerUrl": "",
+              "drawerEndPoint": "",
+              "oldInfoDrawer": {
+                "title": "Terms",
+                "subTitle": "",
+                "button": "",
+                "buttonUrl": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "items": [
+                  {
+                    "name": "General Terms",
+                    "title": "General Terms",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Issue / Service ",
+                        "text": "\nAs a gift for SOLO customers\n",
+                        "additionalText": "",
+                        "name": "Issue / Service "
+                      },
+                      {
+                        "title": "Additional card cost",
+                        "text": "10 GEL monthly",
+                        "additionalText": "It is not issued without a package. The commission is deducted annually and amounts to 120 GEL",
+                        "name": "Additional card cost"
+                      },
+                      {
+                        "title": "Currency",
+                        "text": "GEL, USD, EURO, GBP\n",
+                        "additionalText": "",
+                        "name": "Currency"
+                      },
+                      {
+                        "title": "Validity Period ",
+                        "text": "\n4 years\n",
+                        "additionalText": "",
+                        "name": "Validity Period "
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ATM withdrawal limit for all debit cards",
+                    "title": "ATM withdrawal limit for all debit cards",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": " 100 000 GEL",
+                        "additionalText": "",
+                        "name": "Daily"
+                      },
+                      {
+                        "title": "Monthly",
+                        "text": " 300 000 GEL",
+                        "additionalText": "",
+                        "name": "Monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Withdrawal fee",
+                    "title": "Withdrawal fee",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Bank of Georgia ATM ",
+                        "text": "0%",
+                        "additionalText": "",
+                        "name": "Bank of Georgia ATM "
+                      },
+                      {
+                        "title": "Other bank ATMs",
+                        "text": " 2%, min. 3 USD",
+                        "additionalText": "",
+                        "name": "Other bank ATMs"
+                      },
+                      {
+                        "title": "ATMs abroad",
+                        "text": "0% (depends on the specific bank)",
+                        "additionalText": "",
+                        "name": "ATMs abroad"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Payment limit",
+                    "title": "Payment limit",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "Daily",
+                        "text": " 100 000 GEL (no fee)",
+                        "additionalText": "",
+                        "name": "Daily"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Advantages",
+                    "title": "Advantages",
+                    "icon": "bd:check",
+                    "texts": [
+                      {
+                        "title": "",
+                        "text": "LoungeKey (Unlimited free access per year regardless of spending, with the possibility to bring up to 10 guests throughout the year)",
+                        "additionalText": "32 USD\n",
+                        "name": "LOUNGE KEY "
+                      }
+                    ]
+                  }
+                ],
+                "name": "Terms",
+                "contentType": "App.Common.OldInfoDrawer"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

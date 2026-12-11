@@ -9,11 +9,14 @@ class NativeFreshnessTests(unittest.TestCase):
     # Formula verified in Google Sheets on Dec 1, when 33 KEY booking windows had closed.
     live_key_formula = (Path(__file__).parent / 'fixtures_live' /
                         'catalogue-native-formula-2026-12-01.txt').read_text().strip()
+    current_key_formula = live_key_formula.replace(
+        '"FlyStation — публичные акции"}',
+        '"FlyStation — публичные акции";"SOLO Club — Bank of Georgia"}')
 
     def test_restored_and_current_workbooks_converge_on_verified_key_date_guard(self):
         for formula in (LIVE['formula'], u.upgrade_document_formula(LIVE['formula']), self.live_key_formula):
             with self.subTest(columns='A2:R' if 'A2:R' in formula else 'A2:Q'):
-                self.assertEqual(u.upgrade_document_formula(u.upgrade_formula(formula)), self.live_key_formula)
+                self.assertEqual(u.upgrade_document_formula(u.upgrade_formula(formula)), self.current_key_formula)
 
     def test_partial_or_altered_key_date_guard_is_rejected(self):
         for original, replacement in (

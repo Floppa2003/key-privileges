@@ -1,5 +1,5 @@
 name: Loyalty normalized catalog and Sheets sync
-run-name: ${{ inputs.mac_capture_sha && format('{0} Mac {1}', inputs.mac_capture_source == 'mir' && 'Mir' || 'Ural', inputs.mac_capture_sha) || github.event.head_commit.message || 'Loyalty normalized catalog and Sheets sync' }}
+run-name: ${{ github.event.schedule == '43 6 * * *' && 'SOLO public daily collection and Sheets sync' || inputs.mac_capture_sha && format('{0} Mac {1}', inputs.mac_capture_source == 'mir' && 'Mir' || 'Ural', inputs.mac_capture_sha) || github.event.head_commit.message || 'Loyalty normalized catalog and Sheets sync' }}
 on:
   push:
     branches: ["loyalty/catalog-probe-and-sheets-sync", "loyalty/normalized-sources", "loyalty/source-expansion", "loyalty/finish-catalogs"]
@@ -29,6 +29,10 @@ on:
         options: [ural, mir]
   schedule:
     - cron: "23 5 * * *"
+    # A scoped run gives SOLO its own collection budget, outside the full crawl.
+    - cron: "43 6 * * *"
+env:
+  SOURCE_IDS: ${{ inputs.sources || (github.event_name == 'schedule' && github.event.schedule == '43 6 * * *' && 'solo_public_offers,solo_public_rules') || '' }}
 permissions:
   contents: read
 concurrency:
@@ -73,11 +77,10 @@ jobs:
       - run: node --test key/refresh.test.mjs
       - run: python -m playwright install --with-deps chromium
       - name: Read public Mac snapshots as data from the owner branch
-        if: github.repository == 'Floppa2003/key-privileges' && github.ref == 'refs/heads/main' && (inputs.mac_capture_sha || !inputs.sources || contains(inputs.sources, 'ural') || contains(inputs.sources, 'mir'))
+        if: github.repository == 'Floppa2003/key-privileges' && github.ref == 'refs/heads/main' && (inputs.mac_capture_sha || !env.SOURCE_IDS || contains(env.SOURCE_IDS, 'ural') || contains(env.SOURCE_IDS, 'mir'))
         env:
           EXPECTED_BLOB: ${{ inputs.mac_capture_sha }}
           CAPTURE_SOURCE: ${{ inputs.mac_capture_source || 'ural' }}
-          SOURCE_IDS: ${{ inputs.sources }}
         run: |
           set -euo pipefail
           if [[ -n "$EXPECTED_BLOB" ]]; then
@@ -108,7 +111,6 @@ jobs:
       - name: Collect public normalized offers (no Google credentials)
         env:
           PAGE_LIMIT: ${{ inputs.limit || '500' }}
-          SOURCE_IDS: ${{ inputs.sources || '' }}
           PDF_CAPTURE_DIR: loyalty-output/source-documents
           MAC_URAL_SNAPSHOT: ${{ runner.temp }}/mac-ural.json
           MAC_URAL_EXPECT_BLOB: ${{ inputs.mac_capture_source != 'mir' && inputs.mac_capture_sha || '' }}
@@ -149,8 +151,6 @@ jobs:
           name: loyalty-public-${{ github.run_id }}-${{ github.run_attempt }}
           path: loyalty-output
       - name: Report source failures independently of successful-source publication
-        env:
-          SOURCE_IDS: ${{ inputs.sources || '' }}
         run: python loyalty/source_lifecycle.py --input loyalty-output/normalized.json --sources "$SOURCE_IDS"
   archive:
     needs: collect

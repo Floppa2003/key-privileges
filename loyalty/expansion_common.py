@@ -1,15 +1,18 @@
-"""Small shared guards for the four reviewed public catalogue additions."""
+"""Shared guards for reviewed public catalogue additions."""
 from __future__ import annotations
 import hashlib, json, re
 from datetime import date, datetime
 from bs4 import BeautifulSoup
 from public_reward_projection import plain
 
-SOURCES = {'x5_partners_public', 'magnit_partners_public', 'gorod_public', 'tsvetnoy_public', 'flystation_public'}
+SOURCES = {'x5_partners_public', 'magnit_partners_public', 'gorod_public', 'tsvetnoy_public', 'flystation_public',
+           'solo_public_offers', 'solo_public_rules'}
 PROGRAMS = {'x5_partners_public':'X5 Клуб — партнёры',
             'magnit_partners_public':'Магнит Плюс — партнёры',
             'gorod_public':'Город / Тройка', 'tsvetnoy_public':'Цветной — программа лояльности',
-            'flystation_public':'FlyStation — публичные акции'}
+            'flystation_public':'FlyStation — публичные акции',
+            'solo_public_offers':'SOLO Club — Bank of Georgia',
+            'solo_public_rules':'SOLO Club — Bank of Georgia'}
 EXCLUSIONS = {'financial_or_acquisition_ad', 'gambling_or_lottery', 'expired_offer',
               'not_started_offer', 'no_concrete_partner_benefit', 'source_unavailable',
               'accumulation_only_no_discount', 'card_not_applicable'}

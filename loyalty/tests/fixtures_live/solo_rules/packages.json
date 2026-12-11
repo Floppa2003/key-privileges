@@ -1,0 +1,3681 @@
+{
+  "data": {
+    "packageStep": {
+      "packagesSection": {
+        "packages": [
+          {
+            "name": "SOLO X",
+            "packageName": "SoloY",
+            "title": "SOLO X",
+            "description": "Income: min. 5,000 ₾ per month; average turnover over the last 6 months: 15,000 ₾; total account balance: 50,000 ₾; total loans: 150,000 ₾",
+            "descriptionFamily": "",
+            "cost": "23",
+            "costFamily": "",
+            "ccy": "GEL",
+            "priceMonth": "Monthly",
+            "costYear": "230",
+            "costYearFamily": "",
+            "priceYear": "Per year",
+            "buttonTitle": "Get active",
+            "buttonUrl": {
+              "link": "https://solo.ge/en/solo/become-solo",
+              "target": "_self"
+            },
+            "badge": "",
+            "features": [
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "SOLO Banker",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Lounges",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Personal Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Visa Signature 1 physical or digital card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Mastercard World Elite card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Additional card fee",
+                    "title": "Additional Visa Platinum & Mastercard World Elite cards – monthly 5 GEL fee; however it will be charged annually – 60 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Premium Deposit",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Interest on Card Balance",
+                    "title": "For balances above GEL 1,000: 2% annual interest (effective rate: 2%)",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Special Rate for Earning PLUS Points",
+                    "title": "1 ₾=2.25 PLUS ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {}
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Free Payments ",
+                    "title": "5 Payments",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Cash withdrawal from BOG ATMs for free",
+                    "title": "Daily limit of 50,000 GEL ; Monthly limit of 150, 000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free of charge, up to GEL 3,000 (or equivalent in another currency)",
+                    "title": "Free of charge, up to GEL 3,000 (or equivalent in another currency)"
+                  },
+                  {
+                    "name": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "title": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "title": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Foreign Currency External Transfer With Discounted Rate",
+                    "title": "Non-guaranteed transfer – fixed 15 USD/EUR/GBP; guaranteed transfer – fixed 35 USD, 45 EUR & 30 GBP",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Free travel insurance",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Flight delay and baggage insurance on the card",
+                    "title": "on the SOLO X Visa Platinum card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lounge Key – Visits to Airports VIP Lounges",
+                    "title": "6 free visits per year with the SOLO X Mastercard World Elite card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "6 free visits with SOLO X Visa Platinum card",
+                    "title": "6 free visits with SOLO X Visa Platinum card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": "",
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Queue For Visiting Our Branches",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lifestyle Offers & SOLO Events",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Fast Track Benefits",
+                    "title": "Mastercard World Elite – 10 free entries per year to international airport lounges",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Investment Account for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Visa Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx GOLD",
+                    "title": " 10 GEL/Monthly; Fee will be charged annually – 120 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Card Protection For 1 Of Your Cards",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Universal Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free Private Safe",
+                    "title": "14 days free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "14 days for free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Mobile & Internet Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SMS Bank on Georgian number for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Email Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Payment for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Transfer for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Home Delivery for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "International Courier Service",
+                    "title": "",
+                    "description": ""
+                  },
+                  {
+                    "name": "Card delivery service",
+                    "title": "5 Times",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Digipass for Free",
+                    "title": ""
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SOLO PREMIUM",
+            "packageName": "SoloT",
+            "title": "SOLO PREMIUM",
+            "description": "Income: min. 5,000 ₾ per month; average turnover over the last 6 months: 15,000 ₾; total account balance: 50,000 ₾; total loans: 150,000 ₾",
+            "descriptionFamily": "",
+            "cost": "40",
+            "costFamily": "",
+            "ccy": "GEL",
+            "priceMonth": "Monthly",
+            "costYear": "400",
+            "costYearFamily": "",
+            "priceYear": "Per year",
+            "buttonTitle": "Get active",
+            "buttonUrl": {
+              "link": "/en/solo/become-solo",
+              "target": "_self"
+            },
+            "badge": "",
+            "features": [
+              {
+                "name": "Premium Products & Services",
+                "title": "Premium Products & Services",
+                "items": [
+                  {
+                    "name": "SOLO Banker",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Lounges",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Personal Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Signature card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Mastercard World Elite card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Additional card fee",
+                    "title": "Additional Visa Platinum & Mastercard World Elite cards – monthly 5 GEL fee; however it will be charged annually – 60 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Premium Deposit",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx Platinum",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Interest on Card Balance",
+                    "title": "For balances above GEL 1,000: 3% annual interest (effective rate: 3%)",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Special Rate for Earning PLUS Points",
+                    "title": "1 ₾=2.25 PLUS ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {}
+                ]
+              },
+              {
+                "name": "Transaction Fee Rates",
+                "title": "Transaction Fee Rates",
+                "items": [
+                  {
+                    "name": "Free Payments",
+                    "title": "Unlimited ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Cash withdrawal from BOG ATMs for free",
+                    "title": "Daily limit of 50,000 GEL ; Monthly limit of 150, 000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free of charge, up to GEL 5,000 (or equivalent in another currency)",
+                    "title": "Free of charge, up to GEL 5,000 (or equivalent in another currency)"
+                  },
+                  {
+                    "name": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "title": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "title": "Up to 10,000 GEL per month with no commission; above 10,000 GEL – 1 GEL per transfer",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Foreign Currency External Transfer With Discounted Rate",
+                    "title": "Non-guaranteed transfer – fixed 15 USD/EUR/GBP; guaranteed transfer – fixed 35 USD, 45 EUR & 30 GBP",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Exclusive Services",
+                "title": "Exclusive Services",
+                "items": [
+                  {
+                    "name": "Free travel insurance",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Flight delay and baggage insurance on the card",
+                    "title": "on the SOLO Premium Visa Platinum card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lounge Key – Visits to Airports VIP Lounges",
+                    "title": "10 free visits per year with the SOLO Premium Mastercard World Elite card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "6 free visits with SOLO Premium Visa Platinum card",
+                    "title": "6 free visits with SOLO Premium Visa Platinum card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": "",
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Queue For Visiting Our Branches",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lifestyle Offers & SOLO Events",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Fast Track Benefits",
+                    "title": "Mastercard World Elite – 10 free entries per year to international airport lounges; SOLO Premium Visa Platinum – 2 free entries per year at Tbilisi Airport, and 2 free entries per year at international airports",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Other Services & Additional Benefits",
+                "title": "Other Services & Additional Benefits",
+                "items": [
+                  {
+                    "name": "Investment Account for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Visa Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx GOLD",
+                    "title": " 10 GEL Monthly; Fee will be charged annually – 120 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Card Protection For 1 Of Your Cards",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Universal Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free Private Safe",
+                    "title": " 14 Days for Free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Online Services",
+                "title": "Online Services",
+                "items": [
+                  {
+                    "name": "Mobile & Internet Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SMS Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Email Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Payment for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Transfer for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Home Delivery for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "International Courier Service",
+                    "title": ""
+                  },
+                  {
+                    "name": "Card delivery service",
+                    "title": "Unlimited",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Digipass for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SOLO CLUB",
+            "packageName": "SoloC",
+            "title": "SOLO CLUB",
+            "description": "To discover the exclusive membership terms of SOLO Club and arrange a private meeting, please contact a SOLO representative",
+            "descriptionFamily": "",
+            "cost": "75",
+            "costFamily": "",
+            "ccy": "GEL",
+            "priceMonth": "Monthly",
+            "costYear": "750",
+            "costYearFamily": "",
+            "priceYear": "Per year",
+            "buttonTitle": "Get active",
+            "buttonUrl": {
+              "link": "/en/solo/become-solo",
+              "target": "_self"
+            },
+            "badge": "",
+            "features": [
+              {
+                "name": "Premium Products & Services",
+                "title": "Premium Products & Services",
+                "items": [
+                  {
+                    "name": "SOLO Banker",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Lounges",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Personal Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Signature card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Mastercard World Elite card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Additional card fee",
+                    "title": "Additional Visa Signature & Mastercard World Elite cards – monthly 10 GEL fee; Commission fee will be charged annually – 120 GEL. For Visa Platinum - monthly 5 GEL fee, however it will be charged annually – 60 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Premium Deposit",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx Platinum",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Interest on Card Balance",
+                    "title": "For balances above GEL 1,000: 4% annual interest (effective rate: 4%)",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Special Rate for Earning PLUS Points",
+                    "title": "1 ₾ = 2.5 PLUS",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {}
+                ]
+              },
+              {
+                "name": "Transaction Fee Rates",
+                "title": "Transaction Fee Rates",
+                "items": [
+                  {
+                    "name": "Free Payments",
+                    "title": "Unlimited ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Cash withdrawal from BOG ATMs for free",
+                    "title": "Daily limit of 100,000 GEL; Monthly limit of 300, 000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Unlimited transfers per month with no commission",
+                    "title": "Unlimited transfers per month with no commission",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Unlimited transfers per month with no commission",
+                    "title": "Unlimited transfers per month with no commission",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Foreign Currency External Transfer With Discounted Rate",
+                    "title": "Non-guaranteed transfer – fixed 15 USD/EUR/GBP; guaranteed transfer – fixed 35 USD, 45 EUR & 30 GBP",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free of charge, up to GEL 10,000 (or equivalent in another currency)",
+                    "title": "Free of charge, up to GEL 10,000 (or equivalent in another currency)"
+                  }
+                ]
+              },
+              {
+                "name": "Exclusive Services",
+                "title": "Exclusive Services",
+                "items": [
+                  {
+                    "name": "Free travel insurance",
+                    "title": " Complete insurance package for SOLO CLUB Visa Signature and AmEx Platinum cards",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Flight delay and baggage insurance on the card",
+                    "title": "SOLO CLUB on Visa Signature and SOLO Premium Visa Platinum cards",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lounge Key – Visits to Airports VIP Lounges",
+                    "title": "Unlimited complimentary lounge visits throughout the year, with the SOLO Club Mastercard World Elite card, with free access for up to 10 accompanying guests through year",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "10 free visits with the SOLO Club Visa Signature card, 6 visits with the SOLO Club Visa Platinum card",
+                    "title": "10 free visits with the SOLO Club Visa Signature card, 6 visits with the SOLO Club Visa Platinum card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": "",
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Queue For Visiting Our Branches",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lifestyle Offers & SOLO Events",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Fast Track Benefits",
+                    "title": "Mastercard World Elite – Unlimited free access to international airport lounges; SOLO Club Visa Signature – 4 free entries per year at Tbilisi Airport, and 10 free entries per year at international airports; SOLO Club Visa Platinum – 2 free entries per year at Tbilisi Airport, and 2 free entries per year at international airports",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Other Services & Additional Benefits",
+                "title": "Other Services & Additional Benefits",
+                "items": [
+                  {
+                    "name": "Investment Account for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Visa Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx GOLD",
+                    "title": "10 GEL Monthly; Fee will be charged annually – 120 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Universal Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Standard Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free Private Safe",
+                    "title": "14 Days for Free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Pass",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Online Services",
+                "title": "Online Services",
+                "items": [
+                  {
+                    "name": "Mobile & Internet Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SMS Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Email Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Payment for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Transfer for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Home Delivery for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "International Courier Service",
+                    "title": ""
+                  },
+                  {
+                    "name": "Card delivery service",
+                    "title": "Unlimited",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Digipass for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "nonResidentPackages": [
+          {
+            "name": "SOLO X",
+            "packageName": "SoloY",
+            "title": "SOLO X",
+            "description": "Complete the application if you meet at least one of the conditions: Income - 3,000 ₾, Deposit 30,000 ₾ or Loan 100,000 ₾",
+            "descriptionFamily": "",
+            "cost": "35",
+            "costFamily": "",
+            "ccy": "GEL",
+            "priceMonth": "Monthly",
+            "costYear": "350",
+            "costYearFamily": "",
+            "priceYear": "Per year",
+            "buttonTitle": "Get active",
+            "buttonUrl": {
+              "link": "https://solo.ge/en/solo/become-solo",
+              "target": "_self"
+            },
+            "badge": "",
+            "features": [
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "SOLO Banker",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Lounges",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Personal Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Visa Signature 1 physical or digital card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Mastercard World Elite card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Additional card fee",
+                    "title": "Additional Visa Platinum & Mastercard World Elite cards – monthly 5 GEL fee; however it will be charged annually – 60 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Premium Deposit",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Interest on Card Balance",
+                    "title": "2% Interest accrual on card balance over 1000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Special Rate for Earning PLUS Points",
+                    "title": "1 ₾=2.25 PLUS ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Free Payments ",
+                    "title": "5 Payments",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Cash withdrawal from BOG ATMs for free",
+                    "title": "Daily limit of 50,000 GEL ; Monthly limit of 150, 000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "External GEL Transfers ",
+                    "title": "Fixed 1 GEL fee",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Foreign Currency External Transfer With Discounted Rate",
+                    "title": "Non-guaranteed transfer – fixed 15 USD/EUR/GBP; guaranteed transfer – fixed 35 USD, 45 EUR & 30 GBP",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Exclusive services",
+                "title": "Exclusive services",
+                "items": [
+                  {
+                    "name": "Free travel insurance",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lounge Key – Visits to Airports VIP Lounges",
+                    "title": "6 free visits per year with the SOLO X Mastercard World Elite card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Queue For Visiting Our Branches",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lifestyle Offers & SOLO Events",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Investment Account for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Visa Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO PLUS – American Express for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx GOLD",
+                    "title": " 10 GEL/Monthly; Fee will be charged annually – 120 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Card Protection For 1 Of Your Cards",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Standard Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free Private Safe",
+                    "title": "14 Days for Free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Pass ბარათი",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "",
+                "title": "",
+                "items": [
+                  {
+                    "name": "Mobile & Internet Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SMS Bank on Georgian number for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Email Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Payment for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Transfer for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Home Delivery for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "International Courier Service",
+                    "title": ""
+                  },
+                  {
+                    "name": "Card delivery service",
+                    "title": "5 Times",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {}
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SOLO PREMIUM",
+            "packageName": "SoloT",
+            "title": "SOLO PREMIUM",
+            "description": "Complete the application if you meet at least one of the conditions: income - 3,000 ₾, deposit 30,000 ₾ or loan 100,000 ₾",
+            "descriptionFamily": "",
+            "cost": "55",
+            "costFamily": "",
+            "ccy": "GEL",
+            "priceMonth": "Monthly",
+            "costYear": "550",
+            "costYearFamily": "",
+            "priceYear": "Per year",
+            "buttonTitle": "Get active",
+            "buttonUrl": {
+              "link": "https://solo.ge/en/solo/become-solo",
+              "target": "_self"
+            },
+            "badge": "",
+            "features": [
+              {
+                "name": "Premium Products & Services",
+                "title": "Premium Products & Services",
+                "items": [
+                  {
+                    "name": "SOLO Banker",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Lounges",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Personal Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Signature card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Mastercard World Elite card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Additional card fee",
+                    "title": "Additional Visa Platinum & Mastercard World Elite cards – monthly 5 GEL fee; however it will be charged annually – 60 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Premium Deposit",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx Platinum",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Interest on Card Balance",
+                    "title": "3% Interest accrual on card balance over 1000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Special Rate for Earning PLUS Points",
+                    "title": "1 ₾=2.25 PLUS ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Transaction Fee Rates",
+                "title": "Transaction Fee Rates",
+                "items": [
+                  {
+                    "name": "Free Payments",
+                    "title": "Unlimited ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Cash withdrawal from BOG ATMs for free",
+                    "title": "Daily limit of 50,000 GEL ; Monthly limit of 150, 000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "External GEL Transfers",
+                    "title": "Fixed 1 GEL fee",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Foreign Currency External Transfer With Discounted Rate",
+                    "title": "Non-guaranteed transfer – fixed 15 USD/EUR/GBP; guaranteed transfer – fixed 35 USD, 45 EUR & 30 GBP",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Exclusive Services",
+                "title": "Exclusive Services",
+                "items": [
+                  {
+                    "name": "Free travel insurance",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lounge Key – Visits to Airports VIP Lounges",
+                    "title": "10 free visits per year with the SOLO Premium Mastercard World Elite card",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Queue For Visiting Our Branches",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lifestyle Offers & SOLO Events",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Other Services & Additional Benefits",
+                "title": "Other Services & Additional Benefits",
+                "items": [
+                  {
+                    "name": "Investment Account for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Visa Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO PLUS – American Express for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx GOLD",
+                    "title": " 10 GEL Monthly; Fee will be charged annually – 120 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Card Protection For 1 Of Your Cards",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Standard Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Free Private Safe",
+                    "title": "14 Days for Free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Pass ბარათი",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Online Services",
+                "title": "Online Services",
+                "items": [
+                  {
+                    "name": "Mobile & Internet Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SMS Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Email Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Payment for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Transfer for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Home Delivery for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "International Courier Service",
+                    "title": ""
+                  },
+                  {
+                    "name": "Card delivery service",
+                    "title": "Unlimited",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Digipass for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SOLO CLUB",
+            "packageName": "SoloC",
+            "title": "SOLO CLUB",
+            "description": "Complete the application if you meet at least one of the conditions: income - 8,000 ₾, deposit 100,000 ₾ or loan 250,000 ₾",
+            "descriptionFamily": "",
+            "cost": "80",
+            "costFamily": "",
+            "ccy": "GEL",
+            "priceMonth": "Monthly",
+            "costYear": "800",
+            "costYearFamily": "",
+            "priceYear": "Per year",
+            "buttonTitle": "Get active",
+            "buttonUrl": {
+              "link": "https://solo.ge/en/solo/become-solo",
+              "target": "_self"
+            },
+            "badge": "",
+            "features": [
+              {
+                "name": "Premium Products & Services",
+                "title": "Premium Products & Services",
+                "items": [
+                  {
+                    "name": "SOLO Banker",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Lounges",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Personal Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Signature card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Mastercard World Elite card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "1 Visa Platinum card for free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Additional card fee",
+                    "title": "Additional Visa Signature & Mastercard World Elite cards – monthly 10 GEL fee; Commission fee will be charged annually – 120 GEL. For Visa Platinum - monthly 5 GEL fee, however it will be charged annually – 60 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Premium Deposit",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx Platinum",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Interest on Card Balance",
+                    "title": "4% Interest accrual on card balance over 1000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Special Rate for Earning PLUS Points",
+                    "title": "1 ₾ = 2.5 PLUS",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Transaction Fee Rates",
+                "title": "Transaction Fee Rates",
+                "items": [
+                  {
+                    "name": "Free Payments",
+                    "title": "Unlimited ",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Cash withdrawal from BOG ATMs for free",
+                    "title": "Daily limit of 100,000 GEL; Monthly limit of 300, 000 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "External GEL Transfers",
+                    "title": "Fixed 1 GEL fee",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Foreign Currency External Transfer With Discounted Rate",
+                    "title": "Non-guaranteed transfer – fixed 15 USD/EUR/GBP; guaranteed transfer – fixed 35 USD, 45 EUR & 30 GBP",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Exclusive Services",
+                "title": "Exclusive Services",
+                "items": [
+                  {
+                    "name": "Free travel insurance",
+                    "title": " Complete insurance package for SOLO CLUB Visa Signature and AmEx Platinum cards",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lounge Key – Visits to Airports VIP Lounges",
+                    "title": "Unlimited free visits throughout the year with the SOLO Club Mastercard World Elite card, including 5 guest entries for free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Queue For Visiting Our Branches",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Lifestyle Offers & SOLO Events",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Other Services & Additional Benefits",
+                "title": "Other Services & Additional Benefits",
+                "items": [
+                  {
+                    "name": "Investment Account for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO Visa Concierge",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SOLO PLUS – American Express for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "AmEx GOLD",
+                    "title": "10 GEL Monthly; Fee will be charged annually – 120 GEL",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Card Protection For 1 Of Your Cards",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Standard Accounts for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Standard Accounts for Free",
+                    "title": "14 Days for Free",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Issuing Notices for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Priority Pass ბარათი",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              },
+              {
+                "name": "Online Services",
+                "title": "Online Services",
+                "items": [
+                  {
+                    "name": "Mobile & Internet Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "SMS Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Email Bank for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Payment for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Automatic Transfer for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Home Delivery for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "icon": "",
+                    "name": "International Courier Service",
+                    "title": "One free international courier shipment"
+                  },
+                  {
+                    "name": "Card delivery service",
+                    "title": "Unlimited",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  },
+                  {
+                    "name": "Digipass for Free",
+                    "title": "",
+                    "description": "",
+                    "moreText": "",
+                    "icon": "bd:check",
+                    "url": {
+                      "link": null,
+                      "target": "_self"
+                    },
+                    "seeMore": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "activePackageBtnTitle": "Avtive",
+        "features": [
+          {
+            "name": "Premium Products & Services ",
+            "title": "Premium Products & Services ",
+            "items": [
+              {
+                "name": "SOLO Banker",
+                "title": "SOLO Banker",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "SOLO Lounges",
+                "title": "SOLO Lounges",
+                "description": " Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Personal Concierge",
+                "title": "Personal Concierge",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Visa Signature 1 physical or digital card for free",
+                "title": "Visa Signature 1 physical or digital card for free",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Mastercard World Elite 1 physical or digital card for free",
+                "title": "Mastercard World Elite 1 physical or digital card for free",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Visa Platinum 1 physical or digital card for free",
+                "title": "Visa Platinum 1 physical or digital card for free",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Additional card fee",
+                "title": "Additional card fee",
+                "description": " Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Premium Deposit",
+                "title": "Premium Deposit",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "AmEx Platinum ",
+                "title": "AmEx Platinum ",
+                "description": "Additional card – monthly 54.83 GEL fee; Commission fee will be charged annually – 550 GEL. Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Interest on Card Balance",
+                "title": "Interest on Card Balance",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Special Rate for Earning PLUS Points",
+                "title": "Special Rate for Earning PLUS Points",
+                "description": "Without a package: Earn 1 to 1.75 PLUS Points for every GEL 1 spent, in accordance with the PLUS Program Terms and Conditions (excluding SOLO Visa cards)",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "",
+                "description": "",
+                "title": ""
+              }
+            ]
+          },
+          {
+            "name": "Transaction Fee Rates",
+            "title": "Transaction Fee Rates",
+            "items": [
+              {
+                "name": "Free Payments ",
+                "title": "Free Payments ",
+                "description": "See standard fees without the package ",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": "https://conditions.bog.ge/m/u/LegalFiles/%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%AE%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%92%E1%83%90%E1%83%9C%E1%83%90%E1%83%A6%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%20%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A0%E1%83%98%E1%83%AA%E1%83%AE%E1%83%95%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%E1%83%AC%E1%83%94%E1%83%A1%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A1%E1%83%90%E1%83%99%E1%83%9D%E1%83%9B%E1%83%98%E1%83%A1%E1%83%98%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%20(ENG).pdf",
+                  "target": "_blank"
+                },
+                "seeMore": "Here"
+              },
+              {
+                "name": "Cash withdrawal from BOG ATMs for free",
+                "title": "Cash withdrawal from BOG ATMs for free",
+                "description": "Without the package – 0.2% fee, min. 0.20 GEL",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "title": "Cash withdrawals from other banks’ ATMs in Georgia",
+                "name": "Cash withdrawals from other banks’ ATMs in Georgia",
+                "description": "Can’t claim without the package"
+              },
+              {
+                "name": "Transfer to another bank",
+                "title": "Transfer to another bank",
+                "description": "Without the package min. 0 GEL, max. 70 GEL, ",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": "https://conditions.bog.ge/m/u/LegalFiles/%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%AE%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%92%E1%83%90%E1%83%9C%E1%83%90%E1%83%A6%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%20%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A0%E1%83%98%E1%83%AA%E1%83%AE%E1%83%95%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%E1%83%AC%E1%83%94%E1%83%A1%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A1%E1%83%90%E1%83%99%E1%83%9D%E1%83%9B%E1%83%98%E1%83%A1%E1%83%98%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%20(ENG).pdf",
+                  "target": "_blank"
+                },
+                "seeMore": "Here"
+              },
+              {
+                "name": "Transfer from another bank",
+                "title": "Transfer from another bank",
+                "description": "",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": "https://conditions.bog.ge/m/u/LegalFiles/%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%AE%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%92%E1%83%90%E1%83%9C%E1%83%90%E1%83%A6%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%20%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A0%E1%83%98%E1%83%AA%E1%83%AE%E1%83%95%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%E1%83%AC%E1%83%94%E1%83%A1%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A1%E1%83%90%E1%83%99%E1%83%9D%E1%83%9B%E1%83%98%E1%83%A1%E1%83%98%E1%83%9D%E1%83%94%E1%83%91%E1%83%98.pdf",
+                  "target": "_self"
+                },
+                "seeMore": "Here"
+              },
+              {
+                "name": "Foreign Currency External Transfer With Discounted Rate",
+                "title": "Foreign Currency External Transfer With Discounted Rate",
+                "description": "See standard fees without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": "https://conditions.bog.ge/m/u/LegalFiles/%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%AE%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%92%E1%83%90%E1%83%9C%E1%83%90%E1%83%A6%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%20%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A0%E1%83%98%E1%83%AA%E1%83%AE%E1%83%95%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%90%E1%83%AC%E1%83%94%E1%83%A1%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%A1%E1%83%90%E1%83%99%E1%83%9D%E1%83%9B%E1%83%98%E1%83%A1%E1%83%98%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%20(ENG).pdf",
+                  "target": "_blank"
+                },
+                "seeMore": "here"
+              }
+            ]
+          },
+          {
+            "name": "Exclusive Services",
+            "title": "Exclusive Services",
+            "items": [
+              {
+                "name": "Free travel insurance",
+                "title": "Free travel insurance",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Flight delay and baggage insurance on the card",
+                "title": "Flight delay and baggage insurance on the card",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Lounge Key – Visits to Airports VIP Lounges",
+                "title": "Lounge Key – Visits to Airports VIP Lounges",
+                "description": "Without the package 35 €",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "DragonPass - visits to VIP lounges at airports",
+                "title": "DragonPass - visits to VIP lounges at airports",
+                "description": "Without package $32",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": "https://bankofgeorgia.ge/en/offers-hub/details/8459",
+                  "target": "_self"
+                },
+                "seeMore": "Learn more"
+              },
+              {
+                "name": "Priority Queue For Visiting Our Branches",
+                "title": "Priority Queue For Visiting Our Branches",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Lifestyle Offers & SOLO Events",
+                "title": "Lifestyle Offers & SOLO Events",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Fast Track Benefits",
+                "title": "Fast Track Benefits",
+                "description": "Can’t claim without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              }
+            ]
+          },
+          {
+            "name": "Other Services & Additional Benefits ",
+            "title": "Other Services & Additional Benefits ",
+            "items": [
+              {
+                "name": "Investment Account for Free",
+                "title": "Investment Account for Free",
+                "description": "Without the package, 0.01% of your portfolio, min. 0.5 USD",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                "title": "First 3 Trades Free of Charge to Invest In Foreign Stocks",
+                "description": "Without the package, 0.3% of transaction, min. $0.5; max. $40",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "SOLO Visa Concierge",
+                "title": "SOLO Visa Concierge",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "AmEx GOLD ",
+                "title": "AmEx GOLD ",
+                "description": "Without the package, 15 GEL/monthly",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Universal Accounts for Free",
+                "title": "Universal Accounts for Free",
+                "description": "Without the package 1 GEL monthly ",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Standard Accounts for Free",
+                "title": "Standard Accounts for Free",
+                "description": "Without the package 1.5 GEL monthly",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Free Private Safe ",
+                "title": "Free Private Safe ",
+                "description": "Without the package fee differs according to the safe box sizes 1.50, 2  or 2.5 GEL daily",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Issuing Notices for Free",
+                "title": "Issuing Notices for Free",
+                "description": "Without the package 10 GEL",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Priority Pass ",
+                "title": "Priority Pass ",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              }
+            ]
+          },
+          {
+            "name": "Online Services",
+            "title": "Online Services",
+            "items": [
+              {
+                "name": "Mobile & Internet Bank for Free",
+                "title": "Mobile & Internet Bank for Free",
+                "description": "Free of charge without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "SMS Bank on Georgian number for free",
+                "title": "SMS Bank on Georgian number for free",
+                "description": "Without the package, 1 GEL monthly",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Email Bank for Free",
+                "title": "Email Bank for Free",
+                "description": "Can’t activate without the package",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Automatic Payment for Free",
+                "title": "Automatic Payment for Free",
+                "description": " 1₾ Without the package, 1 GEL monthly",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Automatic Transfer for Free",
+                "title": "Automatic Transfer for Free",
+                "description": "Without the package, 1 GEL monthly",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Home Delivery for Free",
+                "title": "Home Delivery for Free",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "International Courier Service",
+                "title": "International courier service for sending documents related to banking products",
+                "description": "Available only within the package terms\t\t\t"
+              },
+              {
+                "name": "Card delivery service",
+                "title": "Card delivery service",
+                "description": "Available only within the package terms",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              },
+              {
+                "name": "Digipass for Free",
+                "title": "Digipass for Free",
+                "description": "Without the package, 50 GEL",
+                "moreText": "",
+                "icon": "",
+                "url": {
+                  "link": null,
+                  "target": "_self"
+                },
+                "seeMore": ""
+              }
+            ]
+          }
+        ],
+        "tabs": [
+          {
+            "name": "SOLO X",
+            "title": "SOLO X",
+            "key": "1"
+          },
+          {
+            "name": "SOLO PREMIUM",
+            "title": "SOLO PREMIUM",
+            "key": "2"
+          },
+          {
+            "name": "SOLO CLUB",
+            "title": "SOLO CLUB",
+            "key": "3"
+          }
+        ],
+        "residencyTitle": "Choose your citizenship ",
+        "residencyChips": [
+          {
+            "title": "Georgia",
+            "tagName": "Georgia",
+            "name": "Georgia"
+          },
+          {
+            "title": "Other country",
+            "tagName": "Other country",
+            "name": "Other country"
+          }
+        ],
+        "paymentPeriodTitle": "Periodicity of payment",
+        "paymentPeriodDescription": "You can pay for the package monthly or annually",
+        "monthlyLabel": "Every month",
+        "yearlyLabel": "Annually",
+        "yearlyDiscountLabel": "-16%"
+      }
+    }
+  }
+}

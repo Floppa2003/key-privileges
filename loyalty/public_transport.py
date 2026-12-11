@@ -1,10 +1,11 @@
 """Anonymous same-origin reads, finite timeouts, rate limits and challenge checks."""
 from __future__ import annotations
 import asyncio
+import json
 import re
 import time
 from contextlib import contextmanager
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit
 from bs4 import BeautifulSoup
 from model import clean_url
 from normalized import BLOCKED
@@ -36,6 +37,26 @@ def allowed_request(url: str, host: str) -> bool:
         return u.hostname==host and not re.search(r'/(?:auth|login|personal|register|accept|activate|participate)(?:/|$)',u.path,re.I)
     except (ValueError,TypeError):
         return False
+
+
+def catalog_post_allowed(url: str, data) -> bool:
+    """Only observed anonymous catalogue reads may use POST, never operations."""
+    u = urlsplit(url)
+    if u.path.endswith('/promo/filter-json'):
+        return True  # Existing reviewed Mir catalogue contract.
+    if (u.scheme != 'https' or u.netloc != 'bankofgeorgia.ge'
+            or u.path != '/api/bog-b/offers-hub/get-offers'
+            or u.fragment or type(data) is not dict or data):
+        return False
+    pairs = parse_qsl(u.query, keep_blank_values=True)
+    query = dict(pairs)
+    if (len(pairs) != len(query)
+            or set(query) != {'productId', 'pageInfo', 'pageNumber', 'pageSize'}):
+        return False
+    return (query['productId'] == '3' and query['pageInfo'] == 'true'
+            and query['pageSize'] == '20'
+            and re.fullmatch(r'0|[1-9][0-9]{0,3}', query['pageNumber']) is not None
+            and int(query['pageNumber']) < 2500)
 
 
 def check_response(status: int, body: str) -> None:
@@ -275,15 +296,23 @@ class PublicSource:
             capture_if_enabled(data)
             return data
 
-    async def json(self,url: str,*,method='GET',data=None,content_type=None):
+    async def json(self,url: str,*,method='GET',data=None,content_type=None,language=None):
         self.check_url(url)
-        if method not in ('GET','POST') or (method=='POST' and not urlsplit(url).path.endswith('/promo/filter-json')):
+        if language is not None and language not in ('en', 'ka', 'ru'):
+            raise ValueError('invalid_source_language')
+        if method not in ('GET','POST') or (method=='POST' and not catalog_post_allowed(url, data)):
             raise RuntimeError('non_catalog_post_refused')
         async with self.lock:
             await asyncio.sleep(self.request_interval)
             headers={'Content-Type':content_type} if content_type else {}
+            if language is not None:
+                headers['Accept-Language'] = language
             res=await self.fetch_read(url,method=method,data=data,headers=headers)
             if not allowed_request(res.url,self.host):raise RuntimeError('unexpected_redirect')
             body=await res.text();check_response(res.status,body)
             if len(body.encode())>6000000:raise RuntimeError('source_response_too_large')
-            return await res.json()
+            try:
+                return json.loads(body)
+            except json.JSONDecodeError as exc:
+                raise ReadError('source_invalid_json', status=res.status, body=body,
+                                error_type=type(exc).__name__) from None

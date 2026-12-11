@@ -16,11 +16,14 @@ OLD_HEADERS = ['Партнёр / предложение','Программа','�
                'Что за запись','Статус срока','ID — служебное']
 HEADERS = OLD_HEADERS[:10]+['Копия документа']+OLD_HEADERS[10:]
 LEGACY_PROGRAMMES = ('Backit — денежный кешбэк', 'Club Avolta', 'Мантера Моменты')
+PRE_SOLO_PROGRAMMES = LEGACY_PROGRAMMES + (
+    'X5 Клуб — партнёры', 'Магнит Плюс — партнёры', 'Город / Тройка',
+    'Цветной — программа лояльности', 'FlyStation — публичные акции')
 from expansion_common import PROGRAMS as EXPANSION_PROGRAMMES
-PROGRAMMES = LEGACY_PROGRAMMES + tuple(EXPANSION_PROGRAMMES.values())
+PROGRAMMES = tuple(dict.fromkeys(LEGACY_PROGRAMMES + tuple(EXPANSION_PROGRAMMES.values())))
 NOTE = ('Предложения с условиями и справочные карточки отелей KEY. Неопубликованные условия отмечены. '
         'Реклама и отключённые карточки исключены. '
-        'Для Backit, Club Avolta, Мантеры, X5, Магнита, «Города», «Цветного» и FlyStation нужны наблюдения не старше 7 дней; '
+        'Для Backit, Club Avolta, Мантеры, X5, Магнита, «Города», «Цветного», FlyStation и SOLO нужны наблюдения не старше 7 дней; '
         'это предел свежести проверки, а не срок самой акции. '
         'Исходные PDF и документы без разобранных условий — на листе «Документы».')
 
@@ -71,10 +74,8 @@ def upgrade_formula(formula):
     if 'freshRewards;' in formula:
         if formula.count(clause) == 1:
             return _upgrade_key_window(formula, clause)
-        # Recognize only the two previously deployed exact programme lists.
-        prior = (LEGACY_PROGRAMMES, LEGACY_PROGRAMMES + (
-            'X5 Клуб — партнёры', 'Магнит Плюс — партнёры', 'Город / Тройка',
-            'Цветной — программа лояльности'))
+        # Recognize only the three previously deployed exact programme lists.
+        prior = (LEGACY_PROGRAMMES, PRE_SOLO_PROGRAMMES[:-1], PRE_SOLO_PROGRAMMES)
         for programmes in prior:
             legacy_names = '{'+';'.join(chr(34)+p+chr(34) for p in programmes)+'}'
             legacy_clause = clause.replace(names, legacy_names)
