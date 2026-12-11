@@ -1,9 +1,9 @@
 {
-  "request_id": "2026-12-11-solo-card-catalogues-v3",
+  "request_id": "2026-12-12-solo-combined-catalog-v3",
   "source_ids": [
     "solo_public_offers",
     "solo_public_rules"
   ],
-  "reason": "Verify the five reviewed card catalogue filters, stable campaign deduplication and the owned Agoda expiry conflict, then publish the complete SOLO capture.",
+  "reason": "Verify the single user-selected SOLO/card catalogue against the previous complete inventory, preserve card-specific rules and publish the complete capture.",
   "publish": true
 }

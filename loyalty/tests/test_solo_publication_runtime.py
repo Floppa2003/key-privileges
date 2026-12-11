@@ -24,15 +24,17 @@ from catalogue_view import record_row
 from document_catalogue import document_sources
 fixture = json.loads(Path(sys.argv[2]).read_text())
 records = fixture['records']
-if sys.argv[3] == 'card_profiles':
+if sys.argv[3] in ('card_profiles', 'combined_catalog'):
     from public_reward_projection import make_record
-    from solo_catalog import digest
+    from solo_catalog import digest, page_url
+    profile = 'solo_cards_combined' if sys.argv[3] == 'combined_catalog' else 'solo'
     for index, row in enumerate(records):
         if row['native_id'] not in ('campaign:14806', 'campaign:14810'):
             continue
         evidence = copy.deepcopy(row['details']['public_reward_evidence'])
-        evidence.update(projection_version=3, catalogue_profile='solo')
-        evidence['page']['profile'] = 'solo'
+        evidence.update(projection_version=3, catalogue_profile=profile)
+        evidence['page']['profile'] = profile
+        evidence['page']['url'] = page_url(evidence['page']['page_number'], profile)
         evidence['page_sha256'] = digest(evidence['page'])
         records[index] = make_record(row['source_id'], evidence, row['observed_at'])
 counts = collections.Counter(row['source_id'] for row in records)
@@ -56,7 +58,8 @@ print(json.dumps(dict(prepared=len(prepared['parser_offers']), normalized=len(re
                                                for row in records if row['source_id'] == 'solo_public_offers'),
                      document_count=len({document['sha256'] for document in documents}))))
 '''
-        for variant, versions in (('historical', [2, 2]), ('card_profiles', [3, 3])):
+        for variant, versions in (('historical', [2, 2]), ('card_profiles', [3, 3]),
+                                  ('combined_catalog', [3, 3])):
             with self.subTest(variant=variant):
                 result = subprocess.run(
                     [sys.executable, '-I', '-c', script, str(loyalty), str(fixture), variant],

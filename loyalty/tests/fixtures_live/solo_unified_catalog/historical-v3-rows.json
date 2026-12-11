@@ -1,0 +1,704 @@
+{
+  "source_run": {
+    "run_id": "48876006540:2",
+    "url": "https://github.com/Floppa2003/key-privileges/actions/runs/48876006540/attempts/2",
+    "observed_at": "2026-12-11T21:30:14.734399+00:00",
+    "artifact_sha256": "51d0f754ddaad82c43a9a33a9fb37b0cca37fe99e17b5b2d4a6500cde618090d"
+  },
+  "records": [
+    {
+      "schema_version": 2,
+      "adapter_version": "2.9.8",
+      "id": "ab66de0581852b767bed7cfa511edc0bc3121296ca2721c344e7603863b26019",
+      "source_id": "solo_public_offers",
+      "native_id": "campaign:15390",
+      "program": "SOLO Club — Bank of Georgia",
+      "record_kind": "partner_offer",
+      "partner_name": "VISA | Agoda",
+      "title": "VISA | Agoda",
+      "category": "Travel",
+      "benefit_text": "Plan your trip, book hotel rooms on the Agoda website through the link with your SOLO Visa card, and receive up to a 12% discount",
+      "conditions_text": "Plan your trip, book hotel rooms on the Agoda website through the link with your SOLO Visa card, and receive up to a 12% discount\nPlease note that the offer cannot be combined with other discounts available on the website or directly at the hotel\nThe offer is valid until October 31, 2026, inclusive\nFor more details, please visit the link\nSource summary: Special Offer\nPromotion period: 01.01.2026-31.12.2026\nSource product codes: SOLO;VISA_CARDS\nSource cities: Tbilisi\nSource links:\nlink — https://www.agoda.com/c/visacemea?ds=ZqVKXB5hlUBm9g+7\nlink — https://www.visa.com.ge/en_GE/pay-with-visa/promotions/agoda.html\nСрок требует уточнения: в условиях — The offer is valid until October 31, 2026; в каталоге — Promotion period: 01.01.2026-31.12.2026",
+      "redemption_text": "Plan your trip, book hotel rooms on the Agoda website through the link with your SOLO Visa card, and receive up to a 12% discount",
+      "benefit_types": [],
+      "rates": [],
+      "promo_codes": [],
+      "valid_from": "2026-01-01",
+      "valid_until": "2026-12-31",
+      "validity_status": "within_published_period",
+      "source_status": "published",
+      "source_url": "https://bankofgeorgia.ge/en/offers-hub/details/15390",
+      "benefit_url": "https://bankofgeorgia.ge/en/offers-hub/details/15390",
+      "link_kind": "detail_page",
+      "locator": "offers-hub/get-offers; productId=3; campaignId=15390; longDesc",
+      "tables": [],
+      "details": {
+        "public_reward_evidence": {
+          "projection_version": 3,
+          "source_language": "en",
+          "catalogue_profile": "solo",
+          "native": "campaign:15390",
+          "url": "https://bankofgeorgia.ge/en/offers-hub/details/15390",
+          "data": {
+            "campaignId": 15390,
+            "startDate": 1767225600000,
+            "endDate": 1798675200000,
+            "sourceChannel": "OFFERS_HUB",
+            "soloCampaign": true,
+            "activatingCampaign": false,
+            "activationPeriodInDays": null,
+            "categoryId": 12,
+            "categoryDesc": "Travel",
+            "productCodes": "SOLO;VISA_CARDS",
+            "sectionTypes": "TRAVEL",
+            "benefitName": "OTHER",
+            "benefitValue": null,
+            "benefitBadge": null,
+            "benefText": null,
+            "cityIds": "37",
+            "cityNames": "Tbilisi",
+            "brandIds": "141110",
+            "brandNames": "VISA | AGODA",
+            "brandDesc": "",
+            "address": "GEORGIA",
+            "phoneNumber": null,
+            "instagram": null,
+            "facebook": null,
+            "website": null,
+            "generatedCampaignDesc": "Promotion period: 01.01.2026-31.12.2026",
+            "title": "VISA | Agoda",
+            "shortDesc": "Special Offer",
+            "longDesc": "<p>Plan your trip, book hotel rooms on the Agoda website through the <a href=\"https://www.agoda.com/c/visacemea?ds=ZqVKXB5hlUBm9g+7\" rel=\"noopener noreferrer\" target=\"_blank\">link</a> with your SOLO Visa card, and receive up to a 12% discount</p><p><br></p><p>Please note that the offer cannot be combined with other discounts available on the website or directly at the hotel</p><p><br></p><p>The offer is valid until October 31, 2026, inclusive</p><p><br></p><p>For more details, please visit the<a href=\"https://www.visa.com.ge/en_GE/pay-with-visa/promotions/agoda.html\" rel=\"noopener noreferrer\" target=\"_blank\"> link</a></p>",
+            "segmentTypes": "SOLO;WM"
+          },
+          "offer_sha256": "b72f7cd0bf90d104292cb3b3735a7c9674e240ec3554ecb1c141916ece75bdd1",
+          "page": {
+            "profile": "solo",
+            "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=0&pageSize=20",
+            "page_number": 0,
+            "page_size": 20,
+            "total_items": 109,
+            "total_pages": 6,
+            "item_count": 20,
+            "offers": [
+              {
+                "campaign_id": 19202,
+                "sha256": "8cba4848172295eb56b0b243577323b2dd642d6c74b6f0343350e03db4a9a5e3"
+              },
+              {
+                "campaign_id": 16390,
+                "sha256": "e9519b3a6c5126be8e25ae6327dfec9d44c78a72a05599facbed0c978498bf81"
+              },
+              {
+                "campaign_id": 15369,
+                "sha256": "d94f0f56cf618b086522da4f7569accd12c8c6600a6799039e68b5f19d712169"
+              },
+              {
+                "campaign_id": 15370,
+                "sha256": "d6ec68c774a0f1c72cf33409984e81a2a705480a7b1ac862e83d0f32d33ecf34"
+              },
+              {
+                "campaign_id": 15372,
+                "sha256": "c5f9aaf067a6314951f35509aa1ee702c13bc0305032e3b66b8f6883ec369e7c"
+              },
+              {
+                "campaign_id": 19212,
+                "sha256": "10e6d5288bbf2f1c448640e445932b99599815f0276b9bc591b23ea82cc17185"
+              },
+              {
+                "campaign_id": 15373,
+                "sha256": "db02242a954e3533bf1cf76836336b958db9ef3f1a8847dcf43a52705c2b3c29"
+              },
+              {
+                "campaign_id": 16401,
+                "sha256": "37fd3844874e5a42bb3445deeac27d46536a5114f1487b177eb7ed4d7a36fb46"
+              },
+              {
+                "campaign_id": 18456,
+                "sha256": "26b6f38eef9372ce4006a2489e87a2421318a6d8fcf12b46ab4eacb57b9c2422"
+              },
+              {
+                "campaign_id": 18713,
+                "sha256": "13c27dc4f00381e19995a9598aa0139cd04ba327a953b7136d27fb92169fd3e1"
+              },
+              {
+                "campaign_id": 17691,
+                "sha256": "56a923cc94aba2ae07f13c6466350798f07f6fbf07b089af603ebb01eafa18d5"
+              },
+              {
+                "campaign_id": 19739,
+                "sha256": "6d02131bbb9b0bacde000bd5c48dc909dd4a2cc6751200dbf74d07b7fe5feb91"
+              },
+              {
+                "campaign_id": 15388,
+                "sha256": "1c1d045d516b65f61195217093e38dc9d14684760c5220d11f931ffa1aa9e0a7"
+              },
+              {
+                "campaign_id": 19740,
+                "sha256": "5be319abd41ff4ddfa6e4581c935f26d58b6ba8e20e434d919252bc9d2a58b9f"
+              },
+              {
+                "campaign_id": 17693,
+                "sha256": "7228af482ab9620f680a7b893e8a295d139094c1521e19291d24698342e24260"
+              },
+              {
+                "campaign_id": 15389,
+                "sha256": "f28bd220671c38d32b72ce5f034633b441ac9cc7ef4da26d896c8d1cfcb53d05"
+              },
+              {
+                "campaign_id": 19741,
+                "sha256": "74ebb9f18ef11bb6e774ec3c692689ab267d804809375a496f12c529471c724a"
+              },
+              {
+                "campaign_id": 15390,
+                "sha256": "b72f7cd0bf90d104292cb3b3735a7c9674e240ec3554ecb1c141916ece75bdd1"
+              },
+              {
+                "campaign_id": 15391,
+                "sha256": "73a00046efa6f3b11d44528cf1f3942420c264090e5ef0eac4ec32e26af433bf"
+              },
+              {
+                "campaign_id": 15392,
+                "sha256": "e685e3551d8966b40b15cb1f5ed8b9854ef66ea6752b5c104f745899d14abea0"
+              }
+            ]
+          },
+          "page_sha256": "73da95da079fc864b904ccfb882d9ed5b04e1589aaf7daef6540ca97b40e9367"
+        },
+        "public_reward_source": "solo_public_offers",
+        "retrieval_method": "source_owned_public_rewards_v1",
+        "account_used": false,
+        "lexical_conditions": [],
+        "promo_code_evidence": [],
+        "promo_code_delivery": [],
+        "promo_code_status": "not_mentioned",
+        "table_benefits": {
+          "components": [],
+          "issues": []
+        }
+      },
+      "normalization_status": "source_fields_extracted",
+      "warnings": [
+        "public_terms_not_personal_eligibility",
+        "account_activation_not_performed",
+        "source_dates_not_inferred",
+        "linked_external_terms_not_exhaustively_read",
+        "source_product_is_not_personal_card_entitlement",
+        "source_language_en_preserved",
+        "linked_terms_not_fetched",
+        "source_date_conflict"
+      ],
+      "observed_at": "2026-12-11T21:30:14.734399+00:00",
+      "content_sha256": "2a63729508b5b5c1eaa6df480a6a2c7beb37d6536197bd08b99dcc53e90abf20"
+    },
+    {
+      "schema_version": 2,
+      "adapter_version": "2.9.8",
+      "id": "d66dfa352bd0d25c939777e81c13aa96ae6f9562650f3032646db37d52bffe94",
+      "source_id": "solo_public_offers",
+      "native_id": "campaign:14806",
+      "program": "SOLO Club — Bank of Georgia",
+      "record_kind": "partner_offer",
+      "partner_name": "Mastercard | Fast Track",
+      "title": "Mastercard | Fast Track",
+      "category": "Travel",
+      "benefit_text": "• SOLO Club – unlimited use, with up to 5 guests per visit and a maximum of 10 guests per year",
+      "conditions_text": "SOLO Mastercard World Elite cardholders have the opportunity to use the Dragon Pass Fast Track service at more than 100 airports worldwide\nThe Fast Track service allows you to pass through airport security control without waiting in line, with the gate opening automatically for you\nPlease see the Fast Track service terms according to SOLO packages:\n• SOLO X and SOLO Premium – 10 free uses\n• SOLO Club – unlimited use, with up to 5 guests per visit and a maximum of 10 guests per year\nHow to use the service:\n• Register in the Mastercard Travel Pass (MTP) mobile app (IOS, Android) or on the website\n• To book a Fast Track pass, select the airport, number of travelers, and your preferred time slot\n• Receive your Fast Track pass in the app or by email and proceed to the Fast Track zone in your terminal\n• Present your Fast Track pass to gain access\nPlease note:\nThe Mastercard Travel Pass (MTP) app will gradually replace the Mastercard Travel Experiences (MTE) app\nFor existing users:\nExisting users will be able to use the MTE app until July 21, 2026, after which access to the service will be available through the MTP app. You can log in using your existing credentials; re-registration is not required\nFor new users:\nStarting from May 12, 2026, MTE will no longer accept new registrations. New users will be able to access the Fast Track service through the MTP app\nPlease review the Frequently Asked Questions\nSource summary: Special Offer\nPromotion period: 20.11.2025-31.12.2026\nSource product codes: MASTERCARD_WORLD_ELITE;SOLO\nSource cities: Tbilisi\nSource links:\nIOS — https://apps.apple.com/us/app/mastercard-travel-pass/id1493489553\nAndroid — https://play.google.com/store/apps/details?id=com.dragonpass.en.mcmea\nwebsite — https://mastercardtravelpass.dragonpass.com/\nPlease review the Frequently Asked Questions — https://ramad.bog.ge/s3/cms/static/files/559f2180-c53d-4cec-b9ed-71f85a0a3fe0.pdf\n\nОфициальный FAQ Mastercard — Frequently Asked Questions: https://ramad.bog.ge/s3/cms/static/files/559f2180-c53d-4cec-b9ed-71f85a0a3fe0.pdf\nSOLO Club: SOLO CLUB - Unlimited use, with up to 5 guests per visit, maximum 10 guests per year\nNo, MTP does not require turnover control.\nПолный FAQ источника. Условия Premium/X и Welcome Period приведены в своём контексте; они не вводят требование оборота для доступа SOLO Club без ограничения числа посещений.\n1. What benefits does the cardholder receive?\n• SOLO CLUB - Unlimited use, with up to 5 guests per visit, maximum 10 guests per year • SOLO Premium - 10 free visits for the cardholder • SOLO X – 10 free visits for the cardholder There is no turnover requirement for Fast Track.\n2. Is the Fast Track service available at all airports?\nFast Track is part of Mastercard Travel Pass (MTP), which also includes up to 25% discounts at airport restaurants and the ability to book premium transfers to/from airports. MTP services are available at 100+ airports worldwide. You can check all locations at the following links: • Website • Google Play • Apple Store\n3. How can a user use the Fast Track service (app, website)?\nPlease register an account once using your MC card on the website or in the app (IOS; Android). Before departure, book the desired service, receive a QR code in the app or via email, and present it to the airport staff.\n4. Who should I contact if I cannot use Fast Track for free?\nPlease contact the issuer (bank).\n5. Where can I see my total and remaining free Fast Track visits?\nIn your MTP (Mastercard Travel Pass) account.\n6. Do free Fast Track passes depend on card turnover with an MC World Elite card?\nNo, MTP does not require turnover control.\n7. Can a child use Fast Track for free if the parent, as an MC World Elite cardholder, uses the service for free?\nThe age of children eligible for free visits is determined individually by each airport. You can check this in the app.\n8. If I am traveling with a child and plan to use Fast Track, do I need to register the child in advance?\nThe age of children eligible for free visits is determined individually by each airport and can be checked in the app. If the child falls within the specified age limit, no additional action is required. If the child is older, you must add them to your booking and pay the fee for an additional guest.\n9. Can I bring an accompanying person or guest when using Fast Track?\nDo I need to register the guest in advance? Yes, please add your guest to your booking. If your package does not include free guest visits, the fee will be charged to your card.\n10. What is the cost of using Fast Track for a guest and how is it charged?\nThis depends on the location. You can check the price in the app.\n11. Who should I contact if I was charged incorrectly for using the Fast Track service?\nWhen booking the Fast Track service, please check whether a refund is available for the selected location. If so, you may cancel the booking in accordance with the applicable rules.",
+      "redemption_text": "SOLO Mastercard World Elite cardholders have the opportunity to use the Dragon Pass Fast Track service at more than 100 airports worldwide\nPlease see the Fast Track service terms according to SOLO packages:\n• SOLO X and SOLO Premium – 10 free uses\n• SOLO Club – unlimited use, with up to 5 guests per visit and a maximum of 10 guests per year\n• Register in the Mastercard Travel Pass (MTP) mobile app (IOS, Android) or on the website\n• To book a Fast Track pass, select the airport, number of travelers, and your preferred time slot\n• Present your Fast Track pass to gain access\n\nHow can a user use the Fast Track service (app, website)?\nPlease register an account once using your MC card on the website or in the app (IOS; Android). Before departure, book the desired service, receive a QR code in the app or via email, and present it to the airport staff.\nIf I am traveling with a child and plan to use Fast Track, do I need to register the child in advance?\nThe age of children eligible for free visits is determined individually by each airport and can be checked in the app. If the child falls within the specified age limit, no additional action is required. If the child is older, you must add them to your booking and pay the fee for an additional guest.\nCan I bring an accompanying person or guest when using Fast Track?\nDo I need to register the guest in advance? Yes, please add your guest to your booking. If your package does not include free guest visits, the fee will be charged to your card.\nWhat is the cost of using Fast Track for a guest and how is it charged?\nThis depends on the location. You can check the price in the app.\nWho should I contact if I was charged incorrectly for using the Fast Track service?\nWhen booking the Fast Track service, please check whether a refund is available for the selected location. If so, you may cancel the booking in accordance with the applicable rules.",
+      "benefit_types": [],
+      "rates": [],
+      "promo_codes": [],
+      "valid_from": "2025-11-20",
+      "valid_until": "2026-12-31",
+      "validity_status": "within_published_period",
+      "source_status": "published",
+      "source_url": "https://bankofgeorgia.ge/en/offers-hub/details/14806",
+      "benefit_url": "https://bankofgeorgia.ge/en/offers-hub/details/14806",
+      "link_kind": "detail_page",
+      "locator": "offers-hub/get-offers; productId=3; campaignId=14806; longDesc; owned FAQ a[href]; PDF numbered questions",
+      "tables": [],
+      "details": {
+        "public_reward_evidence": {
+          "projection_version": 3,
+          "source_language": "en",
+          "catalogue_profile": "solo",
+          "native": "campaign:14806",
+          "url": "https://bankofgeorgia.ge/en/offers-hub/details/14806",
+          "data": {
+            "campaignId": 14806,
+            "startDate": 1763596800000,
+            "endDate": 1798675200000,
+            "sourceChannel": "OFFERS_HUB",
+            "soloCampaign": true,
+            "activatingCampaign": false,
+            "activationPeriodInDays": null,
+            "categoryId": 12,
+            "categoryDesc": "Travel",
+            "productCodes": "MASTERCARD_WORLD_ELITE;SOLO",
+            "sectionTypes": "TRAVEL",
+            "benefitName": "OTHER",
+            "benefitValue": null,
+            "benefitBadge": null,
+            "benefText": null,
+            "cityIds": "37",
+            "cityNames": "Tbilisi",
+            "brandIds": "123028",
+            "brandNames": "Mastercard Fast Track",
+            "brandDesc": "",
+            "address": "თბილისი",
+            "phoneNumber": null,
+            "instagram": null,
+            "facebook": null,
+            "website": null,
+            "generatedCampaignDesc": "Promotion period: 20.11.2025-31.12.2026",
+            "title": "Mastercard | Fast Track",
+            "shortDesc": "Special Offer",
+            "longDesc": "<p>SOLO Mastercard World Elite cardholders have the opportunity to use the Dragon Pass Fast Track service at more than 100 airports worldwide</p><p><br></p><p>The Fast Track service allows you to pass through airport security control without waiting in line, with the gate opening automatically for you</p><p><br></p><p>Please see the Fast Track service terms according to SOLO packages:</p><p><br></p><p>&nbsp;• SOLO X and SOLO Premium – 10 free uses</p><p><br></p><p>&nbsp;• SOLO Club – unlimited use, with up to 5 guests per visit and a maximum of 10 guests per year</p><p><br></p><p>How to use the service:</p><p><br></p><p>&nbsp;• Register in the Mastercard Travel Pass (MTP) mobile app (<a href=\"https://apps.apple.com/us/app/mastercard-travel-pass/id1493489553\" rel=\"noopener noreferrer\" target=\"_blank\">IOS</a>,&nbsp;<a href=\"https://play.google.com/store/apps/details?id=com.dragonpass.en.mcmea\" rel=\"noopener noreferrer\" target=\"_blank\">Android</a>)&nbsp;or on the <a href=\"https://mastercardtravelpass.dragonpass.com/\" rel=\"noopener noreferrer\" target=\"_blank\">website</a></p><p>• To book a Fast Track pass, select the airport, number of travelers, and your preferred time slot</p><p>• Receive your Fast Track pass in the app or by email and proceed to the Fast Track zone in your terminal</p><p>• Present your Fast Track pass to gain access</p><p><br></p><p><strong>Please note:</strong></p><p>The Mastercard Travel Pass (MTP) app will gradually replace the Mastercard Travel Experiences (MTE) app</p><p><br></p><p><strong>For existing users:</strong></p><p>Existing users will be able to use the MTE app until July 21, 2026, after which access to the service will be available through the MTP app. You can log in using your existing credentials; re-registration is not required</p><p><br></p><p><strong>For new users:</strong></p><p>Starting from May 12, 2026, MTE will no longer accept new registrations. New users will be able to access the Fast Track service through the MTP app</p><p><br></p><p><a href=\"https://ramad.bog.ge/s3/cms/static/files/559f2180-c53d-4cec-b9ed-71f85a0a3fe0.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Please review the Frequently Asked Questions</a></p>",
+            "segmentTypes": "SOLO;WM"
+          },
+          "offer_sha256": "b9a96fb15d68899688543a5df2e780430dc74a282acd1d773c983d87f0befaa8",
+          "page": {
+            "profile": "solo",
+            "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=5&pageSize=20",
+            "page_number": 5,
+            "page_size": 20,
+            "total_items": 109,
+            "total_pages": 6,
+            "item_count": 9,
+            "offers": [
+              {
+                "campaign_id": 14806,
+                "sha256": "b9a96fb15d68899688543a5df2e780430dc74a282acd1d773c983d87f0befaa8"
+              },
+              {
+                "campaign_id": 20439,
+                "sha256": "8bdaa9de6671991d2cb78971fc71d3c35b36120d88b010e5708b1bcf1a457a6f"
+              },
+              {
+                "campaign_id": 14810,
+                "sha256": "420c2bb54750ed2c0b680ea3d872673e3455e6394733e3ab5dad792025406899"
+              },
+              {
+                "campaign_id": 19164,
+                "sha256": "8f43a61268c0ed315da0ccc90952ed4641eaa6dc0f3cd6bf6fbeb0248eed11a7"
+              },
+              {
+                "campaign_id": 17381,
+                "sha256": "9276ce9bdb965d00d06d37832ca09b60f05fff54d9ea00dfa415e10436b3be5a"
+              },
+              {
+                "campaign_id": 19173,
+                "sha256": "9152dcb02381b7ba72a34b44c65ff6cd6593600394484ada2187c2196647d327"
+              },
+              {
+                "campaign_id": 20456,
+                "sha256": "1f99b712832cfe8e88a4198c362a122f3fe4b715c7804f2bfccc435a3f846656"
+              },
+              {
+                "campaign_id": 19186,
+                "sha256": "841a82f8463827aff585ed70ea9bbf8727e00f03cd67d439d3198dde96cbf444"
+              },
+              {
+                "campaign_id": 15863,
+                "sha256": "4a0d0b2c33ad3441e9796994b64bdbc236b5a6c7bc38ea8e32661dda9fd56de6"
+              }
+            ]
+          },
+          "page_sha256": "700703f789a9c66246fa10dee7f62c3293d5b5b9a5a775dfffe017d7cf6f41ac",
+          "mastercard_pdf": {
+            "version": 1,
+            "campaign_id": 14806,
+            "document_id": "559f2180-c53d-4cec-b9ed-71f85a0a3fe0",
+            "url": "https://ramad.bog.ge/s3/cms/static/files/559f2180-c53d-4cec-b9ed-71f85a0a3fe0.pdf",
+            "final_url": "https://ramad.bog.ge/s3/cms/static/files/559f2180-c53d-4cec-b9ed-71f85a0a3fe0.pdf",
+            "anchor_label": "Please review the Frequently Asked Questions",
+            "document_sha256": "9c76de1c3f2ef58f6331f8818cf15b7100210830b20e61123b80b7fea73541e2",
+            "pages": [
+              {
+                "number": 1,
+                "text": "FAST TRACK \nFrequently Asked Questions\n1. What benefits does the cardholder receive?\n• SOLO CLUB - Unlimited use, with up to 5 guests per visit, maximum 10 \nguests per year\n• SOLO Premium - 10 free visits for the cardholder\n• SOLO X – 10 free visits for the cardholder\nThere is no turnover requirement for Fast Track.\n2. Is the Fast Track service available at all airports?\nFast Track is part of Mastercard Travel Pass (MTP), which also  \nincludes up to 25% discounts at airport restaurants and the ability to book \npremium transfers to/from airports.\nMTP services are available at 100+ airports worldwide. You can check all \nlocations at the following links:\n• Website\n• Google Play\n• Apple Store\n3. How can a user use the Fast Track service (app, website)?\nPlease register an account once using your MC card on the website or in the \napp (IOS; Android). Before departure, book the desired service, receive a QR \ncode in the app or via email, and present it to the airport staff.\n4. Who should I contact if I cannot use Fast Track for free?\nPlease contact the issuer (bank).\n5. Where can I see my total and remaining free Fast Track visits?\nIn your MTP (Mastercard Travel Pass) account.\n6. Do free Fast Track passes depend on card turnover with an MC World Elite \ncard?\nNo, MTP does not require turnover control.\n7. Can a child use Fast Track for free if the parent, as an MC World Elite \ncardholder, uses the service for free?\nThe age of children eligible for free visits is determined individually by each \nairport. You can check this in the app.\n8. If I am traveling with a child and plan to use Fast Track, do I need to register \nthe child in advance?\nThe age of children eligible for free visits is determined individually by each \nairport and can be checked in the app. If the child falls within the specified \nage limit, no additional action is required. If the child is older, you must add \nthem to your booking and pay the fee for an additional guest.\n9. Can I bring an accompanying person or guest when using Fast Track? Do I \nneed to register the guest in advance?\nYes, please add your guest to your booking. If your package does not include \nfree guest visits, the fee will be charged to your card.\n10. What is the cost of using Fast Track for a guest and how is it charged?This \ndepends on the location. You can check the price in the app.\n11. Who should I contact if I was charged incorrectly for using the Fast Track \nservice?\nWhen booking the Fast Track service, please check whether a refund is \navailable for the selected location. If so, you may cancel the booking in \naccordance with the applicable rules.\nCUSTOMER SERVICE\nIf a user has questions or encounters an issue related to travel benefits, who \nshould they contact?\nFor cardholders, the contact point is the bank or the service provider’s \nsupport team.\nLounge Key: +44 (0) 208 865 0767 (English, 24 hours)\nHotline: +44 144 444 2130\nFor inquiries from bank representatives, please complete the attached forms \nand send them to loyalty_support@mastercard.com",
+                "sha256": "bc1a6d358c8a5b1051b7e6f8180ce2ca5d24f29320d6ae07b0c84c841a98148a"
+              }
+            ],
+            "questions": [
+              {
+                "number": 1,
+                "question": "What benefits does the cardholder receive?",
+                "answer": "• SOLO CLUB - Unlimited use, with up to 5 guests per visit, maximum 10 guests per year • SOLO Premium - 10 free visits for the cardholder • SOLO X – 10 free visits for the cardholder There is no turnover requirement for Fast Track."
+              },
+              {
+                "number": 2,
+                "question": "Is the Fast Track service available at all airports?",
+                "answer": "Fast Track is part of Mastercard Travel Pass (MTP), which also includes up to 25% discounts at airport restaurants and the ability to book premium transfers to/from airports. MTP services are available at 100+ airports worldwide. You can check all locations at the following links: • Website • Google Play • Apple Store"
+              },
+              {
+                "number": 3,
+                "question": "How can a user use the Fast Track service (app, website)?",
+                "answer": "Please register an account once using your MC card on the website or in the app (IOS; Android). Before departure, book the desired service, receive a QR code in the app or via email, and present it to the airport staff."
+              },
+              {
+                "number": 4,
+                "question": "Who should I contact if I cannot use Fast Track for free?",
+                "answer": "Please contact the issuer (bank)."
+              },
+              {
+                "number": 5,
+                "question": "Where can I see my total and remaining free Fast Track visits?",
+                "answer": "In your MTP (Mastercard Travel Pass) account."
+              },
+              {
+                "number": 6,
+                "question": "Do free Fast Track passes depend on card turnover with an MC World Elite card?",
+                "answer": "No, MTP does not require turnover control."
+              },
+              {
+                "number": 7,
+                "question": "Can a child use Fast Track for free if the parent, as an MC World Elite cardholder, uses the service for free?",
+                "answer": "The age of children eligible for free visits is determined individually by each airport. You can check this in the app."
+              },
+              {
+                "number": 8,
+                "question": "If I am traveling with a child and plan to use Fast Track, do I need to register the child in advance?",
+                "answer": "The age of children eligible for free visits is determined individually by each airport and can be checked in the app. If the child falls within the specified age limit, no additional action is required. If the child is older, you must add them to your booking and pay the fee for an additional guest."
+              },
+              {
+                "number": 9,
+                "question": "Can I bring an accompanying person or guest when using Fast Track?",
+                "answer": "Do I need to register the guest in advance? Yes, please add your guest to your booking. If your package does not include free guest visits, the fee will be charged to your card."
+              },
+              {
+                "number": 10,
+                "question": "What is the cost of using Fast Track for a guest and how is it charged?",
+                "answer": "This depends on the location. You can check the price in the app."
+              },
+              {
+                "number": 11,
+                "question": "Who should I contact if I was charged incorrectly for using the Fast Track service?",
+                "answer": "When booking the Fast Track service, please check whether a refund is available for the selected location. If so, you may cancel the booking in accordance with the applicable rules."
+              }
+            ],
+            "binding_sha256": "cbebe2ed984a09828b2078ab2b02849024cc900e91167af61211a4168c30e4e2"
+          }
+        },
+        "public_reward_source": "solo_public_offers",
+        "retrieval_method": "source_owned_public_rewards_v1",
+        "account_used": false,
+        "document_sha256": "9c76de1c3f2ef58f6331f8818cf15b7100210830b20e61123b80b7fea73541e2",
+        "public_aliases": [
+          "https://ramad.bog.ge/s3/cms/static/files/559f2180-c53d-4cec-b9ed-71f85a0a3fe0.pdf"
+        ],
+        "discovery_label": "Please review the Frequently Asked Questions",
+        "extraction_method": "solo_source_owned_pdf_v1",
+        "lexical_conditions": [],
+        "promo_code_evidence": [],
+        "promo_code_delivery": [],
+        "promo_code_status": "not_mentioned",
+        "table_benefits": {
+          "components": [],
+          "issues": []
+        }
+      },
+      "normalization_status": "source_fields_extracted",
+      "warnings": [
+        "public_terms_not_personal_eligibility",
+        "account_activation_not_performed",
+        "source_dates_not_inferred",
+        "linked_external_terms_not_exhaustively_read",
+        "source_product_is_not_personal_card_entitlement",
+        "source_language_en_preserved",
+        "linked_mastercard_pdf_read",
+        "other_linked_terms_not_fetched"
+      ],
+      "observed_at": "2026-12-11T21:30:14.734399+00:00",
+      "content_sha256": "c040d38edc2847725b528f4e3df7bf1e8f55a138a3381594f691ed54d1f29fde"
+    },
+    {
+      "schema_version": 2,
+      "adapter_version": "2.9.8",
+      "id": "3377f3a4b6f60e58ddc892b01ddb698bbffcdda104344f02b6743c9f05175fba",
+      "source_id": "solo_public_offers",
+      "native_id": "campaign:14810",
+      "program": "SOLO Club — Bank of Georgia",
+      "record_kind": "partner_offer",
+      "partner_name": "Lounge Key",
+      "title": "Lounge Key",
+      "category": "Travel",
+      "benefit_text": "• SOLO Club - regardless of the payment, you will enjoy unlimited free access to the lounges. In addition, you have the opportunity to allow your accompanying guests (max. 5 guests per visit, total 10 guests per year) to use the LoungeKey service for free.",
+      "conditions_text": "For SOLO Mastercard World Elite cardholders, you have the opportunity to use LoungeKey services in more than 1,200 airports worldwide.\nUsing LoungeKey is easy:\n• Open the website or the LoungeKey app\nApp Store\nGoogle Play\n• Check information about free visits\n• Check if there is a LoungeKey in the given airport\n• Visit the lounge\n• Present your physical bank and boarding card or QR code received from the website/app\nGet familiar with the criteria for using LoungeKey for free according to your package:\n• SOLO X – you have the opportunity to visit lounges for free up to 6 times per year, if, before each visit, you spend at least 1,000 GEL in total with the SOLO X Mastercard World Elite card within the previous 35 days\n• SOLO Premium – you have the opportunity to visit lounges for free up to 10 times per year, if, before each visit, you spend at least 1,500 GEL in total with the SOLO Premium Mastercard World Elite card within the previous 35 days\n• SOLO Club - regardless of the payment, you will enjoy unlimited free access to the lounges. In addition, you have the opportunity to allow your accompanying guests (max. 5 guests per visit, total 10 guests per year) to use the LoungeKey service for free.\nA 37-day Welcome Period will apply for SOLO Mastercard World Elite cardholders, starting from June 4, 2025. For cards issued from June 4, 2025, the Welcome Period will be counted from the card activation date. During the Welcome Period, you will use lounge services for free, regardless of meeting the criteria. Please note that visits used during the Welcome Period will be deducted from the total number of visits.\nThe following transactions are not included in the criteria:\n• Payments made on the day of departure and within 7 days prior to the flight date\n• Cash withdrawal operations\n• P2P transfer operations\n• Operations related to computer and mobile games\n• Operations related to commission fee payments\nPlease review the Frequently Asked Questions\nSource summary: Special Offer\nPromotion period: 20.11.2025-31.12.2026\nSource product codes: MASTERCARD_WORLD_ELITE;SOLO\nSource cities: Georgia\nSource links:\nApp Store — https://apps.apple.com/us/app/loungekey/id808810002\nGoogle Play — https://play.google.com/store/apps/details?id=com.loungekey.android&referrer=utm_source%3Dapps.facebook.com%26utm_campaign%3Dfb4a%26utm_content%3D%257B%2522app%2522%253A0%252C%2522t%2522%253A1690291271%252C%2522source%2522%253Anull%257D&fbclid=IwAR290RbDzRauIx_Dex3hLK7oxnIKlHHpAKpaZY9WQvtixjbU-Snib-kO1KM\nFrequently Asked Questions — https://bankofgeorgia.ge/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf\n\nОфициальный FAQ Mastercard — Frequently Asked Questions: https://bankofgeorgia.ge/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf\nSOLO Club: SOLO CLUB - Regardless of spending, you have unlimited free lounge access. Additionally, your accompanying guests (max. 10 guests in total per year, max. 5 guests per visit) can use LoungeKey services free of charge\nNo spending requirement: Regardless of spending.\nПолный FAQ источника. Условия Premium/X и Welcome Period приведены в своём контексте; они не вводят требование оборота для доступа SOLO Club без ограничения числа посещений.\n1. How many times can a cardholder visit airport lounges?\n• SOLO CLUB – Regardless of spending, you have unlimited free lounge access. Additionally, your accompanying guests (max. 10 guests in total per year, max. 5 guests per visit) can use LoungeKey services free of charge • SOLO Premium – You can visit lounges free of charge up to 10 times per year, if within 30 calendar days before each visit you have spent a minimum of GEL 1,500 with your SOLO Premium Mastercard World Elite card (the departure date and 7 days before departure are not included in turnover calculation) • SOLO X – You can visit lounges free of charge up to 6 times per year, if within 30 calendar days before each visit you have spent a minimum of GEL 1,000 with your SOLO X Mastercard World Elite card (the departure date and 7 days before departure are not included in turnover calculation)\n2. How can a user register for and use the LoungeKey app?\n• Website • Google Play • App Store To register an account, enter your Mastercard card details (please enter the card number without spaces). Make sure your card has at least USD 1 available and 3D Secure (3DS) verification is enabled. Also, ensure that only Latin letters and numbers are used in the address field. To use a lounge, check available lounges in the LoungeKey app or on the website. To enter a lounge, present your boarding pass, digital membership card (QR code), or physical card. The lounge staff will scan or swipe your card, which will result in a USD 1 pre-authorization transaction.\n3. How can a user use LoungeKey with a physical card?\nTo enter the lounge, present your boarding pass and physical payment card, and mention LoungeKey. The lounge representative will swipe your card, after which a temporary USD 1 pre-authorization will be charged.\n4. How can a user check available lounges and track visits?\nIn your LoungeKey account (LK app), you can check your spending and number of visits based on your card tier.\n5. How long does it take for a card to be activated in the LoungeKey program?\nFrom 3 to 24 hours.\n6. What is the welcome period and how does it work?\nFor 37 days after registering your card in the LoungeKey program, you can use lounge services free of charge regardless of meeting the criteria. Please note that free visits used during the welcome period will be deducted from your total visit allowance.\n7. Is advance lounge registration required before using the service?\nNo, it is sufficient to present your physical card or QR code at the airport lounge.\n8. When do the new terms take effect?\nFrom June 5, 2025, for all World Elite cards in Georgia. During the first 37 days, turnover control is not applied.\n9. Can more than one card be registered in the LoungeKey app?\nOnly one card can be added to one account. If you want to register a new card, please create a new account. You may use the same email address but must choose a different username. Please do not delete your account, as after deletion you will not be able to log in with the same details or re-register the card in the app (this can only be resolved with technical support). During registration, please use only mandatory fields.\n10. What is the validity period of free visits (calendar year, card issuance date, etc.)?\nThe number of free visits resets on January 1 of each year.\n11. In which cases will I be charged when using a lounge?\nLounges may operate with different operators and terminals. Therefore, it is important to inform lounge staff that you wish to visit under the LoungeKey program so they use the correct terminal for authorization. Otherwise, you may be charged. Also, please check your LoungeKey terms. If your accompanying guest is not covered by the program or you have exhausted your free visit limit, you will be charged USD 35.\n12. When can lounge entry be denied?\nDuring peak travel periods, if the lounge is overcrowded. This is a very rare case.\n13. Can I bring guests into the lounge?\nDo my guests need to be on the same flight as me? Guests must be traveling on the same flight as you.\n14. Will I need to pay to bring a guest, and if so, how and when?\nThe lounge representative will enter the number of accompanying guests into the system. If the guest is covered under your program terms, no additional charge applies. If the guest visit exceeds the allowed limit, you will be charged USD 35 per person per visit.\n15. How much does it cost to bring a guest into the lounge?\nIf the guest visit exceeds the program limit, the cost is USD 35 per person per visit.\n16. Does the LoungeKey app show my number of visits and remaining free visits?\nYes.\n17. How many times can I visit airport lounges within 24 hours?\nIs there any limit? There is no such limit imposed by LoungeKey.\n18. Which card transactions count toward turnover?\nTurnover criteria: the total amount of purchase transactions over the last 30 calendar days (note: the departure day and 7 days before the flight date are not included in turnover calculation). Transactions not included in turnover: a. Cash withdrawals from ATMs b. Card-to-card transfers c. Transactions subject to chargeback d. Purchase transactions made by checks e. Insurance premiums f. Interest g. Any commissions and fees h. Any gambling-related fees and charges (including incentive payouts) i. Any purchases made in cash\n19. What should users who already use the LoungeKey app with an added MC World Elite card do?\nWill new terms update automatically, or is any action required (e.g., deleting and re-adding the card or updating the app)? Please log out and log back into your account.\n20. Can users access lounges using an MC World Elite card presented via Apple Pay or Google Pay?\nNo, lounge access is only possible via the QR code from the LoungeKey account or a physical card.\n21. Can users access lounges using a digital MC World Elite card shown in mobile banking?\nNo, currently access is only available via the QR code from the LoungeKey account or a physical card. Integration of the LoungeKey API into mobile banking must be considered separately.\n22. If a third party has an additional MC World Elite card issued in my name, does that person also have free lounge visit rights?\nDo they need their own LoungeKey account, or can they simply use the physical card? If the card meets the conditions and is enabled by the bank, it can be used according to the rules applicable to the main card.\n23. Can I bring children for free?\nThe age of children eligible for free visits is determined individually by each lounge. You can check this information in the app. Generally, free entry is available for children under 2 years old.\n24. How long can I stay in the lounge?\nThis depends on the lounge location. You can check this in the app or directly at the lounge. Generally, stays of up to 2 hours are allowed.\nРазличия между карточкой банка и её PDF:\nПериод учёта расходов для Premium/X; к SOLO Club не применяется: Карточка банка: • SOLO Premium – you have the opportunity to visit lounges for free up to 10 times per year, if, before each visit, you spend at least 1,500 GEL in total with the SOLO Premium Mastercard World Elite card within the previous 35 days\nPDF: SOLO Premium - You can visit lounges free of charge up to 10 times per year, if within 30 calendar days before each visit you have spent a minimum of GEL 1,500 with your SOLO Premium Mastercard World Elite card (the departure date and 7 days before departure are not included in turnover calculation)\nКарточка банка: • SOLO X – you have the opportunity to visit lounges for free up to 6 times per year, if, before each visit, you spend at least 1,000 GEL in total with the SOLO X Mastercard World Elite card within the previous 35 days\nPDF: SOLO X - You can visit lounges free of charge up to 6 times per year, if within 30 calendar days before each visit you have spent a minimum of GEL 1,000 with your SOLO X Mastercard World Elite card (the departure date and 7 days before departure are not included in turnover calculation)\nНачало действия Welcome Period: Карточка банка: A 37-day Welcome Period will apply for SOLO Mastercard World Elite cardholders, starting from June 4, 2025. For cards issued from June 4, 2025, the Welcome Period will be counted from the card activation date. During the Welcome Period, you will use lounge services for free, regardless of meeting the criteria. Please note that visits used during the Welcome Period will be deducted from the total number of visits.\nPDF: From June 5, 2025, for all World Elite cards in Georgia. During the first 37 days, turnover control is not applied.\nСобытие, с которого отсчитывают Welcome Period: Карточка банка: A 37-day Welcome Period will apply for SOLO Mastercard World Elite cardholders, starting from June 4, 2025. For cards issued from June 4, 2025, the Welcome Period will be counted from the card activation date. During the Welcome Period, you will use lounge services for free, regardless of meeting the criteria. Please note that visits used during the Welcome Period will be deducted from the total number of visits.\nPDF: For 37 days after registering your card in the LoungeKey program, you can use lounge services free of charge regardless of meeting the criteria. Please note that free visits used during the welcome period will be deducted from your total visit allowance.",
+      "redemption_text": "For SOLO Mastercard World Elite cardholders, you have the opportunity to use LoungeKey services in more than 1,200 airports worldwide.\n• Present your physical bank and boarding card or QR code received from the website/app\n• SOLO X – you have the opportunity to visit lounges for free up to 6 times per year, if, before each visit, you spend at least 1,000 GEL in total with the SOLO X Mastercard World Elite card within the previous 35 days\n• SOLO Premium – you have the opportunity to visit lounges for free up to 10 times per year, if, before each visit, you spend at least 1,500 GEL in total with the SOLO Premium Mastercard World Elite card within the previous 35 days\n• SOLO Club - regardless of the payment, you will enjoy unlimited free access to the lounges. In addition, you have the opportunity to allow your accompanying guests (max. 5 guests per visit, total 10 guests per year) to use the LoungeKey service for free.\nA 37-day Welcome Period will apply for SOLO Mastercard World Elite cardholders, starting from June 4, 2025. For cards issued from June 4, 2025, the Welcome Period will be counted from the card activation date. During the Welcome Period, you will use lounge services for free, regardless of meeting the criteria. Please note that visits used during the Welcome Period will be deducted from the total number of visits.\n\nHow can a user register for and use the LoungeKey app?\n• Website • Google Play • App Store To register an account, enter your Mastercard card details (please enter the card number without spaces). Make sure your card has at least USD 1 available and 3D Secure (3DS) verification is enabled. Also, ensure that only Latin letters and numbers are used in the address field. To use a lounge, check available lounges in the LoungeKey app or on the website. To enter a lounge, present your boarding pass, digital membership card (QR code), or physical card. The lounge staff will scan or swipe your card, which will result in a USD 1 pre-authorization transaction.\nHow can a user use LoungeKey with a physical card?\nTo enter the lounge, present your boarding pass and physical payment card, and mention LoungeKey. The lounge representative will swipe your card, after which a temporary USD 1 pre-authorization will be charged.\nHow long does it take for a card to be activated in the LoungeKey program?\nFrom 3 to 24 hours.\nIs advance lounge registration required before using the service?\nNo, it is sufficient to present your physical card or QR code at the airport lounge.\nWhat should users who already use the LoungeKey app with an added MC World Elite card do?\nWill new terms update automatically, or is any action required (e.g., deleting and re-adding the card or updating the app)? Please log out and log back into your account.\nCan users access lounges using an MC World Elite card presented via Apple Pay or Google Pay?\nNo, lounge access is only possible via the QR code from the LoungeKey account or a physical card.\nCan users access lounges using a digital MC World Elite card shown in mobile banking?\nNo, currently access is only available via the QR code from the LoungeKey account or a physical card. Integration of the LoungeKey API into mobile banking must be considered separately.",
+      "benefit_types": [],
+      "rates": [],
+      "promo_codes": [],
+      "valid_from": "2025-11-20",
+      "valid_until": "2026-12-31",
+      "validity_status": "within_published_period",
+      "source_status": "published",
+      "source_url": "https://bankofgeorgia.ge/en/offers-hub/details/14810",
+      "benefit_url": "https://bankofgeorgia.ge/en/offers-hub/details/14810",
+      "link_kind": "detail_page",
+      "locator": "offers-hub/get-offers; productId=3; campaignId=14810; longDesc; owned FAQ a[href]; PDF numbered questions",
+      "tables": [],
+      "details": {
+        "public_reward_evidence": {
+          "projection_version": 3,
+          "source_language": "en",
+          "catalogue_profile": "solo",
+          "native": "campaign:14810",
+          "url": "https://bankofgeorgia.ge/en/offers-hub/details/14810",
+          "data": {
+            "campaignId": 14810,
+            "startDate": 1763596800000,
+            "endDate": 1798675200000,
+            "sourceChannel": "OFFERS_HUB",
+            "soloCampaign": true,
+            "activatingCampaign": false,
+            "activationPeriodInDays": null,
+            "categoryId": 12,
+            "categoryDesc": "Travel",
+            "productCodes": "MASTERCARD_WORLD_ELITE;SOLO",
+            "sectionTypes": "TRAVEL",
+            "benefitName": "OTHER",
+            "benefitValue": null,
+            "benefitBadge": null,
+            "benefText": null,
+            "cityIds": "146",
+            "cityNames": "Georgia",
+            "brandIds": "134147",
+            "brandNames": "Mastercard | Lounge Key",
+            "brandDesc": "",
+            "address": "თბილისი",
+            "phoneNumber": null,
+            "instagram": null,
+            "facebook": null,
+            "website": null,
+            "generatedCampaignDesc": "Promotion period: 20.11.2025-31.12.2026",
+            "title": "Lounge Key",
+            "shortDesc": "Special Offer",
+            "longDesc": "<p>For SOLO Mastercard World Elite cardholders, you have the opportunity to use LoungeKey services in more than 1,200 airports worldwide.</p><p>Using LoungeKey is easy:</p><p>• Open the website or the LoungeKey app</p><p><a href=\"https://apps.apple.com/us/app/loungekey/id808810002\" rel=\"noopener noreferrer\" target=\"_blank\">App Store</a></p><p><a href=\"https://play.google.com/store/apps/details?id=com.loungekey.android&amp;referrer=utm_source%3Dapps.facebook.com%26utm_campaign%3Dfb4a%26utm_content%3D%257B%2522app%2522%253A0%252C%2522t%2522%253A1690291271%252C%2522source%2522%253Anull%257D&amp;fbclid=IwAR290RbDzRauIx_Dex3hLK7oxnIKlHHpAKpaZY9WQvtixjbU-Snib-kO1KM\" rel=\"noopener noreferrer\" target=\"_blank\">Google Play</a></p><p>• Check information about free visits</p><p>• Check if there is a LoungeKey in the given airport</p><p>• Visit the lounge</p><p>• Present your physical bank and boarding card or QR code received from the website/app</p><p><br></p><p>Get familiar with the criteria for using LoungeKey for free according to your package:</p><p>• SOLO X – you have the opportunity to visit lounges for free up to 6 times per year, if, before each visit, you spend at least 1,000 GEL in total with the SOLO X Mastercard World Elite card within the previous 35 days</p><p>• SOLO Premium – you have the opportunity to visit lounges for free up to 10 times per year, if, before each visit, you spend at least 1,500 GEL in total with the SOLO Premium Mastercard World Elite card within the previous 35 days</p><p>• SOLO Club - regardless of the payment, you will enjoy unlimited free access to the lounges. In addition, you have the opportunity to allow your accompanying guests (max. 5 guests per visit, total 10 guests per year) to use the LoungeKey service for free.</p><p><br></p><p>A 37-day Welcome Period will apply for SOLO Mastercard World Elite cardholders, starting from June 4, 2025. For cards issued from June 4, 2025, the Welcome Period will be counted from the card activation date. During the Welcome Period, you will use lounge services for free, regardless of meeting the criteria. Please note that visits used during the Welcome Period will be deducted from the total number of visits.</p><p><br></p><p>The following transactions are not included in the criteria:</p><p>• Payments made on the day of departure and within 7 days prior to the flight date</p><p>• Cash withdrawal operations</p><p>• P2P transfer operations</p><p>• Operations related to computer and mobile games</p><p>• Operations related to commission fee payments</p><p><br></p><p>Please review the<a href=\"https://bankofgeorgia.ge/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf\" rel=\"noopener noreferrer\" target=\"_blank\"> Frequently Asked Questions</a></p>",
+            "segmentTypes": "SOLO;WM"
+          },
+          "offer_sha256": "420c2bb54750ed2c0b680ea3d872673e3455e6394733e3ab5dad792025406899",
+          "page": {
+            "profile": "solo",
+            "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=5&pageSize=20",
+            "page_number": 5,
+            "page_size": 20,
+            "total_items": 109,
+            "total_pages": 6,
+            "item_count": 9,
+            "offers": [
+              {
+                "campaign_id": 14806,
+                "sha256": "b9a96fb15d68899688543a5df2e780430dc74a282acd1d773c983d87f0befaa8"
+              },
+              {
+                "campaign_id": 20439,
+                "sha256": "8bdaa9de6671991d2cb78971fc71d3c35b36120d88b010e5708b1bcf1a457a6f"
+              },
+              {
+                "campaign_id": 14810,
+                "sha256": "420c2bb54750ed2c0b680ea3d872673e3455e6394733e3ab5dad792025406899"
+              },
+              {
+                "campaign_id": 19164,
+                "sha256": "8f43a61268c0ed315da0ccc90952ed4641eaa6dc0f3cd6bf6fbeb0248eed11a7"
+              },
+              {
+                "campaign_id": 17381,
+                "sha256": "9276ce9bdb965d00d06d37832ca09b60f05fff54d9ea00dfa415e10436b3be5a"
+              },
+              {
+                "campaign_id": 19173,
+                "sha256": "9152dcb02381b7ba72a34b44c65ff6cd6593600394484ada2187c2196647d327"
+              },
+              {
+                "campaign_id": 20456,
+                "sha256": "1f99b712832cfe8e88a4198c362a122f3fe4b715c7804f2bfccc435a3f846656"
+              },
+              {
+                "campaign_id": 19186,
+                "sha256": "841a82f8463827aff585ed70ea9bbf8727e00f03cd67d439d3198dde96cbf444"
+              },
+              {
+                "campaign_id": 15863,
+                "sha256": "4a0d0b2c33ad3441e9796994b64bdbc236b5a6c7bc38ea8e32661dda9fd56de6"
+              }
+            ]
+          },
+          "page_sha256": "700703f789a9c66246fa10dee7f62c3293d5b5b9a5a775dfffe017d7cf6f41ac",
+          "mastercard_pdf": {
+            "version": 1,
+            "campaign_id": 14810,
+            "document_id": "266dc6e6-a882-4e68-9265-6d679a626c82",
+            "url": "https://bankofgeorgia.ge/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf",
+            "final_url": "https://ramad.bog.ge/s3/cms/static/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf",
+            "anchor_label": "Frequently Asked Questions",
+            "document_sha256": "a9c57636da6e8ba92ba86da607a4e5de160b27f5ecc1493550f72454b6d606d2",
+            "pages": [
+              {
+                "number": 1,
+                "text": "LoungeKey\nFREQUENTLY ASKED QUESTIONS\n1. How many times can a cardholder visit airport lounges?\n• SOLO CLUB – Regardless of spending, you have unlimited free lounge\naccess. Additionally, your accompanying guests (max. 10 guests in total\nper year, max. 5 guests per visit) can use LoungeKey services free of\ncharge\n• SOLO Premium – You can visit lounges free of charge up to 10 times per\nyear, if within 30 calendar days before each visit you have spent a\nminimum of GEL 1,500 with your SOLO Premium Mastercard World Elite\ncard (the departure date and 7 days before departure are not included in\nturnover calculation)\n• SOLO X – You can visit lounges free of charge up to 6 times per year, if\nwithin 30 calendar days before each visit you have spent a minimum of\nGEL 1,000 with your SOLO X Mastercard World Elite card (the departure\ndate and 7 days before departure are not included in turnover calculation)\n2. How can a user register for and use the LoungeKey app?\n• Website\n• Google Play\n• App Store\nTo register an account, enter your Mastercard card details (please enter the \ncard number without spaces). Make sure your card has at least USD 1 \navailable and 3D Secure (3DS) verification is enabled. Also, ensure that only \nLatin letters and numbers are used in the address field.\nTo use a lounge, check available lounges in the LoungeKey app or on the \nwebsite. To enter a lounge, present your boarding pass, digital membership \ncard (QR code), or physical card. The lounge staff will scan or swipe your \ncard, which will result in a USD 1 pre-authorization transaction.\n3. How can a user use LoungeKey with a physical card?\nTo enter the lounge, present your boarding pass and physical payment \ncard, and mention LoungeKey. The lounge representative will swipe your \ncard, after which a temporary USD 1 pre-authorization will be charged.\n4. How can a user check available lounges and track visits?\nIn your LoungeKey account (LK app), you can check your spending and \nnumber of visits based on your card tier.\n5. How long does it take for a card to be activated in the LoungeKey\nprogram?\nFrom 3 to 24 hours.\n6. What is the welcome period and how does it work?\nFor 37 days after registering your card in the LoungeKey program, you can \nuse lounge services free of charge regardless of meeting the criteria. Please \nnote that free visits used during the welcome period will be deducted from \nyour total visit allowance.\n7. Is advance lounge registration required before using the service?\nNo, it is sufficient to present your physical card or QR code at the airport \nlounge.\n8. When do the new terms take effect?\nFrom June 5, 2025, for all World Elite cards in Georgia. During the first 37 \ndays, turnover control is not applied.\n9. Can more than one card be registered in the LoungeKey app?\nOnly one card can be added to one account. If you want to register a new \ncard, please create a new account. You may use the same email address \nbut must choose a different username. Please do not delete your account, \nas after deletion you will not be able to log in with the same details or \nre-register the card in the app (this can only be resolved with technical \nsupport). During registration, please use only mandatory fields.\n10. What is the validity period of free visits (calendar year, card issuance\ndate, etc.)?\nThe number of free visits resets on January 1 of each year.\n11. In which cases will I be charged when using a lounge?\nLounges may operate with different operators and terminals. Therefore, it \nis important to inform lounge staff that you wish to visit under the \nLoungeKey program so they use the correct terminal for authorization. \nOtherwise, you may be charged. Also, please check your LoungeKey terms. \nIf your accompanying guest is not covered by the program or you have \nexhausted your free visit limit, you will be charged USD 35.\n12. When can lounge entry be denied?\nDuring peak travel periods, if the lounge is overcrowded. This is a very rare \ncase.\n13. Can I bring guests into the lounge? Do my guests need to be on the\nsame flight as me?\nGuests must be traveling on the same flight as you.\n14. Will I need to pay to bring a guest, and if so, how and when?\nThe lounge representative will enter the number of accompanying guests \ninto the system. If the guest is covered under your program terms, no \nadditional charge applies. If the guest visit exceeds the allowed limit, you \nwill be charged USD 35 per person per visit.\n15. How much does it cost to bring a guest into the lounge?\nIf the guest visit exceeds the program limit, the cost is USD 35 per person \nper visit.\n16. Does the LoungeKey app show my number of visits and remaining free\nvisits?\nYes.\n17. How many times can I visit airport lounges within 24 hours? Is there any\nlimit?\nThere is no such limit imposed by LoungeKey.\n18. Which card transactions count toward turnover?\nTurnover criteria: the total amount of purchase transactions over the last \n30 calendar days (note: the departure day and 7 days before the flight date \nare not included in turnover calculation).\nTransactions not included in turnover:\na. Cash withdrawals from ATMs\nb. Card-to-card transfers\nc. Transactions subject to chargeback\nd. Purchase transactions made by checks\ne. Insurance premiums\nf. Interest\ng. Any commissions and fees\nh. Any gambling-related fees and charges (including incentive payouts)\ni. Any purchases made in cash\n19. What should users who already use the LoungeKey app with an added\nMC World Elite card do? Will new terms update automatically, or is any\naction required (e.g., deleting and re-adding the card or updating the app)?\nPlease log out and log back into your account.\n20. Can users access lounges using an MC World Elite card presented via\nApple Pay or Google Pay?\nNo, lounge access is only possible via the QR code from the LoungeKey \naccount or a physical card.\n21. Can users access lounges using a digital MC World Elite card shown in\nmobile banking?\nNo, currently access is only available via the QR code from the LoungeKey \naccount or a physical card. Integration of the LoungeKey API into mobile \nbanking must be considered separately.\n22. If a third party has an additional MC World Elite card issued in my name,\ndoes that person also have free lounge visit rights? Do they need their own\nLoungeKey account, or can they simply use the physical card?\nIf the card meets the conditions and is enabled by the bank, it can be used \naccording to the rules applicable to the main card.\n23. Can I bring children for free?\nThe age of children eligible for free visits is determined individually by each \nlounge. You can check this information in the app. Generally, free entry is \navailable for children under 2 years old.\n24. How long can I stay in the lounge?\nThis depends on the lounge location. You can check this in the app or \ndirectly at the lounge. Generally, stays of up to 2 hours are allowed.\nCUSTOMER SERVICE\nIf a user has questions or encounters an issue related to travel benefits, who \nshould they contact?\nFor cardholders, the primary contact is the bank or the service provider’s \nsupport team.\nLounge Key: +44 (0) 208 865 0767 (English, 24 hours)\nHotline: +44 144 444 2130\nFor inquiries from bank representatives, please complete the attached forms \nand send them to \nloyalty_support@mastercard.com",
+                "sha256": "4bdb744c160342cae4ec4d6faefa1f22e3d117d47a8ed7d23c8d644355fa34a9"
+              }
+            ],
+            "questions": [
+              {
+                "number": 1,
+                "question": "How many times can a cardholder visit airport lounges?",
+                "answer": "• SOLO CLUB – Regardless of spending, you have unlimited free lounge access. Additionally, your accompanying guests (max. 10 guests in total per year, max. 5 guests per visit) can use LoungeKey services free of charge • SOLO Premium – You can visit lounges free of charge up to 10 times per year, if within 30 calendar days before each visit you have spent a minimum of GEL 1,500 with your SOLO Premium Mastercard World Elite card (the departure date and 7 days before departure are not included in turnover calculation) • SOLO X – You can visit lounges free of charge up to 6 times per year, if within 30 calendar days before each visit you have spent a minimum of GEL 1,000 with your SOLO X Mastercard World Elite card (the departure date and 7 days before departure are not included in turnover calculation)"
+              },
+              {
+                "number": 2,
+                "question": "How can a user register for and use the LoungeKey app?",
+                "answer": "• Website • Google Play • App Store To register an account, enter your Mastercard card details (please enter the card number without spaces). Make sure your card has at least USD 1 available and 3D Secure (3DS) verification is enabled. Also, ensure that only Latin letters and numbers are used in the address field. To use a lounge, check available lounges in the LoungeKey app or on the website. To enter a lounge, present your boarding pass, digital membership card (QR code), or physical card. The lounge staff will scan or swipe your card, which will result in a USD 1 pre-authorization transaction."
+              },
+              {
+                "number": 3,
+                "question": "How can a user use LoungeKey with a physical card?",
+                "answer": "To enter the lounge, present your boarding pass and physical payment card, and mention LoungeKey. The lounge representative will swipe your card, after which a temporary USD 1 pre-authorization will be charged."
+              },
+              {
+                "number": 4,
+                "question": "How can a user check available lounges and track visits?",
+                "answer": "In your LoungeKey account (LK app), you can check your spending and number of visits based on your card tier."
+              },
+              {
+                "number": 5,
+                "question": "How long does it take for a card to be activated in the LoungeKey program?",
+                "answer": "From 3 to 24 hours."
+              },
+              {
+                "number": 6,
+                "question": "What is the welcome period and how does it work?",
+                "answer": "For 37 days after registering your card in the LoungeKey program, you can use lounge services free of charge regardless of meeting the criteria. Please note that free visits used during the welcome period will be deducted from your total visit allowance."
+              },
+              {
+                "number": 7,
+                "question": "Is advance lounge registration required before using the service?",
+                "answer": "No, it is sufficient to present your physical card or QR code at the airport lounge."
+              },
+              {
+                "number": 8,
+                "question": "When do the new terms take effect?",
+                "answer": "From June 5, 2025, for all World Elite cards in Georgia. During the first 37 days, turnover control is not applied."
+              },
+              {
+                "number": 9,
+                "question": "Can more than one card be registered in the LoungeKey app?",
+                "answer": "Only one card can be added to one account. If you want to register a new card, please create a new account. You may use the same email address but must choose a different username. Please do not delete your account, as after deletion you will not be able to log in with the same details or re-register the card in the app (this can only be resolved with technical support). During registration, please use only mandatory fields."
+              },
+              {
+                "number": 10,
+                "question": "What is the validity period of free visits (calendar year, card issuance date, etc.)?",
+                "answer": "The number of free visits resets on January 1 of each year."
+              },
+              {
+                "number": 11,
+                "question": "In which cases will I be charged when using a lounge?",
+                "answer": "Lounges may operate with different operators and terminals. Therefore, it is important to inform lounge staff that you wish to visit under the LoungeKey program so they use the correct terminal for authorization. Otherwise, you may be charged. Also, please check your LoungeKey terms. If your accompanying guest is not covered by the program or you have exhausted your free visit limit, you will be charged USD 35."
+              },
+              {
+                "number": 12,
+                "question": "When can lounge entry be denied?",
+                "answer": "During peak travel periods, if the lounge is overcrowded. This is a very rare case."
+              },
+              {
+                "number": 13,
+                "question": "Can I bring guests into the lounge?",
+                "answer": "Do my guests need to be on the same flight as me? Guests must be traveling on the same flight as you."
+              },
+              {
+                "number": 14,
+                "question": "Will I need to pay to bring a guest, and if so, how and when?",
+                "answer": "The lounge representative will enter the number of accompanying guests into the system. If the guest is covered under your program terms, no additional charge applies. If the guest visit exceeds the allowed limit, you will be charged USD 35 per person per visit."
+              },
+              {
+                "number": 15,
+                "question": "How much does it cost to bring a guest into the lounge?",
+                "answer": "If the guest visit exceeds the program limit, the cost is USD 35 per person per visit."
+              },
+              {
+                "number": 16,
+                "question": "Does the LoungeKey app show my number of visits and remaining free visits?",
+                "answer": "Yes."
+              },
+              {
+                "number": 17,
+                "question": "How many times can I visit airport lounges within 24 hours?",
+                "answer": "Is there any limit? There is no such limit imposed by LoungeKey."
+              },
+              {
+                "number": 18,
+                "question": "Which card transactions count toward turnover?",
+                "answer": "Turnover criteria: the total amount of purchase transactions over the last 30 calendar days (note: the departure day and 7 days before the flight date are not included in turnover calculation). Transactions not included in turnover: a. Cash withdrawals from ATMs b. Card-to-card transfers c. Transactions subject to chargeback d. Purchase transactions made by checks e. Insurance premiums f. Interest g. Any commissions and fees h. Any gambling-related fees and charges (including incentive payouts) i. Any purchases made in cash"
+              },
+              {
+                "number": 19,
+                "question": "What should users who already use the LoungeKey app with an added MC World Elite card do?",
+                "answer": "Will new terms update automatically, or is any action required (e.g., deleting and re-adding the card or updating the app)? Please log out and log back into your account."
+              },
+              {
+                "number": 20,
+                "question": "Can users access lounges using an MC World Elite card presented via Apple Pay or Google Pay?",
+                "answer": "No, lounge access is only possible via the QR code from the LoungeKey account or a physical card."
+              },
+              {
+                "number": 21,
+                "question": "Can users access lounges using a digital MC World Elite card shown in mobile banking?",
+                "answer": "No, currently access is only available via the QR code from the LoungeKey account or a physical card. Integration of the LoungeKey API into mobile banking must be considered separately."
+              },
+              {
+                "number": 22,
+                "question": "If a third party has an additional MC World Elite card issued in my name, does that person also have free lounge visit rights?",
+                "answer": "Do they need their own LoungeKey account, or can they simply use the physical card? If the card meets the conditions and is enabled by the bank, it can be used according to the rules applicable to the main card."
+              },
+              {
+                "number": 23,
+                "question": "Can I bring children for free?",
+                "answer": "The age of children eligible for free visits is determined individually by each lounge. You can check this information in the app. Generally, free entry is available for children under 2 years old."
+              },
+              {
+                "number": 24,
+                "question": "How long can I stay in the lounge?",
+                "answer": "This depends on the lounge location. You can check this in the app or directly at the lounge. Generally, stays of up to 2 hours are allowed."
+              }
+            ],
+            "binding_sha256": "c846f10bff509f79a8d0567c0e306da92985fb6a1235a09d335566a2c126e473"
+          }
+        },
+        "public_reward_source": "solo_public_offers",
+        "retrieval_method": "source_owned_public_rewards_v1",
+        "account_used": false,
+        "document_sha256": "a9c57636da6e8ba92ba86da607a4e5de160b27f5ecc1493550f72454b6d606d2",
+        "public_aliases": [
+          "https://bankofgeorgia.ge/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf",
+          "https://ramad.bog.ge/s3/cms/static/files/266dc6e6-a882-4e68-9265-6d679a626c82.pdf"
+        ],
+        "discovery_label": "Frequently Asked Questions",
+        "extraction_method": "solo_source_owned_pdf_v1",
+        "lexical_conditions": [],
+        "promo_code_evidence": [],
+        "promo_code_delivery": [],
+        "promo_code_status": "not_mentioned",
+        "table_benefits": {
+          "components": [],
+          "issues": []
+        }
+      },
+      "normalization_status": "source_fields_extracted",
+      "warnings": [
+        "public_terms_not_personal_eligibility",
+        "account_activation_not_performed",
+        "source_dates_not_inferred",
+        "linked_external_terms_not_exhaustively_read",
+        "source_product_is_not_personal_card_entitlement",
+        "source_language_en_preserved",
+        "linked_mastercard_pdf_read",
+        "source_conditions_conflict",
+        "other_linked_terms_not_fetched"
+      ],
+      "observed_at": "2026-12-11T21:30:14.734399+00:00",
+      "content_sha256": "5a988e281f0bf43b9e7e6d0541d042a6261405d68b902e3ec53d0b542557ce7c"
+    }
+  ]
+}

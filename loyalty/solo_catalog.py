@@ -22,6 +22,7 @@ PROGRAM = 'SOLO Club — Bank of Georgia'
 HOST = 'https://bankofgeorgia.ge'
 ROOT = HOST + '/en/offers-hub/catalog/solo?segment=SOLO'
 FILTERED_ROOT = HOST + '/en/offers-hub/catalog/solo?productId=3'
+COMBINED_ROOT = catalogue_url('solo_cards_combined')
 API = HOST + '/api/bog-b/offers-hub/get-offers'
 PAGE_SIZE = 20
 MAX_ITEMS = 2500
@@ -405,7 +406,7 @@ async def catalogue_union(client, profiles, report):
                 response = await within_source_budget(client, lambda: client.json(
                     url, method='POST', data={}, content_type='application/json', language='en'))
                 items, expected = page_items(response, page_number, expected, seen,
-                                             allow_empty=profile != 'solo')
+                                             allow_empty=profile not in ('solo', 'solo_cards_combined'))
             except Exception as exc:
                 append_error(report, exc, 'catalog', 'page:' + str(page_number),
                              url, page_number, profile)
@@ -458,7 +459,7 @@ async def catalogue_union(client, profiles, report):
 
 
 async def collect(client, cfg, report, now, limit):
-    if cfg.get('id') != SOURCE or cfg.get('url') not in (ROOT, FILTERED_ROOT):
+    if cfg.get('id') != SOURCE or cfg.get('url') not in (ROOT, FILTERED_ROOT, COMBINED_ROOT):
         raise ParseError('solo_config_identity')
     if type(limit) is not int or not 1 <= limit <= MAX_ITEMS:
         raise ParseError('solo_detail_limit_invalid')

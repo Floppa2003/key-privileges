@@ -10,6 +10,8 @@ HOST = 'https://bankofgeorgia.ge'
 API = HOST + '/api/bog-b/offers-hub/get-offers'
 PAGE_SIZE = 20
 PROFILE_FILTERS = {
+    'solo_cards_combined': {'soloCampaign': 'true', 'productId': '3;10;8;9'},
+    # Saved v3 evidence binds these exact historical names and filters.
     'solo': {'productId': '3'},
     'visa_travel': {
         'productId': '3;13', 'categoryId': '12',
@@ -75,6 +77,8 @@ def catalog_post_allowed(url, data):
 
 def validate_profile_item(data, profile):
     filters = profile_filters(profile)
+    if filters.get('soloCampaign') == 'true' and data.get('soloCampaign') is not True:
+        raise ParseError('solo_campaign_filter_drift', selector='soloCampaign')
     allowed = {PRODUCT_CODES[value] for value in filters['productId'].split(';')}
     codes = data.get('productCodes')
     if not isinstance(codes, str) or not allowed.intersection(codes.split(';')):

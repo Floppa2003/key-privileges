@@ -56,38 +56,42 @@ Mir visits the anonymous catalogue in a normal browser, follows its visible pagi
 
 ### SOLO Club
 
-`solo_public_offers` reads the bank's anonymous offers API through six reviewed
-query profiles, retaining complete owned conditions, stable campaign IDs, dates,
-card/product restrictions, city scope and linked terms:
+`solo_public_offers` reads the bank's anonymous offers API through one active
+profile, `solo_cards_combined`, corresponding to the
+[combined catalogue](https://bankofgeorgia.ge/en/offers-hub/catalog?soloCampaign=true&productId=3%3B10%3B8%3B9).
+Its native filters are `soloCampaign=true` and `productId=3;10;8;9`, without
+category or brand restrictions. It retains complete owned conditions, stable
+campaign IDs, dates, card/product restrictions, city scope and linked terms.
 
-| Profile | Native filters |
-| --- | --- |
-| `solo` | `productId=3` |
-| `visa_travel` | `productId=3;13`, `categoryId=12`, reviewed Visa brand list |
-| `mastercard_travel` | `productId=3;10`, `categoryId=12`, reviewed Mastercard brand list |
-| `visa_platinum_shopping` | `productId=8`, `categoryId=109` |
-| `mastercard_shopping` | `productId=10`, `categoryId=109` |
-| `visa_signature_shopping` | `productId=9`, `categoryId=109` |
+The `soloCampaign=true` flag is an effective source filter, not presentation:
+it excludes campaigns not marked for SOLO even if they match a selected card
+product. Future card-only campaigns with `soloCampaign=false` are therefore
+outside this source's scope. Catalogue membership still does not waive the
+card, package, spending or other restrictions in an offer's own conditions.
 
-The two travel profiles preserve the exact brand lists from the reviewed card
-deep links in `solo_catalog_profiles.py`; this scope does not include every
-generic Visa or Mastercard bank offer. The current catalogue client ignores the
-legacy `productCode` and `categories` query keys. The verified replacements for
-the Visa shopping links are [Platinum](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=8&categoryId=109)
-and [Signature](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=9&categoryId=109).
-The `/catalog/solo` theme and `segment=SOLO` parameter alone also do not restrict
-the catalogue to SOLO cards.
+In the fixtures checked on 2026-12-12 (Moscow time), all 109 IDs from the former six-profile union are
+present in the combined catalogue, with no added or missing IDs; owned fields
+also match the fresh SOLO capture. This is a verified snapshot comparison,
+not a fixed expected count or a guarantee of future equivalence. A separate
+complete six-page read without `soloCampaign=true` returned 110 IDs: the same
+109 with unchanged owned fields, plus M Clinic Georgia (`campaign:16545`).
+That additional campaign is marked `soloCampaign=false` and its own conditions
+require a Wealth Management card; matching `MASTERCARD_WORLD_ELITE` alone does
+not establish eligibility for a SOLO Club card. The former
+`solo`, `visa_travel`, `mastercard_travel`, `visa_platinum_shopping`,
+`mastercard_shopping` and `visa_signature_shopping` profiles remain supported
+for historical evidence replay only; scheduled collection uses the combined
+profile. Their mappings are retained in `solo_catalog_profiles.py`.
 
-Coverage records each profile's pages, inventory and campaign memberships.
-Shared campaign IDs publish once. In the 2026-12-11 fixtures, the union contains
-109 IDs: each travel profile returns six existing SOLO IDs (12 overlaps), and
-the three shopping profiles return zero. These are observed fixture counts,
-not fixed expectations for future captures. A successful card-profile response
-with zero totals and an empty offer list is a complete empty inventory; an HTTP
-or parse failure is not. Conflicting owned conditions for a shared ID block that
-record and mark coverage incomplete. Profile failures remain visible in partial
-coverage. Other validated rows can refresh; missing or blocked rows retain their
-last complete published conditions and observation times.
+Coverage records the requested filters, pages and campaign inventory, while
+stable campaign IDs prevent duplicate publication. Failed or inconsistent pages
+remain visible as partial coverage. Other validated rows can refresh; missing
+or blocked rows retain their last complete published conditions and observation
+times. An HTTP or parse failure is never interpreted as an empty catalogue.
+
+The current catalogue client ignores legacy `productCode` and `categories`
+query keys. The `/catalog/solo` theme and `segment=SOLO` parameter alone also
+do not restrict the catalogue to SOLO cards.
 
 A missing English description may use the same campaign's verified Georgian
 detail, keeping its language and paired evidence.
@@ -102,6 +106,8 @@ Fast Track and Visa Concierge, plus their required linked legal PDFs and the
 issuer's DragonPass FAQ. The seven card-specific Visa rules supplement the
 eleven CMS rules; the two Mastercard airport offers retain their existing
 campaign IDs and require their own current issuer FAQ PDFs.
+The catalogue consolidation leaves these 18 CMS/Visa rule records and their
+separate detailed-terms collection unchanged.
 
 Limits come from owned FAQ answers, card blocks and numbered PDF clauses.
 The current bank offer, Visa page and linked PDF remain separately attributed
