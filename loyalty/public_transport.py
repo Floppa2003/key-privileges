@@ -9,7 +9,7 @@ from urllib.parse import parse_qsl, urljoin, urlsplit
 from bs4 import BeautifulSoup
 from model import clean_url
 from normalized import BLOCKED
-from source_diagnostics import ReadError, ParseError
+from source_diagnostics import ReadError, ParseError, mark_read_failure
 from playwright.async_api import Error as BrowserError, TimeoutError as BrowserTimeout
 
 
@@ -230,6 +230,7 @@ class PublicSource:
                 res=await self.context.request.fetch(url,timeout=20000,**kwargs)
             except Exception as exc:
                 if not retryable_read_error(exc) or attempt == 2:
+                    mark_read_failure(exc, 'public_request')
                     raise
                 await asyncio.sleep(max(self.request_interval, 2 ** attempt))
                 continue
@@ -255,7 +256,12 @@ class PublicSource:
             else:
                 res=await self.fetch_read(url,method='GET')
                 if not allowed_request(res.url,self.host):raise RuntimeError('unexpected_redirect')
-                body=await res.text();check_response(res.status,body)
+                try:
+                    body=await res.text()
+                except Exception as exc:
+                    mark_read_failure(exc, 'response_body', status=res.status)
+                    raise
+                check_response(res.status,body)
             if len(body.encode())>6000000:raise RuntimeError('source_response_too_large')
             return body
 
@@ -302,7 +308,12 @@ class PublicSource:
                 headers['Accept-Language'] = language
             res=await self.fetch_read(url,method=method,data=data,headers=headers)
             if not allowed_request(res.url,self.host):raise RuntimeError('unexpected_redirect')
-            body=await res.text();check_response(res.status,body)
+            try:
+                body=await res.text()
+            except Exception as exc:
+                mark_read_failure(exc, 'response_body', status=res.status)
+                raise
+            check_response(res.status,body)
             if len(body.encode())>6000000:raise RuntimeError('source_response_too_large')
             try:
                 return json.loads(body)

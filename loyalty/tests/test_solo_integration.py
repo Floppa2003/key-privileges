@@ -25,7 +25,7 @@ BEFORE = '2026-12-10T16:30:00+00:00'
 PROGRAM = 'SOLO Club — Bank of Georgia'
 SOURCES = {
     'solo_public_offers': ('solo_catalog', 'bankofgeorgia.ge',
-                          'https://bankofgeorgia.ge/en/offers-hub/catalog/solo?productId=3'),
+                          'https://bankofgeorgia.ge/en/offers-hub/catalog?productId=3%3B10%3B8%3B9'),
     'solo_public_rules': ('solo_rules', 'www.solo.ge',
                          'https://www.solo.ge/en/solo/become-solo'),
 }
@@ -85,6 +85,8 @@ class SoloRegistrationTests(unittest.TestCase):
                 cfg = registered[source]
                 self.assertEqual(cfg['mode'], source)
                 self.assertEqual(cfg['url'], url)
+                if source == 'solo_public_offers':
+                    self.assertEqual(cfg['catalogue_profiles'], ['solo_card_products'])
                 self.assertEqual(collector.source_budget(cfg), 420)
                 self.assertIn(cfg, selected)
                 self.assertEqual(normalized.HOSTS[source],

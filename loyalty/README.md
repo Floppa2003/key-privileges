@@ -56,38 +56,49 @@ Mir visits the anonymous catalogue in a normal browser, follows its visible pagi
 
 ### SOLO Club
 
-`solo_public_offers` reads the bank's anonymous offers API through six reviewed
-query profiles, retaining complete owned conditions, stable campaign IDs, dates,
-card/product restrictions, city scope and linked terms:
+`solo_public_offers` reads the bank's anonymous offers API through one active
+profile, `solo_card_products`, corresponding to the
+[card-product catalogue](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=3%3B10%3B8%3B9).
+Its native filter is `productId=3;10;8;9`, with no `soloCampaign`, category or
+brand restriction. It retains complete owned conditions, stable
+campaign IDs, dates, card/product restrictions, city scope and linked terms.
 
-| Profile | Native filters |
-| --- | --- |
-| `solo` | `productId=3` |
-| `visa_travel` | `productId=3;13`, `categoryId=12`, reviewed Visa brand list |
-| `mastercard_travel` | `productId=3;10`, `categoryId=12`, reviewed Mastercard brand list |
-| `visa_platinum_shopping` | `productId=8`, `categoryId=109` |
-| `mastercard_shopping` | `productId=10`, `categoryId=109` |
-| `visa_signature_shopping` | `productId=9`, `categoryId=109` |
+The selected products cover SOLO, Mastercard World Elite, Visa Platinum and
+Visa Signature. Campaigns marked `soloCampaign=false` are included when they
+match this product selection. Their own card, package, spending and activation
+conditions remain binding. The single catalogue walk preserves differences
+between cards' benefits and limits; catalogue membership does not establish
+personal eligibility.
 
-The two travel profiles preserve the exact brand lists from the reviewed card
-deep links in `solo_catalog_profiles.py`; this scope does not include every
-generic Visa or Mastercard bank offer. The current catalogue client ignores the
-legacy `productCode` and `categories` query keys. The verified replacements for
-the Visa shopping links are [Platinum](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=8&categoryId=109)
-and [Signature](https://bankofgeorgia.ge/en/offers-hub/catalog?productId=9&categoryId=109).
-The `/catalog/solo` theme and `segment=SOLO` parameter alone also do not restrict
-the catalogue to SOLO cards.
+In the fixtures checked on 2026-12-12 (Moscow time), the complete six-page walk
+returns 110 unique IDs: all 109 IDs from the former six-profile union, with
+unchanged owned fields, plus M Clinic Georgia (`campaign:16545`). With the four
+reviewed exclusions retained, this capture produces 106 accepted offers and
+the separate 18 rule records, for 124 records in total. These are observed
+snapshot counts, not fixed expectations for future captures.
 
-Coverage records each profile's pages, inventory and campaign memberships.
-Shared campaign IDs publish once. In the 2026-12-11 fixtures, the union contains
-109 IDs: each travel profile returns six existing SOLO IDs (12 overlaps), and
-the three shopping profiles return zero. These are observed fixture counts,
-not fixed expectations for future captures. A successful card-profile response
-with zero totals and an empty offer list is a complete empty inventory; an HTTP
-or parse failure is not. Conflicting owned conditions for a shared ID block that
-record and mark coverage incomplete. Profile failures remain visible in partial
-coverage. Other validated rows can refresh; missing or blocked rows retain their
-last complete published conditions and observation times.
+M Clinic Georgia is marked `soloCampaign=false`; its text requires payment
+with a Wealth Management card. Its literal `Until May 31` wording also
+conflicts with the catalogue end date of `31.12.2026`. Both date statements
+and the Wealth restriction are retained for review; a matching Mastercard
+product does not confirm that a SOLO Club customer can use this offer.
+
+The comparison profile `solo_cards_combined` retains `soloCampaign=true` for
+historical and comparative evidence replay. It and the former
+`solo`, `visa_travel`, `mastercard_travel`, `visa_platinum_shopping`,
+`mastercard_shopping` and `visa_signature_shopping` profiles remain supported
+for replay only; scheduled collection uses only `solo_card_products`.
+Their mappings are retained in `solo_catalog_profiles.py`.
+
+Coverage records the requested filters, pages and campaign inventory, while
+stable campaign IDs prevent duplicate publication. Failed or inconsistent pages
+remain visible as partial coverage. Other validated rows can refresh; missing
+or blocked rows retain their last complete published conditions and observation
+times. An HTTP or parse failure is never interpreted as an empty catalogue.
+
+The current catalogue client ignores legacy `productCode` and `categories`
+query keys. The `/catalog/solo` theme and `segment=SOLO` parameter alone also
+do not restrict the catalogue to SOLO cards.
 
 A missing English description may use the same campaign's verified Georgian
 detail, keeping its language and paired evidence.
@@ -102,6 +113,8 @@ Fast Track and Visa Concierge, plus their required linked legal PDFs and the
 issuer's DragonPass FAQ. The seven card-specific Visa rules supplement the
 eleven CMS rules; the two Mastercard airport offers retain their existing
 campaign IDs and require their own current issuer FAQ PDFs.
+The catalogue consolidation leaves these 18 CMS/Visa rule records and their
+separate detailed-terms collection unchanged.
 
 Limits come from owned FAQ answers, card blocks and numbered PDF clauses.
 The current bank offer, Visa page and linked PDF remain separately attributed
@@ -129,7 +142,11 @@ fails. A required PDF failure skips the affected semantic record, preserving
 its last complete conditions and observation time instead of publishing a
 fresh API-only replacement. Diagnostic events include the failing phase,
 request path, native identity and checked selector or HTTP status when known;
-the reader uses the existing seven-day observation freshness rule. Future
+public HTTP failures also identify the request/body stage. A bounded exception
+chain records types and frame locations without exception messages, source
+lines or local variables. Unclassified library failures remain `unknown`;
+a secondary Visa-service context-close error cannot hide the original read
+failure. The reader uses the existing seven-day observation freshness rule. Future
 campaigns stay excluded until their start date. Stable IDs make repeats updates.
 
 ```sh
