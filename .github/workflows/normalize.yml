@@ -46,7 +46,7 @@ jobs:
     needs: test
     if: github.ref == 'refs/heads/main' && vars.LOYALTY_SHEETS_SYNC == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
@@ -66,7 +66,8 @@ jobs:
           service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/spreadsheets
-          access_token_lifetime: 600s
+          # Cover the publication job, including final independent readback.
+          access_token_lifetime: 900s
           create_credentials_file: false
           export_environment_variables: false
       - name: Normalize stored inputs privately and verify derived views

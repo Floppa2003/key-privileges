@@ -12,6 +12,34 @@ from model import cell, make_record, is_offer, plan_rows, verify_rows
 
 MAX_BATCH_BYTES = 1_800_000
 WORKBOOK_CELL_LIMIT = 10_000_000
+PUBLICATION_PHASES = frozenset({
+    'source_read', 'preflight', 'write', 'source_recheck',
+    'mark_verified', 'final_readback', 'manifest_recovery',
+    'mark_publishing', 'write_records', 'write_benefits', 'write_conditions', 'write_codes',
+})
+
+
+class SheetsNetworkError(RuntimeError):
+    """Keep a public diagnostic descriptor, never the request or exception text."""
+    def __init__(self, method, suffix, cause, phase=None):
+        super().__init__('Google Sheets network failure; commit state must be checked before retry')
+        self.method = method.upper() if method.upper() in {'GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'} else 'OTHER'
+        self.endpoint = ('metadata' if suffix == '' else 'values' if suffix.startswith('/values/')
+                         else 'batch_update' if suffix == ':batchUpdate' else 'other')
+        name = type(cause).__name__
+        self.exception_type = name if getattr(requests.exceptions, name, None) is type(cause) else 'RequestException'
+        self.retryable = (isinstance(cause, (requests.Timeout, requests.ConnectionError,
+                                           requests.exceptions.ChunkedEncodingError))
+                          and not isinstance(cause, requests.exceptions.SSLError))
+        self.attempts = 1
+        self.phase = phase if isinstance(phase, str) and phase in PUBLICATION_PHASES else None
+
+    def public_details(self):
+        details = {'sheets_method': self.method, 'sheets_endpoint': self.endpoint,
+                   'sheets_exception_type': self.exception_type, 'sheets_attempts': self.attempts}
+        if self.phase is not None:
+            details['publication_phase'] = self.phase
+        return details
 
 
 def post_batches(client, operations):
@@ -44,6 +72,12 @@ def paced_request(client, send, clock):
         if wait>0:clock.sleep(wait)
         client._next_request_at=clock.monotonic()+1.1
         try:return send()
+        except SheetsNetworkError as exc:
+            exc.attempts=attempt+1
+            # One replay of the exact read is safe; an ambiguous write is not.
+            # Share the outer budget so quota and network retries cannot multiply.
+            if exc.method!='GET' or not exc.retryable or attempt!=0:raise
+            print(json.dumps({'mode':'sheets_read_retry',**exc.public_details()},sort_keys=True),flush=True)
         except RuntimeError as exc:
             if str(exc)!='Google Sheets HTTP 429' or attempt==2:raise
             clock.sleep(30*(attempt+1))
@@ -104,11 +138,14 @@ class Sheets:
         self.session = requests.Session()
         self.session.headers['Authorization'] = 'Bearer ' + token
 
+    def request_timeout(self, method, suffix):
+        return 45
+
     def request(self, method: str, suffix: str = '', **kwargs) -> dict:
         try:
-            r = self.session.request(method, self.root + suffix, timeout=45, **kwargs)
-        except requests.RequestException:
-            raise RuntimeError('Google Sheets network failure; commit state must be checked before retry') from None
+            r = self.session.request(method, self.root + suffix, timeout=self.request_timeout(method,suffix), **kwargs)
+        except requests.RequestException as exc:
+            raise SheetsNetworkError(method,suffix,exc,getattr(self,'publication_phase',None)) from None
         if r.status_code >= 400:
             # Do not put bearer tokens, private sheet URLs or API response bodies in public CI logs.
             raise RuntimeError(f'Google Sheets HTTP {r.status_code}')
