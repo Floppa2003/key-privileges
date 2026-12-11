@@ -14,6 +14,8 @@ from normalized import number
 from public_reward_projection import make_record, plain
 from read_budget import stops_catalog, within_source_budget
 from source_diagnostics import ParseError, error_record
+from solo_catalog_profiles import (catalogue_url, page_url as profile_page_url,
+                                   profile_filters, selected_profiles, validate_profile_item)
 
 SOURCE = 'solo_public_offers'
 PROGRAM = 'SOLO Club — Bank of Georgia'
@@ -37,9 +39,8 @@ def digest(value):
     return sha(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')))
 
 
-def page_url(page):
-    return API + '?' + urlencode({'productId': 3, 'pageInfo': 'true',
-                                  'pageNumber': page, 'pageSize': PAGE_SIZE})
+def page_url(page, profile='solo'):
+    return profile_page_url(profile, page)
 
 
 def tokens(value):
@@ -63,7 +64,7 @@ def source_date(value):
     return datetime.fromtimestamp(value / 1000, timezone.utc).date().isoformat()
 
 
-def validate_item(data, language='en'):
+def validate_item(data, language='en', profile='solo'):
     if not isinstance(data, dict) or set(data) != set(OWNED_FIELDS):
         raise ParseError('solo_owned_fields_shape')
     if type(data['campaignId']) is not int or not 1 <= data['campaignId'] <= 2147483647:
@@ -79,8 +80,7 @@ def validate_item(data, language='en'):
         if (not isinstance(value, str) or not re.fullmatch(r'[A-Z0-9_]+(?:;[A-Z0-9_]+)*', value)
                 or len(tokens(value)) != len(set(tokens(value)))):
             raise ParseError('solo_audience_fields_invalid', selector=field)
-    if 'SOLO' not in tokens(data['productCodes']):
-        raise ParseError('solo_product_filter_drift', selector='productCodes')
+    validate_profile_item(data, profile)
     if type(data['soloCampaign']) is not bool or type(data['activatingCampaign']) is not bool:
         raise ParseError('solo_campaign_flags_invalid')
     if data['benefitName'] not in ('DISCOUNT', 'CASHBACK', 'OTHER'):
@@ -102,11 +102,14 @@ def validate_item(data, language='en'):
 
 def validate_evidence(evidence):
     if (not isinstance(evidence, dict) or type(evidence.get('projection_version')) is not int
-            or evidence['projection_version'] not in (1, 2) or evidence.get('source_language') != 'en'):
+            or evidence['projection_version'] not in (1, 2, 3) or evidence.get('source_language') != 'en'):
         raise ParseError('solo_evidence_version')
+    version = evidence['projection_version']
+    profile = evidence.get('catalogue_profile') if version == 3 else 'solo'
+    profile_filters(profile)
     data = evidence.get('data')
-    validate_item(data)
-    if evidence['projection_version'] == 2:
+    validate_item(data, profile=profile)
+    if version == 2 or version == 3 and data['campaignId'] in (14806, 14810):
         from solo_mastercard_rules import CAMPAIGNS, source_fields as pdf_fields
         if data['campaignId'] not in CAMPAIGNS or not isinstance(evidence.get('mastercard_pdf'), dict):
             raise ParseError('solo_linked_pdf_version_scope')
@@ -120,7 +123,8 @@ def validate_evidence(evidence):
             or evidence.get('offer_sha256') != digest(data)):
         raise ParseError('solo_offer_evidence_identity')
     page = evidence.get('page')
-    if not isinstance(page, dict):
+    if (not isinstance(page, dict)
+            or version == 3 and page.get('profile') != profile):
         raise ParseError('solo_page_evidence_identity')
     number, size, total, count, pages = (page.get(key) for key in
         ('page_number', 'page_size', 'total_items', 'item_count', 'total_pages'))
@@ -128,7 +132,7 @@ def validate_evidence(evidence):
             or not 1 <= total <= MAX_ITEMS or size != PAGE_SIZE
             or pages != math.ceil(total / size) or not 0 <= number < pages
             or count != min(size, total - number * size)
-            or page.get('url') != page_url(number) or evidence.get('page_sha256') != digest(page)):
+            or page.get('url') != page_url(number, profile) or evidence.get('page_sha256') != digest(page)):
         raise ParseError('solo_page_evidence_identity')
     members = page.get('offers')
     if (not isinstance(members, list) or len(members) != count
@@ -146,7 +150,7 @@ def validate_evidence(evidence):
                 or plain(data['longDesc'] or '')):
             raise ParseError('solo_fallback_identity_mismatch')
         original = fallback.get('data')
-        validate_item(original, 'ka')
+        validate_item(original, 'ka', profile=profile)
         binding = ('campaignId', 'startDate', 'endDate', 'sourceChannel', 'soloCampaign',
                    'activatingCampaign', 'activationPeriodInDays', 'categoryId', 'brandIds',
                    'productCodes', 'benefitName', 'benefitValue')
@@ -179,22 +183,37 @@ def owned_rate_claims(body, kind):
     return claims
 
 
-def until_date_conflict(body, end, period):
-    """Only a leading explicit Until date is compared, without guessing a year."""
+def until_date_conflict(body, end, period, *, include_embedded=False):
+    """Compare offer-owned expiry claims; retain legacy projections unchanged."""
     months = {name.lower(): index for index, name in enumerate(
         ('January', 'February', 'March', 'April', 'May', 'June',
          'July', 'August', 'September', 'October', 'November', 'December'), 1)}
     names = '|'.join(months)
-    match = re.match(rf'Until\s+(?:(?P<m1>{names})\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?'
-                     rf'|(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{names}))'
-                     r'(?:,?\s+(?P<year>\d{4}))?\b', body, re.I)
-    if not match:
-        return []
-    month = months[(match['m1'] or match['m2']).lower()]
-    day = int(match['d1'] or match['d2'])
-    if ((month, day) != (int(end[5:7]), int(end[8:10]))
-            or match['year'] and match['year'] != end[:4]):
-        return [match[0], period]
+    date_pattern = (rf'(?:(?P<m1>{names})\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?'
+                    rf'|(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{names}))'
+                    r'(?:,?\s+(?P<year>\d{4}))?\b')
+    leading = re.match(r'Until\s+' + date_pattern, body, re.I)
+    matches = [leading] if leading else []
+    if include_embedded:
+        # A booking/travel subperiod or an arbitrary date is not the offer's
+        # expiry. Require an affirmative offer/promotion subject at a sentence
+        # or paragraph boundary, keeping the actual source phrase as evidence.
+        owner = (r'(?:^|(?<=[.!?])\s+)(?:(?:the|this)\s+)?(?:offer|promotion)\s+'
+                 r'(?:is\s+valid\s+until|ends(?:\s+on)?)\s+')
+        matches.extend(re.finditer(owner + date_pattern, body, re.I | re.M))
+    for match in matches:
+        month = months[(match['m1'] or match['m2']).lower()]
+        day = int(match['d1'] or match['d2'])
+        if match is not leading:
+            try:
+                # Leap year is only a calendar-shape check when no year was
+                # stated; it is never attached to the claim or compared.
+                datetime(int(match['year']) if match['year'] else 2000, month, day)
+            except ValueError:
+                continue
+        if ((month, day) != (int(end[5:7]), int(end[8:10]))
+                or match['year'] and match['year'] != end[:4]):
+            return [match[0].strip(), period]
     return []
 
 
@@ -295,16 +314,19 @@ def source_fields(evidence):
         conditions += '\nПолные условия опубликованы на грузинском языке: ' + evidence['url']
     if unspecified_special_rate:
         conditions += '\nРазмер специального тарифа в полных условиях не указан.'
-    date_conflicts = until_date_conflict(body, source_date(data['endDate']), data['generatedCampaignDesc'])
+    date_conflicts = until_date_conflict(body, source_date(data['endDate']), data['generatedCampaignDesc'],
+                                       include_embedded=evidence['projection_version'] >= 3)
     if date_conflicts:
         warnings.append('source_date_conflict')
         conditions += '\nСрок требует уточнения: в условиях — ' + date_conflicts[0] + '; в каталоге — ' + date_conflicts[1]
     action = '\n'.join(line for line in body.splitlines() if re.search(
         r'\b(pay|payment|register|book|activate|download|present|purchase|SOLO|cardholders)\b', line, re.I))
+    catalogue_filter = (urlencode(profile_filters(evidence['catalogue_profile']))
+                        if evidence['projection_version'] == 3 else 'productId=3')
     scope = {'source_product_codes': tokens(data['productCodes']),
              'source_segment_types': tokens(data.get('segmentTypes')),
              'source_benefit_type': data['benefitName'],
-             'solo_catalogue_filter': 'productId=3',
+             'solo_catalogue_filter': catalogue_filter,
              'personal_card_eligibility_verified': False,
              'published_eligibility_clauses': [line for line in body.splitlines()
                  if re.search(r'\b(SOLO|Visa|Mastercard|Club|cardholders)\b', line, re.I)]}
@@ -312,13 +334,13 @@ def source_fields(evidence):
                 title=compact(data['title']), benefit=benefit, conditions=conditions,
                 activation=action, url=evidence['url'], category=compact(data['categoryDesc']),
                 valid_from=source_date(data['startDate']), valid_until=source_date(data['endDate']),
-                locator='offers-hub/get-offers; productId=3; campaignId=' + str(data['campaignId']) + '; longDesc',
+                locator='offers-hub/get-offers; ' + catalogue_filter + '; campaignId=' + str(data['campaignId']) + '; longDesc',
                 terms=terms, scope=scope,
                 date_conflict_evidence=date_conflicts, document_details={},
                 warnings=['source_product_is_not_personal_card_entitlement',
                           'source_language_en_preserved', 'linked_terms_not_fetched'] +
                          (['source_conditions_language_ka_fallback'] if evidence.get('terms_fallback') else []) + warnings)
-    if evidence['projection_version'] == 2:
+    if evidence['projection_version'] >= 2 and 'mastercard_pdf' in evidence:
         from solo_mastercard_rules import source_fields as pdf_fields
         attachment = pdf_fields(data, evidence['mastercard_pdf'])
         result['conditions'] += '\n\n' + attachment['conditions']
@@ -331,7 +353,7 @@ def source_fields(evidence):
     return result
 
 
-def page_items(response, page_number, expected, seen):
+def page_items(response, page_number, expected, seen, *, allow_empty=False):
     if not isinstance(response, dict) or type(response.get('code')) is not int:
         raise ParseError('solo_api_response_shape', selector='code/result')
     if response['code'] != 0:
@@ -341,10 +363,15 @@ def page_items(response, page_number, expected, seen):
         raise ParseError('solo_api_response_shape', selector='result.offers')
     total, pages, count = (result.get(key) for key in
         ('totalItemCount', 'totalPageCount', 'currentItemCount'))
-    if any(type(value) is not int for value in (total, pages, count)) or not 1 <= total <= MAX_ITEMS:
+    if any(type(value) is not int for value in (total, pages, count)) or not 0 <= total <= MAX_ITEMS:
         raise ParseError('solo_catalogue_count_invalid')
     if expected is not None and (total, pages) != expected:
         raise ParseError('solo_pagination_changed')
+    if total == 0:
+        if (not allow_empty or page_number != 0 or pages != 0 or count != 0
+                or result['offers'] or response.get('error') is not None):
+            raise ParseError('solo_catalogue_count_invalid')
+        return [], (0, 0)
     if (pages != math.ceil(total / PAGE_SIZE) or not 0 <= page_number < pages
             or count != len(result['offers']) or count != min(PAGE_SIZE, total - page_number * PAGE_SIZE)):
         raise ParseError('solo_page_count_mismatch')
@@ -358,9 +385,76 @@ def page_items(response, page_number, expected, seen):
     return items, (total, pages)
 
 
-def append_error(report, exc, phase, native, url, page_number):
+def append_error(report, exc, phase, native, url, page_number, profile=None):
     report['errors'].append({**error_record(exc, phase, url), 'native': native,
-                             'page_number': page_number, 'request_url': url})
+                             'page_number': page_number, 'request_url': url,
+                             **({'catalogue_profile': profile} if profile is not None else {})})
+
+
+async def catalogue_union(client, profiles, report):
+    """Account for every required query before publishing any overlapping ID."""
+    offers, memberships, inventory, blocked = {}, {}, set(), set()
+    pages, coverage = [], []
+    union_limit = False
+    for profile in profiles:
+        expected, seen, page_number = None, set(), 0
+        initial_errors = len(report['errors'])
+        while not union_limit:
+            url = page_url(page_number, profile)
+            try:
+                response = await within_source_budget(client, lambda: client.json(
+                    url, method='POST', data={}, content_type='application/json', language='en'))
+                items, expected = page_items(response, page_number, expected, seen,
+                                             allow_empty=profile != 'solo')
+            except Exception as exc:
+                append_error(report, exc, 'catalog', 'page:' + str(page_number),
+                             url, page_number, profile)
+                break
+            seen.update(item['campaignId'] for item in items)
+            page = {'profile': profile, 'url': url, 'page_number': page_number,
+                    'page_size': PAGE_SIZE, 'total_items': expected[0],
+                    'total_pages': expected[1], 'item_count': len(items),
+                    'offers': [{'campaign_id': item['campaignId'], 'sha256': digest(item)}
+                               for item in items]}
+            page_hash = digest(page)
+            pages.append({'profile': profile, 'page_number': page_number, 'url': url,
+                          'page_sha256': page_hash, 'response_json_sha256': digest(response),
+                          'count': len(items)})
+            for item in items:
+                native = 'campaign:' + str(item['campaignId'])
+                if native not in inventory and len(inventory) >= MAX_ITEMS:
+                    append_error(report, ParseError('solo_catalogue_union_limit'), 'catalog',
+                                 native, url, page_number, profile)
+                    union_limit = True
+                    break
+                inventory.add(native)
+                memberships.setdefault(native, []).append(profile)
+                try:
+                    validate_item(item, profile=profile)
+                    if native in offers and offers[native]['data'] != item:
+                        raise ParseError('solo_cross_catalogue_terms_conflict')
+                    offers.setdefault(native, {
+                        'projection_version': 3, 'source_language': 'en',
+                        'catalogue_profile': profile, 'native': native,
+                        'url': HOST + '/en/offers-hub/details/' + str(item['campaignId']),
+                        'data': item, 'offer_sha256': digest(item),
+                        'page': page, 'page_sha256': page_hash,
+                    })
+                except Exception as exc:
+                    blocked.add(native)
+                    append_error(report, exc, 'catalog_item', native, url, page_number, profile)
+            page_number += 1
+            if union_limit or page_number >= expected[1]:
+                break
+        coverage.append({
+            'profile': profile, 'filters': profile_filters(profile),
+            'catalogue_url': catalogue_url(profile),
+            'expected_total': expected[0] if expected else None,
+            'observed_count': len(seen), 'ids': sorted('campaign:' + str(value) for value in seen),
+            'complete': (expected is not None and len(seen) == expected[0]
+                         and len(report['errors']) == initial_errors),
+        })
+    return offers, sorted(inventory), blocked, pages, coverage, memberships
 
 
 async def collect(client, cfg, report, now, limit):
@@ -368,93 +462,64 @@ async def collect(client, cfg, report, now, limit):
         raise ParseError('solo_config_identity')
     if type(limit) is not int or not 1 <= limit <= MAX_ITEMS:
         raise ParseError('solo_detail_limit_invalid')
-    rows = []
-    excluded = {}
-    inventory = []
-    pages = []
-    fallback_reads = []
-    pdf_reads = []
-    page_number = 0
-    expected = None
-    seen = set()
+    profiles = selected_profiles(cfg)
+    offers, inventory, blocked, pages, profile_coverage, memberships = await catalogue_union(
+        client, profiles, report)
+    rows, excluded, fallback_reads, pdf_reads = [], {}, [], []
     processed = 0
-    stopped = False
-    while True:
-        url = page_url(page_number)
+    for native, evidence in offers.items():
+        if native in blocked:
+            continue
+        profile = evidence['catalogue_profile']
+        page_number = evidence['page']['page_number']
+        active_request_url = evidence['page']['url']
+        if processed >= limit:
+            append_error(report, ParseError('solo_detail_limit_reached'), 'catalog', native,
+                         active_request_url, page_number, profile)
+            break
+        processed += 1
+        item = evidence['data']
+        phase = 'detail'
         try:
-            response = await within_source_budget(client, lambda: client.json(
-                url, method='POST', data={}, content_type='application/json', language='en'))
-            items, expected = page_items(response, page_number, expected, seen)
+            check_period(source_date(item['startDate']), source_date(item['endDate']), now)
+            if not plain(item.get('longDesc') or ''):
+                detail_url = HOST + '/api/bog-b/offers-hub/get-offer-details?id=' + str(item['campaignId'])
+                active_request_url = detail_url
+                detail = await within_source_budget(client, lambda: client.json(detail_url, language='ka'))
+                fallback_reads.append({'native': native, 'url': detail_url, 'source_language': 'ka',
+                                       'response_json_sha256': digest(detail)})
+                if (not isinstance(detail, dict) or not isinstance(detail.get('data'), dict)
+                        or not isinstance(detail['data'].get('offerDetails'), dict)):
+                    raise ParseError('solo_detail_response_shape', selector='data.offerDetails')
+                original = detail['data']['offerDetails']
+                if not plain(original.get('longDesc') or ''):
+                    raise ParseError('solo_full_conditions_missing', selector='data.offerDetails.longDesc')
+                original = owned_item(original)
+                evidence['terms_fallback'] = {'url': detail_url, 'source_language': 'ka',
+                                              'data': original, 'offer_sha256': digest(original)}
+                evidence['url'] = HOST + '/ka/offers-hub/details/' + str(item['campaignId'])
+            from solo_mastercard_rules import CAMPAIGNS, collect as collect_pdf, document_link
+            if item['campaignId'] in CAMPAIGNS:
+                phase = 'linked_pdf'
+                active_request_url = document_link(item)['url']
+                attachment = await collect_pdf(client, item)
+                evidence['mastercard_pdf'] = attachment
+                pdf_reads.append({'native': native, 'url': attachment['url'],
+                                  'final_url': attachment['final_url'],
+                                  'document_sha256': attachment['document_sha256'],
+                                  'pages': len(attachment['pages'])})
+            rows.append(make_record(SOURCE, evidence, now))
+        except ExcludedOffer as exc:
+            excluded[native] = str(exc)
         except Exception as exc:
-            append_error(report, exc, 'catalog', 'page:' + str(page_number), url, page_number)
-            break
-        seen.update(item['campaignId'] for item in items)
-        inventory.extend('campaign:' + str(item['campaignId']) for item in items)
-        page = {'url': url, 'page_number': page_number, 'page_size': PAGE_SIZE,
-                'total_items': expected[0], 'total_pages': expected[1],
-                'item_count': len(items),
-                'offers': [{'campaign_id': item['campaignId'], 'sha256': digest(item)} for item in items]}
-        page_hash = digest(page)
-        pages.append({'page_number': page_number, 'url': url, 'page_sha256': page_hash,
-                      'response_json_sha256': digest(response), 'count': len(items)})
-        for item in items:
-            native = 'campaign:' + str(item['campaignId'])
-            if processed >= limit:
-                append_error(report, ParseError('solo_detail_limit_reached'), 'catalog', native, url, page_number)
-                stopped = True
+            append_error(report, exc, phase, native, getattr(exc, 'source_url', active_request_url),
+                         page_number, profile)
+            if stops_catalog(exc):
                 break
-            processed += 1
-            evidence = {'projection_version': 1, 'source_language': 'en',
-                        'native': native, 'url': HOST + '/en/offers-hub/details/' + str(item['campaignId']),
-                        'data': item, 'offer_sha256': digest(item), 'page': page,
-                        'page_sha256': page_hash}
-            active_request_url = url
-            phase = 'detail'
-            try:
-                if not plain(item.get('longDesc') or ''):
-                    detail_url = HOST + '/api/bog-b/offers-hub/get-offer-details?id=' + str(item['campaignId'])
-                    active_request_url = detail_url
-                    detail = await within_source_budget(client, lambda: client.json(detail_url, language='ka'))
-                    fallback_reads.append({'native': native, 'url': detail_url, 'source_language': 'ka',
-                                           'response_json_sha256': digest(detail)})
-                    if (not isinstance(detail, dict) or not isinstance(detail.get('data'), dict)
-                            or not isinstance(detail['data'].get('offerDetails'), dict)):
-                        raise ParseError('solo_detail_response_shape', selector='data.offerDetails')
-                    original = detail['data']['offerDetails']
-                    if not plain(original.get('longDesc') or ''):
-                        raise ParseError('solo_full_conditions_missing', selector='data.offerDetails.longDesc')
-                    original = owned_item(original)
-                    evidence['terms_fallback'] = {'url': detail_url, 'source_language': 'ka',
-                                                  'data': original, 'offer_sha256': digest(original)}
-                    evidence['url'] = HOST + '/ka/offers-hub/details/' + str(item['campaignId'])
-                fields = source_fields(evidence)
-                check_period(fields['valid_from'], fields['valid_until'], now)
-                from solo_mastercard_rules import CAMPAIGNS, collect as collect_pdf, document_link
-                if item['campaignId'] in CAMPAIGNS:
-                    phase = 'linked_pdf'
-                    active_request_url = document_link(item)['url']
-                    attachment = await collect_pdf(client, item)
-                    evidence['projection_version'] = 2
-                    evidence['mastercard_pdf'] = attachment
-                    pdf_reads.append({'native': native, 'url': attachment['url'],
-                                      'final_url': attachment['final_url'],
-                                      'document_sha256': attachment['document_sha256'],
-                                      'pages': len(attachment['pages'])})
-                rows.append(make_record(SOURCE, evidence, now))
-            except ExcludedOffer as exc:
-                excluded[native] = str(exc)
-            except Exception as exc:
-                append_error(report, exc, phase, native, getattr(exc, 'source_url', active_request_url), page_number)
-                if stops_catalog(exc):
-                    stopped = True
-                    break
-        page_number += 1
-        if stopped or page_number >= expected[1]:
-            break
     coverage = dict(pages=pages, fallback_reads=fallback_reads, linked_pdf_reads=pdf_reads,
-                    scope='public_SOLO_product_catalogue_not_personal_card_entitlement',
-                    source_language='en', filter='productId=3',
-                    expected_total=expected[0] if expected else None)
+                    scope='public_SOLO_and_reviewed_card_catalogues_not_personal_entitlement',
+                    source_language='en', profiles=profile_coverage, memberships=memberships,
+                    expected_total=len(inventory) if all(p['complete'] for p in profile_coverage) else None)
     if inventory:
         reported(report, rows, inventory, excluded, **coverage)
     else:

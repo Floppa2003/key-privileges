@@ -1,0 +1,173 @@
+{
+  "solo": {
+    "filters": {
+      "productId": "3"
+    },
+    "pages": [
+      "solo-page-0.json",
+      "solo-page-1.json",
+      "solo-page-2.json",
+      "solo-page-3.json",
+      "solo-page-4.json",
+      "solo-page-5.json"
+    ],
+    "provenance": [
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=0&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:08 GMT",
+        "observed_at": "2026-12-11T20:40:08.506390+00:00",
+        "sha256": "b6dc4c8a21c47538c361ecda311cc22e04ea9d68f880a980317f85be2bcb1374"
+      },
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=1&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:13 GMT",
+        "observed_at": "2026-12-11T20:40:13.458401+00:00",
+        "sha256": "149d197dc1ee79bde7f47f31eecba8a02abb7b223944d2fd66a9eed5c2c4ef24"
+      },
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=2&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:18 GMT",
+        "observed_at": "2026-12-11T20:40:18.546295+00:00",
+        "sha256": "5a9d3f9ad7d84ff8c5b6cb4ed385283f713bbf7c37530cb57e0f0f4ad06a7f46"
+      },
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=3&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:23 GMT",
+        "observed_at": "2026-12-11T20:40:23.371420+00:00",
+        "sha256": "ea11f94dbe58428662048da4b409bbe822ff5d9e640e99983501f895d5e7b5f5"
+      },
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=4&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:29 GMT",
+        "observed_at": "2026-12-11T20:40:29.234495+00:00",
+        "sha256": "5655dc43bf14e21cc017fa311f44f7323033444ba84afb442919924badb6c45f"
+      },
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3&pageInfo=true&pageNumber=5&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:33 GMT",
+        "observed_at": "2026-12-11T20:40:33.823887+00:00",
+        "sha256": "3f24761081c100616dcbacfc53c53231d5440b02300031603d934037e5a9e88d"
+      }
+    ]
+  },
+  "visa_travel": {
+    "filters": {
+      "productId": "3;13",
+      "categoryId": "12",
+      "brandId": "133882;134068;134149;134125;133723;134171;134074;133986;134204"
+    },
+    "pages": [
+      "visa_travel-page-0.json"
+    ],
+    "provenance": [
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3%3B13&categoryId=12&brandId=133882%3B134068%3B134149%3B134125%3B133723%3B134171%3B134074%3B133986%3B134204&pageInfo=true&pageNumber=0&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:04 GMT",
+        "observed_at": "2026-12-11T20:40:04.356832+00:00",
+        "sha256": "815bc7dc88ce64e1d4208decaa19a9a0cc1ec0a5d3305000e87f612326e486a6"
+      }
+    ]
+  },
+  "visa_platinum_shopping": {
+    "filters": {
+      "productId": "8",
+      "categoryId": "109"
+    },
+    "pages": [
+      "visa_platinum_shopping-page-0.json"
+    ],
+    "provenance": [
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=8&categoryId=109&pageInfo=true&pageNumber=0&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:08 GMT",
+        "observed_at": "2026-12-11T20:40:08.689413+00:00",
+        "sha256": "532ae0730746588baadd3c783bb74b7268f8a08bef55506f4510dfe66dd07e66"
+      }
+    ]
+  },
+  "mastercard_travel": {
+    "filters": {
+      "productId": "3;10",
+      "brandId": "134167;133800;134072;133802;123028;134070;134189;134169;134147;133995",
+      "categoryId": "12"
+    },
+    "pages": [
+      "mastercard_travel-page-0.json"
+    ],
+    "provenance": [
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=3%3B10&brandId=134167%3B133800%3B134072%3B133802%3B123028%3B134070%3B134189%3B134169%3B134147%3B133995&categoryId=12&pageInfo=true&pageNumber=0&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:03 GMT",
+        "observed_at": "2026-12-11T20:40:04.277158+00:00",
+        "sha256": "7a3f56929381760163ecc19a1865174e8f18c491097cbc996bac245897887a55"
+      }
+    ]
+  },
+  "mastercard_shopping": {
+    "filters": {
+      "productId": "10",
+      "categoryId": "109"
+    },
+    "pages": [
+      "mastercard_shopping-page-0.json"
+    ],
+    "provenance": [
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=10&categoryId=109&pageInfo=true&pageNumber=0&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:03 GMT",
+        "observed_at": "2026-12-11T20:40:03.934428+00:00",
+        "sha256": "532ae0730746588baadd3c783bb74b7268f8a08bef55506f4510dfe66dd07e66"
+      }
+    ]
+  },
+  "visa_signature_shopping": {
+    "filters": {
+      "productId": "9",
+      "categoryId": "109"
+    },
+    "pages": [
+      "visa_signature_shopping-page-0.json"
+    ],
+    "provenance": [
+      {
+        "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offers?productId=9&categoryId=109&pageInfo=true&pageNumber=0&pageSize=20",
+        "method": "POST",
+        "body": {},
+        "status": 200,
+        "server_date": "Fri, 11 Dec 2026 20:40:08 GMT",
+        "observed_at": "2026-12-11T20:40:08.666292+00:00",
+        "sha256": "532ae0730746588baadd3c783bb74b7268f8a08bef55506f4510dfe66dd07e66"
+      }
+    ]
+  }
+}
