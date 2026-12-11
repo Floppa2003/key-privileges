@@ -132,7 +132,7 @@ class SoloCardCatalogueTests(unittest.TestCase):
             self.assertEqual(row['id'], hashlib.sha256(
                 (SOURCE + '\n' + row['native_id']).encode()).hexdigest())
             self.assertEqual(row['details']['public_reward_evidence']['projection_version'],
-                             4 if row['native_id'] == 'campaign:15392' else 3)
+                             4 if row['native_id'] in ('campaign:15392', 'campaign:17817') else 3)
             validate_offer(row)
         self.assertIn(SOURCE, validate_inventories(bundle))
         coverage = json.loads(report['coverage'])
