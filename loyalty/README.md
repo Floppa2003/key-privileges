@@ -142,7 +142,11 @@ fails. A required PDF failure skips the affected semantic record, preserving
 its last complete conditions and observation time instead of publishing a
 fresh API-only replacement. Diagnostic events include the failing phase,
 request path, native identity and checked selector or HTTP status when known;
-the reader uses the existing seven-day observation freshness rule. Future
+public HTTP failures also identify the request/body stage. A bounded exception
+chain records types and frame locations without exception messages, source
+lines or local variables. Unclassified library failures remain `unknown`;
+a secondary Visa-service context-close error cannot hide the original read
+failure. The reader uses the existing seven-day observation freshness rule. Future
 campaigns stay excluded until their start date. Stable IDs make repeats updates.
 
 ```sh

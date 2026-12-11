@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from expansion_common import compact, sha
 from public_reward_projection import make_record, plain
 from read_budget import within_source_budget
-from source_diagnostics import ParseError, error_record
+from source_diagnostics import ParseError, error_record, mark_read_failure, safe_exception_chain
 
 SOURCE = 'solo_public_rules'
 PROGRAM = 'SOLO Club — Bank of Georgia'
@@ -409,11 +409,27 @@ async def collect(client, report, now):
             child = PublicSource(client.browser, source_url)
             # Set the inherited absolute deadline before context/TLS setup.
             child.deadline = getattr(client, 'deadline', float('inf'))
-            await within_source_budget(client, child.__aenter__)
+            try:
+                await within_source_budget(client, child.__aenter__)
+            except BaseException as exc:
+                mark_read_failure(exc, 'context_open')
+                raise
+            primary = None
             try:
                 result = await within_source_budget(child, lambda: child.json(url, **kwargs) if json_read else child.read(url))
+            except BaseException as exc:
+                primary = exc
+                mark_read_failure(exc, 'public_read')
+                raise
             finally:
-                await child.__aexit__(None, None, None)
+                try:
+                    await child.__aexit__(type(primary) if primary is not None else None,
+                                          primary, primary.__traceback__ if primary is not None else None)
+                except BaseException as cleanup:
+                    if primary is None or not isinstance(cleanup, Exception):
+                        mark_read_failure(cleanup, 'context_close')
+                        raise
+                    primary.diagnostic['cleanup_exception_chain'] = safe_exception_chain(cleanup)
             reads.append({'url': url, 'sha256': _digest(result) if json_read else sha(result),
                           'hash_method': 'canonical_json_sha256' if json_read else 'raw_utf8_sha256'})
             return result

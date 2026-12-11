@@ -6,6 +6,35 @@ from urllib.parse import urlsplit
 
 _CODE = re.compile(r'[a-z][a-z0-9_-]{0,159}')
 _MARKER = re.compile(r'\bERR_[A-Z_]+\b')
+_OPERATIONS = {'public_request', 'response_body', 'public_read', 'context_open', 'context_close'}
+
+
+def mark_read_failure(exc, operation, *, status=None):
+    """Add checked operation metadata without changing exception/retry identity."""
+    if operation not in _OPERATIONS:
+        raise ValueError('invalid_read_operation')
+    diagnostic = dict(getattr(exc, 'diagnostic', {}))
+    diagnostic.setdefault('operation', operation)
+    if type(status) is int and 100 <= status <= 599:
+        diagnostic.setdefault('http_status', status)
+    exc.diagnostic = diagnostic
+
+
+def safe_exception_chain(exc):
+    """Bounded types and frame locations; no messages, source lines or locals."""
+    chain, seen = [], set()
+    while exc is not None and id(exc) not in seen and len(chain) < 3:
+        seen.add(id(exc))
+        frames, tb = [], exc.__traceback__
+        while tb is not None:
+            code = tb.tb_frame.f_code
+            filename = re.split(r'[/\\]', code.co_filename)[-1]
+            frames.append({'file': filename[:100], 'line': tb.tb_lineno,
+                           'function': code.co_name[:100]})
+            tb = tb.tb_next
+        chain.append({'type': type(exc).__name__[:80], 'frames': frames[-8:]})
+        exc = exc.__cause__ or (None if exc.__suppress_context__ else exc.__context__)
+    return chain
 
 class ParseError(ValueError):
     def __init__(self, code, *, selector=None, matches=None):
@@ -66,7 +95,9 @@ def category(reason):
 
 def error_record(exc, phase, url=''):
     value = str(exc)
-    reason = value if _CODE.fullmatch(value) else type(exc).__name__
+    # Browser-library messages are upstream text, even if they resemble a code.
+    browser_error = type(exc).__module__.startswith('playwright.')
+    reason = value if _CODE.fullmatch(value) and not browser_error else type(exc).__name__
     marker = _MARKER.search(value)
     if marker:
         reason = marker[0]
@@ -76,7 +107,10 @@ def error_record(exc, phase, url=''):
         reason = 'dns_name_not_found'
     result = {'phase':phase, 'path':urlsplit(url).path, 'reason':reason,
               'error_type':type(exc).__name__, 'category':category(reason)}
+    if reason == type(exc).__name__ and result['category'] == 'extraction':
+        result['category'] = 'unknown'
     result.update(getattr(exc, 'diagnostic', {}))
+    result['exception_chain'] = safe_exception_chain(exc)
     status = re.search(r'(?:^|_)http_([1-5]\d\d)$', reason)
     if status:
         result['http_status'] = int(status[1])
