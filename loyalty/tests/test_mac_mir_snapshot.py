@@ -16,6 +16,7 @@ sys.path.insert(0,str(LIB))
 from collect_normalized import one
 from collection_runtime import collect_batch
 from mac_mir_snapshot import read_snapshot
+from mir_listing_sheet import snapshot_sheet
 from normalized import content_hash
 from sheets_normalized import prepare, SCHEMAS
 from source_lifecycle import health_summary, reconcile_rows
@@ -177,6 +178,56 @@ class MirMacSnapshotTests(unittest.TestCase):
         newer[0][22] = CHECKED
         result = reconcile_rows(bundle,[SCHEMAS['parser_offers'],*newer],rows)
         self.assertEqual(result,[rows[1]])
+
+    def complete_alias_bundle(self):
+        # Two observed URL forms of the same real public offer. The scoped
+        # fixture models separate Mir/SBP memberships to exercise alias merging.
+        alias = json.loads((FIXTURE.parent/'mir_native_alias_20261203.json').read_text())
+        canonical = deepcopy(alias)
+        canonical['source_url'] = canonical['browser_url'] = alias['canonical_url']
+        self.capture['details'] = [alias, canonical]
+        native = alias['data']['content']['promoDetail']['promo']['promoAction']['xml_id']
+        for scope in self.capture['scopes']:
+            url = alias['source_url'] if scope['payment'] == 'mir' else alias['canonical_url']
+            item = {'url': url.removeprefix('https://vamprivet.ru'), 'xml_id': native}
+            scope['items'] = [item] if scope['region'] == 'Москва и МО' else []
+            scope['total'] = len(scope['items'])
+            scope['pages'] = 1
+        self.capture.update(status='complete', errors=[], completed_at=alias['observed_at'])
+        self.write()
+        return self.bundle()
+
+    def test_alias_receipts_keep_their_individual_payment_profiles(self):
+        bundle = self.complete_alias_bundle()
+        receipts = bundle['records'][0]['details']['mac_mir_observation']['receipts']
+        self.assertEqual([r.get('payment_types') for r in receipts], [['mir'], ['sbp']])
+        rows = snapshot_sheet(bundle)
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(rows[6][3:7], ['✓', '', '✓', ''])
+        self.assertIn('«Мир» · Москва и МО — 1,', rows[3][0])
+        self.assertIn('СБП · Москва и МО — 1,', rows[3][0])
+
+    def test_changed_payment_membership_is_rejected_after_record_rehash(self):
+        bundle = self.bundle()
+        record = bundle['records'][0]
+        record['details']['catalog_listings'][0]['payment_types'] = ['mir']
+        record['content_sha256'] = content_hash(record)
+        with self.assertRaises(ValueError):
+            prepare(bundle)
+
+    def test_legacy_multi_alias_multi_payment_membership_requires_source_proof(self):
+        from mac_mir_snapshot import digest
+        bundle = self.complete_alias_bundle()
+        record = bundle['records'][0]
+        metadata = bundle['sources'][0]['mac_mir_snapshot']
+        for receipt in record['details']['mac_mir_observation']['receipts']:
+            receipt.pop('payment_types', None)
+        metadata['records'][record['id']]['receipts'] = deepcopy(
+            record['details']['mac_mir_observation']['receipts'])
+        metadata['records_sha256'] = digest(metadata['records'])
+        record['content_sha256'] = content_hash(record)
+        with self.assertRaisesRegex(ValueError, 'alias.*profile'):
+            snapshot_sheet(bundle)
 
     def test_publisher_validation_does_not_need_browser_dependencies(self):
         bundle = Path(self.folder.name)/'normalized.json'

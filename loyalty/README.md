@@ -48,7 +48,7 @@ The last command is a dry run. On trusted `main`, changing the unique request ID
 
 ## Destination and operation
 
-The public publisher updates `parser_offers` (A:Y managed; Z manual comments) and `parser_coverage` (A:N managed; O manual). The subsequent private normalization stage updates the common normalized views in the same spreadsheet. Curated benefits, source audit, Yandex/VG and the old `parser_inbox` / `parser_runs` remain untouched. The old `collect.py` / `sheets_sync.py` v1 entrypoints are retained for compatibility, not used by the current scheduled workflow.
+The public publisher updates `parser_offers` (A:Y managed; Z manual comments) and `parser_coverage` (A:N managed; O manual). Complete validated Mac Mir snapshots also refresh the generated `Акции Мир и СБП` tab (A:H), including its regional observation times and removal of the preceding list's obsolete tail. Partial or older snapshots preserve the last complete list. The subsequent private normalization stage updates the common normalized views in the same spreadsheet. Curated benefits, source audit, Yandex/VG and the old `parser_inbox` / `parser_runs` remain untouched. The old `collect.py` / `sheets_sync.py` v1 entrypoints are retained for compatibility, not used by the current scheduled workflow.
 
 Writes are literal, ID-upserted and read back. Failed/missing source observations never delete or expire old offers; consumers must check latest coverage and row observation times. Green workflow status means the pipeline ran, not that every registered site was fully collected.
 

@@ -28,9 +28,29 @@ The user authorized a local collector using the same macOS scheduling pattern as
 
 `mac_ural_job.py` runs as `local.loyalty.ural-collector`. It checks every quarter hour and when loaded, with one successful daily capture starting at 05:00 Moscow time. A sleeping Mac can catch up after waking, and a powered-off Mac after the user logs in. Delayed availability delays the source observation. The task requires the signed-in macOS user session, installed Chrome, Node and existing GitHub CLI authorization. Both presets use the `Standard` launchd process type for ordinary GUI Chrome.
 
+Both collectors start their isolated Chrome process with `--no-startup-window`.
+They create a minimized, unfocused blank bootstrap window, create hidden
+collection targets, and close the blank window before visiting public sources.
+This retains ordinary Chrome rendering while keeping collection targets out of
+the tab UI. If hidden targets are unsupported, the attempt fails with diagnostic
+details instead of opening a visible collection tab. The collectors use their
+own temporary profiles and a debugging pipe; they do not attach to personal
+Chrome tabs or change the source-facing browser identity.
+
 Install both scripts together under `~/Library/Application Support/loyalty-ural/bin/`, then run `/usr/bin/python3 mac_ural_job.py --install` from that directory. The private parent directory contains the pending payload, lock, logs and `receipt.json`. A complete receipt requires the exact GitHub run and its `publish` job to succeed. A failed workflow has two bounded whole-run retries after at least 30 minutes, regenerating the current attempt's artifacts. Repeated collection attempts are spaced at least 45 minutes apart.
 
 The public payload goes to `ural.json` on `loyalty-mac-data`. The normal daily workflow accepts observations from the current Moscow date. A device dispatch additionally binds the exact Git blob through `mac_capture_sha`. Both paths preserve the source observation time. GitHub performs the existing Sheets publication and readback. A stale or invalid optional snapshot falls through to the existing source reader, and a rejected explicitly requested snapshot fails the source check.
+
+Each local capture attempt keeps a private `attempts/<UTC-start>-<unique>/`
+directory. It contains `collector.stdout.log`, `collector.stderr.log` (including
+Chrome diagnostics), and `result.json` with the start/end times, exit code,
+validation outcome and full exception traceback. A failed attempt also keeps
+its bounded partial or rejected capture when available. A later successful
+retry does not replace these files. Browser errors include the failing protocol
+method or public source URL and status when the browser supplies them. The
+supervisor also writes its full traceback to `errors.log`. These local
+diagnostic files are not included in the public GitHub payload. Old errors
+whose details were discarded before this change cannot be reconstructed.
 
 Pause the Mac task with `launchctl bootout gui/$(id -u)/local.loyalty.ural-collector`. Its installation command registers it again.
 

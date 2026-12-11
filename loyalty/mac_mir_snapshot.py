@@ -175,6 +175,7 @@ def read_details(snapshot,memberships,known_ids,started,completed,checked,errors
             continue
         receipts[key] = {'region_key':region,'source_url':url,'canonical_url':canonical,
                          'browser_url':browser_url,'native_id':identity,
+                         'payment_types':list(member['payment_types']),
                          'observed_at':timestamp,'detail_sha256':digest(payload)}
     missing = set(memberships)-set(receipts)
     if missing:
@@ -248,6 +249,39 @@ def observation_time(report,record=None):
     return value
 
 
+def profile_urls(records):
+    """Reconcile each regional payment inventory before projecting merged IDs."""
+    inventories = {(region, payment): set() for region in LISTING_REGIONS for payment in ('mir', 'sbp')}
+    for record in records:
+        receipts = record['details']['mac_mir_observation']['receipts']
+        listings = record['details']['catalog_listings']
+        if len(listings) != len({item['region_key'] for item in listings}):
+            raise ValueError('mac_mir_duplicate_regional_membership')
+        for listing in listings:
+            region = listing['region_key']
+            declared = listing['payment_types']
+            if (region not in LISTING_REGIONS or listing['region'] != LISTING_REGIONS[region]['label']
+                    or listing['detail_checked'] is not True or not isinstance(declared, list)
+                    or not declared or len(declared) != len(set(declared))
+                    or not set(declared) <= {'mir', 'sbp'}):
+                raise ValueError('mac_mir_regional_payment_membership')
+            aliases = [receipt for receipt in receipts if receipt['region_key'] == region]
+            observed = set()
+            for receipt in aliases:
+                if 'payment_types' not in receipt and len(aliases) > 1 and len(declared) > 1:
+                    raise ValueError('mac_mir_alias_profile_binding_missing')
+                payments = receipt.get('payment_types', declared)
+                if (not isinstance(payments, list) or not payments
+                        or len(payments) != len(set(payments)) or not set(payments) <= {'mir', 'sbp'}):
+                    raise ValueError('mac_mir_receipt_payment_profiles')
+                observed.update(payments)
+                for payment in payments:
+                    inventories[region, payment].add(receipt['source_url'])
+            if observed != set(declared):
+                raise ValueError('mac_mir_receipt_membership_mismatch')
+    return inventories
+
+
 def validate_report(report,records):
     metadata = report['mac_mir_snapshot']
     bindings = metadata['records']
@@ -286,3 +320,4 @@ def validate_report(report,records):
                 raise ValueError('mac_mir_alias_browser_receipt_missing')
             observed_time(receipt['observed_at'],stamp(metadata['started_at']),
                           stamp(metadata['completed_at']),stamp(report['observed_at']))
+    return profile_urls(records)

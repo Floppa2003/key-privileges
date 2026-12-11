@@ -1,4 +1,4 @@
-"""Publish normalized offers only to the two dedicated parser tabs."""
+"""Publish normalized offers and the complete generated regional Mir listing."""
 from __future__ import annotations
 import argparse
 import json
@@ -14,6 +14,7 @@ from key_hotels import PARSER_ROW_LIMIT, RECORD_LIMIT, observation_time, owned a
 from practical_scope import publication_rows
 from source_lifecycle import reconcile_rows, validate_inventories
 from document_retention import DocumentArchiveSheets, retain_documents
+from mir_listing_sheet import snapshot_sheet, publish_snapshot_sheet
 
 SCHEMAS = {
  'parser_offers':['ID','Программа','Партнёр','Заголовок','Категория','Тип записи','Типы выгод',
@@ -152,6 +153,7 @@ def main():
     if size>25_000_000 and not key_scope:
         raise ValueError('Non-KEY normalized bundle exceeds 25 MB')
     prepared=prepare(bundle)
+    mir_listing=snapshot_sheet(bundle)
     rows=publication_rows(prepared,{r['id']:r['source_id'] for r in bundle['records']})
     if not args.publish:
         print(dump({'mode':'normalized_dry_run','rows':{k:len(v) for k,v in rows.items()}}));return
@@ -182,7 +184,9 @@ def main():
         verify_rows(actual,[(i,(row+['']*(width+1))[:width+1]) for i,row in enumerate(expected)],width+1)
     else:
         counts['parser_coverage']=coverage.upsert('parser_coverage',rows['parser_coverage'])
-    print(dump({'mode':'normalized_published_readback_verified','changed_rows':counts}))
+    listing_result=publish_snapshot_sheet(offers,mir_listing)
+    print(dump({'mode':'normalized_published_readback_verified','changed_rows':counts,
+                'mir_listing':listing_result}))
 
 if __name__=='__main__':
     try:main()

@@ -10,6 +10,7 @@ import unittest
 
 LIB = Path(__file__).resolve().parents[1]
 SCRIPT = LIB / 'mac_mir_capture.mjs'
+URAL_SCRIPT = LIB / 'mac_ural_capture.mjs'
 FIXTURE = Path(__file__).parent / 'fixtures/reconciled/mir_mac_partial_20261203.json'
 
 HARNESS = r'''
@@ -48,7 +49,7 @@ class Clock extends Date {
   static now() { return clock; }
 }
 const context = {
-  URL, Buffer, Date: Clock, process: signals, console: {log() {}},
+  URL, Buffer, Date: Clock, process: signals, console: {log() {}, error() {}},
   sleep: async ms => { clock += ms; },
   setTimeout: (callback, ms) => {
     const id = ++timerID; timers.set(id, {callback, at: clock + ms}); return id;
@@ -87,8 +88,12 @@ class FakeBrowser {
   }
   isBadPair() { return this.region === 'Москва и МО' && this.pageURL === badURL; }
   async call(method, params = {}) {
-    if (method === 'Target.createTarget') return {targetId: 'target'};
+    if (method === 'Target.createTarget') {
+      assert.equal(params.background, true, 'collector requested an active browser tab');
+      return {targetId: 'target'};
+    }
     if (method === 'Target.attachToTarget') return {sessionId: 'public-session'};
+    if (method === 'Target.closeTarget') return {success: true};
     if (method === 'Network.enable') return {};
     if (method === 'Network.getResponseBody') {
       assert.ok(this.bodies.has(params.requestId), 'unknown response body');
@@ -179,6 +184,189 @@ class FakeBrowser {
 '''
 
 
+PROCESS_HARNESS = r'''
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const vm = require('node:vm');
+const {EventEmitter, once} = require('node:events');
+const {PassThrough} = require('node:stream');
+const {StringDecoder} = require('node:string_decoder');
+const {tmpdir} = require('node:os');
+const {dirname, join, resolve} = require('node:path');
+const {setTimeout: sleep} = require('node:timers/promises');
+const [script, mode] = process.argv.slice(1);
+
+(async () => {
+  const source = await fs.readFile(script, 'utf8');
+  const start = source.indexOf('const ');
+  const end = source.indexOf('\nif (process.argv.length');
+  const directory = await fs.mkdtemp(join(tmpdir(), 'collector-regression-'));
+  const output = join(directory, 'capture.json');
+  const stderr = [], launches = [], commands = [];
+  let clock = Date.now();
+  class Clock extends Date {
+    constructor(...args) { super(...(args.length ? args : [clock])); }
+    static now() { return clock; }
+  }
+  const signals = new EventEmitter();
+  const spawn = (executable, args, options) => {
+    launches.push({executable, args, options});
+    const child = new EventEmitter();
+    child.exitCode = null;
+    child.stdio = [null, null, null, new PassThrough(), new PassThrough()];
+    child.kill = () => { child.exitCode = 1; child.emit('exit', 1); child.emit('close', 1); };
+    child.stdio[3].on('data', data => {
+      for (const raw of data.toString('utf8').split('\0').filter(Boolean)) {
+        const request = JSON.parse(raw);
+        commands.push(request);
+        let result = {};
+        if (request.method === 'Target.createTarget') result = {targetId: 'target-' + request.id};
+        if (request.method === 'Target.attachToTarget') result = {sessionId: request.params.targetId};
+        let response = {id: request.id, result};
+        if (mode === 'unsupported' && request.method === 'Target.createTarget' && request.params.hidden) {
+          response = {id: request.id, error: {code: -32602, message: 'Hidden targets unsupported'}};
+        } else if (request.method === 'Page.navigate' && mode !== 'http_denial') {
+          response = {id: request.id, error: {code: -32000, message: 'Navigation cancelled by browser'}};
+        }
+        queueMicrotask(() => {
+          if (request.method === 'Page.navigate' && mode === 'http_denial') {
+            const params = {requestId: 'document-' + request.id, type: 'Document'};
+            child.stdio[4].write(JSON.stringify({sessionId: request.sessionId,
+              method: 'Network.requestWillBeSent', params: {...params, request: {url: request.params.url, method: 'GET'}}}) + '\0');
+            child.stdio[4].write(JSON.stringify({sessionId: request.sessionId,
+              method: 'Network.responseReceived', params: {...params, response: {url: request.params.url, status: 403}}}) + '\0');
+          }
+          child.stdio[4].write(JSON.stringify(response) + '\0');
+          if (request.method === 'Browser.close') {
+            child.exitCode = 0;
+            child.emit('exit', 0);
+            child.emit('close', 0);
+          }
+        });
+      }
+    });
+    return child;
+  };
+  const context = {
+    URL, Buffer, Date: Clock, StringDecoder, process: signals, spawn, once,
+    ...fs, tmpdir, dirname, join, resolve, sleep: async ms => { clock += ms; }, setTimeout, clearTimeout,
+    console: {log() {}, error: (...args) => stderr.push(args.join(' '))},
+  };
+  try {
+    const main = vm.runInNewContext(source.slice(start, end) + '\nmain;', context);
+    await main(output);
+    assert.equal(signals.exitCode, 1, 'failed capture reported a successful process exit');
+    assert.equal(launches.length, 1);
+    const {args, options} = launches[0];
+    const profile = args.find(arg => arg.startsWith('--user-data-dir=')).split('=')[1];
+    assert.equal(await fs.access(profile).then(() => true, () => false), false,
+      'temporary collector profile survived failed capture');
+    assert.equal(await fs.access(output).then(() => true, () => false), false,
+      'failed capture published a completed snapshot');
+    if (mode === 'focus') {
+      assert.ok(args.includes('--no-startup-window'), 'Chrome startup opened a visible window');
+      assert.ok(!args.some(arg => arg.startsWith('--headless')), 'collector changed the browser mode');
+      assert.ok(!args.includes('about:blank'), 'startup URL opened a visible window');
+      assert.ok(args.includes('--remote-debugging-pipe'));
+      assert.ok(!args.some(arg => arg.startsWith('--remote-debugging-port')));
+      assert.equal(options.stdio[2], 'inherit', 'Chrome diagnostics were discarded');
+      const targets = commands.filter(c => c.method === 'Target.createTarget');
+      assert.equal(targets[0].params.newWindow, true);
+      assert.equal(targets[0].params.windowState, 'minimized');
+      assert.equal(targets[0].params.focus, false);
+      assert.ok(targets.every(c => c.params.background === true));
+      assert.ok(targets.slice(1).length > 0);
+      assert.ok(targets.slice(1).every(c => c.params.hidden === true && !c.params.newWindow));
+      const close = commands.findIndex(c => c.method === 'Target.closeTarget' && c.params.targetId === 'target-' + targets[0].id);
+      assert.ok(close > commands.indexOf(targets.at(-1)), 'bootstrap closed before hidden tabs existed');
+      assert.ok(close < commands.findIndex(c => c.method === 'Page.navigate'), 'bootstrap survived source navigation');
+    } else {
+      const diagnostics = stderr.map(line => JSON.parse(line));
+      const method = mode === 'unsupported' ? 'Target.createTarget' : 'Page.navigate';
+      const failure = diagnostics.find(event => event.method === method);
+      assert.ok(failure, 'Chrome failure omitted its failed protocol method');
+      if (mode === 'unsupported') {
+        assert.equal(failure.cdp_code, -32602);
+        assert.equal(failure.cdp_message, 'Hidden targets unsupported');
+        assert.equal(commands.filter(c => c.method === 'Target.createTarget').length, 2,
+          'collector tried another visible target after hidden mode failed');
+        assert.ok(!commands.some(c => c.method === 'Page.navigate'));
+      } else if (mode === 'http_denial') {
+        assert.match(failure.error, /HTTP 403/);
+        assert.match(failure.source_url, /^https:\/\/www\.uralairlines\.ru\/(partners|wings_rules)\/$/);
+        assert.ok(!commands.some(c => c.method === 'Runtime.evaluate'), 'collector continued after HTTP refusal');
+      } else {
+        assert.equal(failure.cdp_code, -32000);
+        assert.equal(failure.cdp_message, 'Navigation cancelled by browser');
+        assert.match(failure.source_url, /^https:\/\/(vamprivet\.ru\/promo\/|www\.uralairlines\.ru\/partners\/)$/);
+        assert.match(failure.stack, /Error: Chrome command failed: Page.navigate/);
+      }
+      assert.equal(failure.phase, 'run');
+    }
+  } finally {
+    await fs.rm(directory, {recursive: true, force: true});
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+'''
+
+
+ERROR_HARNESS = r'''
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const {EventEmitter} = require('node:events');
+const {PassThrough} = require('node:stream');
+const {StringDecoder} = require('node:string_decoder');
+const [script, mode] = process.argv.slice(1);
+const source = fs.readFileSync(script, 'utf8');
+const stderr = [];
+const api = vm.runInNewContext(source.slice(source.indexOf('const '), source.indexOf('\nif (process.argv.length')) +
+  '\n({BrowserClass: typeof Browser === "function" ? Browser : BrowserPipe, reportError});', {
+    URL, Buffer, StringDecoder, setTimeout, clearTimeout,
+    console: {error: value => stderr.push(JSON.parse(value))},
+  });
+const child = new EventEmitter();
+child.stdio = [null, null, null, new PassThrough(), new PassThrough()];
+child.stdio[3].on('data', data => {
+  const command = JSON.parse(data.toString('utf8').replace(/\0$/, ''));
+  if (mode === 'pipe') {
+    child.stdio[3].emit('error', Object.assign(Error('write EPIPE'), {code: 'EPIPE'}));
+  } else {
+    child.stdio[4].write(JSON.stringify({id: command.id, result: {
+      result: {type: 'object', subtype: 'error', objectId: 'private-remote-object'},
+      exceptionDetails: {text: 'Uncaught', lineNumber: 7, columnNumber: 3,
+        exception: {description: 'TypeError: Cannot read properties of null\n' + 'bounded frame\n'.repeat(300),
+          objectId: 'private-remote-object'}},
+    }}) + '\0');
+  }
+});
+(async () => {
+  const browser = new api.BrowserClass(child);
+  browser.pageURL = 'https://vamprivet.ru/promo/';
+  try {
+    if (script.endsWith('mac_mir_capture.mjs')) await browser.evaluate(() => null);
+    else await browser.evaluate('public-session', 'https://www.uralairlines.ru/partners/', () => null);
+    assert.fail('browser failure resolved successfully');
+  } catch (error) { api.reportError(error, {phase: 'run'}); }
+  assert.equal(stderr.length, 1);
+  const error = stderr[0];
+  assert.equal(error.method, 'Runtime.evaluate');
+  assert.ok(error.stack.includes('Error:'), 'collector stack was discarded');
+  if (mode === 'pipe') {
+    assert.equal(error.cdp_code, 'EPIPE');
+    assert.equal(error.cdp_message, 'write EPIPE');
+  } else {
+    assert.equal(error.page_error?.text, 'Uncaught');
+    assert.ok(error.page_error?.description.startsWith('TypeError: Cannot read properties of null'));
+    assert.ok(error.page_error.description.length <= 2000);
+    assert.equal(error.page_error.line, 7);
+    assert.equal(error.page_error.column, 3);
+    assert.ok(!JSON.stringify(error).includes('private-remote-object'));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+'''
+
+
 class MirMacCaptureTests(unittest.TestCase):
     def replay(self, mode, failure=''):
         result = subprocess.run(
@@ -206,6 +394,41 @@ class MirMacCaptureTests(unittest.TestCase):
         for status in (401, 403, 429):
             with self.subTest(status=status):
                 self.replay('denial', str(status))
+
+    def test_scheduled_collectors_keep_chrome_invisible_and_isolated(self):
+        for script in (SCRIPT, URAL_SCRIPT):
+            with self.subTest(script=script.name):
+                self.run_process(script, 'focus')
+
+    def test_browser_failure_keeps_protocol_detail_url_and_stack(self):
+        for script in (SCRIPT, URAL_SCRIPT):
+            with self.subTest(script=script.name):
+                self.run_process(script, 'diagnostics')
+
+    def test_unsupported_hidden_target_stops_without_a_visible_fallback(self):
+        for script in (SCRIPT, URAL_SCRIPT):
+            with self.subTest(script=script.name):
+                self.run_process(script, 'unsupported')
+
+    def test_wings_document_refusal_keeps_url_and_stops_before_extraction(self):
+        self.run_process(URAL_SCRIPT, 'http_denial')
+
+    def test_dom_exception_and_broken_pipe_keep_their_original_cause(self):
+        for script in (SCRIPT, URAL_SCRIPT):
+            for mode in ('dom', 'pipe'):
+                with self.subTest(script=script.name, failure=mode):
+                    result = subprocess.run(
+                        ['node', '-e', ERROR_HARNESS, str(script), mode],
+                        capture_output=True, text=True, timeout=10,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def run_process(self, script, mode):
+        result = subprocess.run(
+            ['node', '-e', PROCESS_HARNESS, str(script), mode],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == '__main__':
