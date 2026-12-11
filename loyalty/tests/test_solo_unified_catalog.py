@@ -123,20 +123,20 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
         self.assertFalse(catalog_post_allowed(API, {'activate': True}))
         self.assertTrue(catalog_post_allowed(API.replace('soloCampaign=true&', ''), {}))
 
-    def test_six_real_pages_keep_the_previous_109_inventory_and_105_published_ids(self):
+    def test_six_real_pages_keep_inventory_and_add_the_linked_hotel_privilege(self):
         rows, report, bundle, client = self.collect()
         source = provenance()
         self.assertEqual(client.catalogue_requests, [page['url'] for page in source['pages']])
         self.assertEqual(len(client.catalogue_requests), 6)
-        self.assertEqual(len(rows), 105)
+        self.assertEqual(len(rows), 106)
         self.assertEqual(report['discovered'], 109)
         self.assertEqual(report['errors'], [])
         inventory = report['native_inventory_v1']
         self.assertTrue(inventory['complete'])
         self.assertEqual(sorted(inventory['ids']), source['expected_inventory_ids'])
-        self.assertEqual(sorted(row['native_id'] for row in rows), source['expected_published_native_ids'])
+        self.assertEqual(sorted(row['native_id'] for row in rows),
+                         sorted(source['expected_published_native_ids'] + ['campaign:15392']))
         self.assertEqual(inventory['excluded'], {
-            'campaign:15392': 'no_concrete_partner_benefit',
             'campaign:18824': 'no_concrete_partner_benefit',
             'campaign:20436': 'not_started_offer',
             'campaign:20456': 'not_started_offer',
@@ -151,7 +151,7 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row['id'], hashlib.sha256((SOURCE + '\n' + row['native_id']).encode()).hexdigest())
             evidence = row['details']['public_reward_evidence']
-            self.assertEqual(evidence['projection_version'], 3)
+            self.assertEqual(evidence['projection_version'], 4 if row['native_id'] in ('campaign:15392', 'campaign:17817') else 3)
             self.assertEqual(evidence['catalogue_profile'], PROFILE)
             self.assertEqual(evidence['page']['profile'], PROFILE)
             validate_offer(row)
@@ -190,7 +190,7 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
         old = copy.deepcopy(previous)
         rows, report, bundle, client = self.collect(failures={
             1: ReadError('http_403', status=403, body='Request blocked')})
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 20)
         self.assertEqual(report['discovered'], 20)
         self.assertNotIn('campaign:14810', {row['native_id'] for row in rows})
         self.assertEqual(client.catalogue_requests, [API, API.replace('pageNumber=0', 'pageNumber=1')])
@@ -237,7 +237,7 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
     def test_required_faq_failure_does_not_publish_an_api_only_mastercard_record(self):
         rows, report, bundle, _ = self.collect(pdf_failures={
             CDN + FILES[14810]: ReadError('http_403', status=403, body='Unavailable')})
-        self.assertEqual(len(rows), 104)
+        self.assertEqual(len(rows), 105)
         self.assertNotIn('campaign:14810', {row['native_id'] for row in rows})
         self.assertIn('campaign:14806', {row['native_id'] for row in rows})
         self.assertFalse(report['native_inventory_v1']['complete'])
@@ -247,7 +247,7 @@ class SoloUnifiedCatalogueTests(unittest.TestCase):
     def test_repeat_unified_collection_has_deterministic_ids_and_semantic_hashes(self):
         first, _, _, _ = self.collect()
         second, _, _, _ = self.collect(now='2026-12-11T22:15:16+00:00')
-        self.assertEqual(len({row['id'] for row in first}), 105)
+        self.assertEqual(len({row['id'] for row in first}), 106)
         self.assertEqual(sorted((row['id'], row['content_sha256']) for row in first),
                          sorted((row['id'], row['content_sha256']) for row in second))
 

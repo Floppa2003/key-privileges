@@ -19,7 +19,7 @@ from unified_normalization import make_input, normalize_record
 from catalogue_view import record_row
 from public_transport import PublicSource
 from types import SimpleNamespace
-from test_solo_mastercard_rules import PdfBrowser, CDN, FILES, binary
+from test_solo_mastercard_rules import PdfBrowser, Response as PdfResponse, CDN, FILES, binary
 
 FIXTURE = Path(__file__).parent / 'fixtures_live' / 'solo' / 'catalog-pages.json'
 NOW = '2026-12-11T16:35:51+00:00'
@@ -44,10 +44,50 @@ def common(row):
     return normalize_record(raw, as_of=observed[:10])
 
 
+HOTEL_URL = 'https://www.visa.com.ge/en_GE/pay-with-visa/promotions/visa-luxury-hotel-collection.html'
+
+
+class HtmlResponse:
+    def __init__(self, body, url=HOTEL_URL, content_type='text/html'):
+        self.url, self.status, self.body = url, 200, body
+        self.headers = {'content-type': content_type}
+
+    async def text(self):
+        return self.body
+
+
+class CatalogBrowser(PdfBrowser):
+    """The catalogue's linked public HTML and PDFs use real transport validation."""
+    def __init__(self, failures=None):
+        super().__init__(failures)
+        self.hotel_html = (FIXTURE.parent.parent / 'solo_visa_hotels' / 'visa-luxury-hotels.html').read_text()
+        from test_solo_visa_kutaisi import responses
+        self.kutaisi_responses = responses()
+
+    async def fetch(self, url, **kwargs):
+        if url in self.kutaisi_responses:
+            self.calls.append((url, kwargs))
+            if kwargs.get('method') != 'GET':
+                raise AssertionError('The linked Kutaisi terms are public GETs only')
+            if url in self.failures:
+                raise self.failures[url]
+            data = self.kutaisi_responses[url]
+            if isinstance(data, bytes):
+                return PdfResponse(url, data)
+            return HtmlResponse(json.dumps(data, ensure_ascii=False), url, 'application/json')
+        if url != HOTEL_URL:
+            return await super().fetch(url, **kwargs)
+        if kwargs.get('method') != 'GET':
+            raise AssertionError('The linked hotel page is a public GET only')
+        if url in self.failures:
+            raise self.failures[url]
+        return HtmlResponse(self.hotel_html)
+
+
 class ReplayClient(PublicSource):
     """Only the known public query is served; all parsing/projection stays real."""
     def __init__(self, pages=None, fallback=None, pdf_failures=None):
-        super().__init__(PdfBrowser(pdf_failures), ROOT)
+        super().__init__(CatalogBrowser(pdf_failures), ROOT)
         self.context = SimpleNamespace(request=SimpleNamespace(fetch=self.browser.fetch))
         self.request_interval = 0
         self.pages = pages if pages is not None else fixture()['pages']
@@ -93,7 +133,7 @@ class SoloCatalogTests(unittest.TestCase):
         url = CDN + FILES[14810]
         rows, report = self.collect(fallback=fixture()['fallback_detail_ka'],
                                    pdf_failures={url: ReadError('http_403', status=403)})
-        self.assertEqual(len(rows), 104)
+        self.assertEqual(len(rows), 105)
         self.assertNotIn('campaign:14810', {row['native_id'] for row in rows})
         self.assertIn('campaign:14806', {row['native_id'] for row in rows})
         self.assertFalse(report['native_inventory_v1']['complete'])
@@ -152,7 +192,7 @@ class SoloCatalogTests(unittest.TestCase):
     def test_missing_conditions_remain_error_when_original_language_is_also_empty(self):
         rows, report = self.collect()
         # KEBURIA's actual English longDesc is <p> </p>; a headline is not terms.
-        self.assertEqual(len(rows), 104)
+        self.assertEqual(len(rows), 105)
         self.assertEqual(report['discovered'], 109)
         self.assertEqual([(error['reason'], error['native']) for error in report['errors']],
                          [('solo_full_conditions_missing', 'campaign:15539')])
@@ -160,10 +200,9 @@ class SoloCatalogTests(unittest.TestCase):
         self.assertEqual(report['native_inventory_v1']['excluded'], {
             'campaign:20436': 'not_started_offer',
             'campaign:20456': 'not_started_offer',
-            'campaign:15392': 'no_concrete_partner_benefit',
             'campaign:18824': 'no_concrete_partner_benefit',
         })
-        self.assertEqual(len({row['id'] for row in rows}), 104)
+        self.assertEqual(len({row['id'] for row in rows}), 105)
         for row in rows:
             validate_offer(row)
 
@@ -185,7 +224,7 @@ class SoloCatalogTests(unittest.TestCase):
 
     def test_empty_english_terms_recover_from_bound_official_georgian_detail(self):
         rows, report = self.collect(fallback=fixture()['fallback_detail_ka'])
-        self.assertEqual(len(rows), 105)
+        self.assertEqual(len(rows), 106)
         self.assertEqual(report['errors'], [])
         self.assertTrue(report['native_inventory_v1']['complete'])
         keburia = next(row for row in rows if row['native_id'] == 'campaign:15539')
@@ -200,7 +239,7 @@ class SoloCatalogTests(unittest.TestCase):
         pages = fixture()['pages']
         pages[1] = ReadError('http_503', status=503, body='temporarily unavailable')
         rows, report = self.collect(pages)
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 20)
         self.assertFalse(report['native_inventory_v1']['complete'])
         self.assertEqual(report['errors'][0]['reason'], 'http_503')
         self.assertEqual(report['errors'][0]['native'], 'page:1')
@@ -209,7 +248,7 @@ class SoloCatalogTests(unittest.TestCase):
 
     def test_fallback_http_failure_records_the_actual_request_and_native_identity(self):
         rows, report = self.collect(fallback=ReadError('http_503', status=503, body='ka unavailable'))
-        self.assertEqual(len(rows), 104)
+        self.assertEqual(len(rows), 105)
         error = report['errors'][0]
         self.assertEqual(error['native'], 'campaign:15539')
         self.assertEqual(error['reason'], 'http_503')
@@ -224,7 +263,7 @@ class SoloCatalogTests(unittest.TestCase):
         pages = fixture()['pages']
         pages[1]['result']['totalItemCount'] = 110
         rows, report = self.collect(pages)
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 20)
         self.assertFalse(report['native_inventory_v1']['complete'])
         self.assertEqual(report['errors'][0]['reason'], 'solo_pagination_changed')
 
@@ -232,7 +271,7 @@ class SoloCatalogTests(unittest.TestCase):
         pages = fixture()['pages']
         pages[1] = copy.deepcopy(pages[0])
         rows, report = self.collect(pages)
-        self.assertEqual(len(rows), 19)
+        self.assertEqual(len(rows), 20)
         self.assertFalse(report['native_inventory_v1']['complete'])
         self.assertEqual(report['errors'][0]['reason'], 'solo_duplicate_campaign')
 
@@ -437,10 +476,9 @@ class SoloCatalogTests(unittest.TestCase):
     def test_vague_ads_excluded_but_unnumbered_special_rate_kept(self):
         rows, report = self.collect(fallback=fixture()['fallback_detail_ka'])
         ids = {row['native_id'] for row in rows}
-        self.assertNotIn('campaign:15392', ids)
+        self.assertIn('campaign:15392', ids)
         self.assertNotIn('campaign:18824', ids)
-        self.assertEqual(report['native_inventory_v1']['excluded']['campaign:15392'],
-                         'no_concrete_partner_benefit')
+        self.assertNotIn('campaign:15392', report['native_inventory_v1']['excluded'])
         self.assertEqual(report['native_inventory_v1']['excluded']['campaign:18824'],
                          'no_concrete_partner_benefit')
         self.assertTrue(report['native_inventory_v1']['complete'])

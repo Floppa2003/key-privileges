@@ -72,9 +72,10 @@ personal eligibility.
 
 In the fixtures checked on 2026-12-12 (Moscow time), the complete six-page walk
 returns 110 unique IDs: all 109 IDs from the former six-profile union, with
-unchanged owned fields, plus M Clinic Georgia (`campaign:16545`). With the four
-reviewed exclusions retained, this capture produces 106 accepted offers and
-the separate 18 rule records, for 124 records in total. These are observed
+unchanged owned fields, plus M Clinic Georgia (`campaign:16545`). After reading
+the bank-linked Visa hotel conditions, three reviewed exclusions remain. The
+capture produces 107 accepted offers and the separate 18 rule records, for
+125 records in total. These are observed
 snapshot counts, not fixed expectations for future captures.
 
 M Clinic Georgia is marked `soloCampaign=false`; its text requires payment
@@ -102,9 +103,29 @@ do not restrict the catalogue to SOLO cards.
 
 A missing English description may use the same campaign's verified Georgian
 detail, keeping its language and paired evidence.
-Generic advertisements without a concrete benefit are accounted for as explicit
-exclusions. Named special tariffs may remain without an invented percentage;
+Offers whose published conditions do not state a concrete benefit are accounted
+for as explicit exclusions. This describes the available evidence, not proof
+that the provider has no additional unpublished terms. Named special tariffs may remain without an invented percentage;
 disagreeing rates and dates are visibly marked for clarification.
+
+`campaign:15392` (Visa Luxury Hotels) follows the bank's owned Visa link before
+classification. It preserves all six listed privileges, availability qualifiers,
+booking notice, payment, non-combination and card conditions. Its prior
+`no_concrete_partner_benefit` exclusion was incorrect: the bank's short description
+did not include the concrete benefits published by Visa. A failed linked read is
+an incomplete capture, never a vague-offer exclusion. The further hotel-provider
+conditions link remains explicit with `other_linked_terms_not_fetched`.
+`campaign:18824` (SOLO x LEAF) remains excluded: the published English and Georgian
+tour descriptions state a package and price, without an additional SOLO discount
+or bonus. The two not-yet-started campaigns retain their start-date exclusions.
+
+`campaign:17817` (Kutaisi) follows its bank-owned Visa offer and the linked
+Operational Information Checklist PDF. The original PDF and its page evidence
+are retained with the shared lounge/Fast Track quotas, operational hours, stay,
+children, capacity, documents and paid-entry conditions. The bank's end date
+remains in force for the bank record; the different Visa period is preserved and
+visibly marked as a date conflict. These two source-specific attachments use
+projection version 4; versions 1–3 remain supported for historical replay.
 
 `solo_public_rules` separately reads public CMS objects for package cards,
 concierge, card-specific insurance and PLUS/MR earning rules. It also reads the
