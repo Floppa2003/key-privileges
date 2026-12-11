@@ -5,7 +5,6 @@ import asyncio
 import re
 from urllib.parse import urljoin, urlsplit
 
-from public_transport import PublicSource
 from read_budget import within_source_budget
 from source_diagnostics import ParseError, ReadError
 
@@ -75,6 +74,9 @@ async def _bytes(response):
 
 async def read_pdf(client, url):
     """One reviewed bank redirect, then one CDN response, sharing the deadline."""
+    # URL/evidence validation also runs in the publisher without Playwright.
+    from public_transport import PublicSource
+
     host, _ = checked_url(url)
     target = url
     if host == BANK:
