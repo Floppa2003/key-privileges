@@ -84,13 +84,14 @@ class SoloCardProductTests(unittest.TestCase):
         rows, report, bundle, client = self.collect()
         provenance = json.loads((FIXTURE / 'provenance.json').read_text())
         self.assertEqual(client.catalogue_requests, [page['url'] for page in provenance['pages']])
-        self.assertEqual((len(rows), report['discovered'], report['errors']), (106, 110, []))
+        self.assertEqual((len(rows), report['discovered'], report['errors']), (107, 110, []))
         inventory = report['native_inventory_v1']
         self.assertTrue(inventory['complete'])
         self.assertEqual(sorted(inventory['ids']), provenance['expected_inventory_ids'])
-        self.assertEqual(sorted(row['native_id'] for row in rows), provenance['expected_published_native_ids'])
+        self.assertEqual(sorted(row['native_id'] for row in rows),
+                         sorted(provenance['expected_published_native_ids'] + ['campaign:15392']))
         self.assertEqual(set(inventory['ids']) - set(provenance['previous_inventory_ids']), {'campaign:16545'})
-        self.assertEqual(len(inventory['excluded']), 4)
+        self.assertEqual(len(inventory['excluded']), 3)
         self.assertIn(SOURCE, validate_inventories(bundle))
         profile, = json.loads(report['coverage'])['profiles']
         self.assertEqual(profile['filters'], {'productId': '3;10;8;9'})

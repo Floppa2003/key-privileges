@@ -121,17 +121,18 @@ class SoloCardCatalogueTests(unittest.TestCase):
     def test_exact_card_queries_union_into_existing_campaign_ids(self):
         rows, report, bundle, client = collected(limit=109)
         # 109 SOLO + 6 Visa + 6 Mastercard memberships are 109 unique IDs.
-        # The four source-accounted exclusions leave 105 publishable records.
-        self.assertEqual(len(rows), 105)
+        # Three source-accounted exclusions remain after reading Visa hotel terms.
+        self.assertEqual(len(rows), 106)
         self.assertEqual(report['discovered'], 109)
         self.assertEqual(report['errors'], [])
         self.assertTrue(report['native_inventory_v1']['complete'])
         self.assertEqual({name for name, _ in client.catalogue_requests}, set(PROFILES))
-        self.assertEqual(len({row['id'] for row in rows}), 105)
+        self.assertEqual(len({row['id'] for row in rows}), 106)
         for row in rows:
             self.assertEqual(row['id'], hashlib.sha256(
                 (SOURCE + '\n' + row['native_id']).encode()).hexdigest())
-            self.assertEqual(row['details']['public_reward_evidence']['projection_version'], 3)
+            self.assertEqual(row['details']['public_reward_evidence']['projection_version'],
+                             4 if row['native_id'] in ('campaign:15392', 'campaign:17817') else 3)
             validate_offer(row)
         self.assertIn(SOURCE, validate_inventories(bundle))
         coverage = json.loads(report['coverage'])
@@ -318,10 +319,10 @@ class SoloCardCatalogueTests(unittest.TestCase):
         self.assertTrue(any(error['phase'] == 'linked_pdf' for error in report['errors']))
         self.assertEqual(validate_inventories(bundle), {})
 
-    def test_v3_saved_card_terms_replay_in_the_browser_free_publisher(self):
+    def test_saved_v3_and_v4_card_terms_replay_in_the_browser_free_publisher(self):
         rows, report, bundle, _ = collected(profiles=['visa_travel'])
         self.assertEqual(report['errors'], [])
-        self.assertEqual(len(rows), 5)
+        self.assertEqual(len(rows), 6)
         script = '''
 import json, sys
 sys.path.insert(0, sys.argv[1])
@@ -343,7 +344,7 @@ print(json.dumps({'prepared': len(prepared['parser_offers']), 'normalized': len(
         result = subprocess.run([sys.executable, '-I', '-c', script, str(Path(__file__).parents[1])],
                                 input=json.dumps(bundle), text=True, capture_output=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), {'prepared': 5, 'normalized': 5, 'visible': 5})
+        self.assertEqual(json.loads(result.stdout), {'prepared': 6, 'normalized': 6, 'visible': 6})
 
 
 if __name__ == '__main__':

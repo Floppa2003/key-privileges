@@ -1,0 +1,25 @@
+{
+  "kutaisi-bank-17817.json": {
+    "url": "https://bankofgeorgia.ge/api/bog-b/offers-hub/get-offer-details?id=17817",
+    "at": "2026-12-11T23:34:56.832594+00:00",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "a866193618c761f4085f7e19ca9bbd12fbf8b5ddf7bf8b788601f756c4472616",
+    "bytes": 29794
+  },
+  "kutaisi-visa-177748.json": {
+    "url": "https://www.visa.com.ge/offers/api/offer/177748?locale=en_ge&siteId=www.visa.com.ge",
+    "at": "2026-12-11T23:34:56.833734+00:00",
+    "status": 200,
+    "content_type": "application/json",
+    "sha256": "e3b44d386abd7138df4b9e1aeff6006861e379ddea34b2cd767cfbce09f4401d",
+    "bytes": 6982
+  },
+  "kutaisi-operational-checklist.pdf": {
+    "url": "https://www.visa.com.ge/content/dam/VCOM/regional/cemea/georgia/pay-with-visa/promotions/lunge-operational-checklist.pdf",
+    "status": 200,
+    "bytes": 276880,
+    "sha256": "95e349a31875ecfc979b2390bfdd7ec91cc2ba6ff1951c967f65c879912d9e61",
+    "at": "2026-12-11T23:35:22.296264+00:00"
+  }
+}

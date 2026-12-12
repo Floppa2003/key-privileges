@@ -104,10 +104,10 @@ def validate_item(data, language='en', profile='solo'):
 
 def validate_evidence(evidence):
     if (not isinstance(evidence, dict) or type(evidence.get('projection_version')) is not int
-            or evidence['projection_version'] not in (1, 2, 3) or evidence.get('source_language') != 'en'):
+            or evidence['projection_version'] not in (1, 2, 3, 4) or evidence.get('source_language') != 'en'):
         raise ParseError('solo_evidence_version')
     version = evidence['projection_version']
-    profile = evidence.get('catalogue_profile') if version == 3 else 'solo'
+    profile = evidence.get('catalogue_profile') if version >= 3 else 'solo'
     profile_filters(profile)
     data = evidence.get('data')
     validate_item(data, profile=profile)
@@ -118,6 +118,19 @@ def validate_evidence(evidence):
         pdf_fields(data, evidence['mastercard_pdf'])
     elif 'mastercard_pdf' in evidence:
         raise ParseError('solo_linked_pdf_version_scope')
+    visa_attachments = {'visa_hotels', 'visa_kutaisi'} & set(evidence)
+    if version == 4:
+        from solo_visa_hotels import CAMPAIGN as HOTEL_CAMPAIGN, source_fields as hotel_fields
+        from solo_visa_kutaisi import CAMPAIGN as KUTAISI_CAMPAIGN, source_fields as kutaisi_fields
+        adapters = {HOTEL_CAMPAIGN: ('visa_hotels', hotel_fields),
+                    KUTAISI_CAMPAIGN: ('visa_kutaisi', kutaisi_fields)}
+        binding = adapters.get(data['campaignId'])
+        if (binding is None or visa_attachments != {binding[0]}
+                or not isinstance(evidence.get(binding[0]), dict)):
+            raise ParseError('solo_linked_visa_version_scope')
+        binding[1](data, evidence[binding[0]])
+    elif visa_attachments:
+        raise ParseError('solo_linked_visa_version_scope')
     native = 'campaign:' + str(data['campaignId'])
     locale = 'ka' if evidence.get('terms_fallback') is not None else 'en'
     if (evidence.get('native') != native
@@ -126,7 +139,7 @@ def validate_evidence(evidence):
         raise ParseError('solo_offer_evidence_identity')
     page = evidence.get('page')
     if (not isinstance(page, dict)
-            or version == 3 and page.get('profile') != profile):
+            or version >= 3 and page.get('profile') != profile):
         raise ParseError('solo_page_evidence_identity')
     number, size, total, count, pages = (page.get(key) for key in
         ('page_number', 'page_size', 'total_items', 'item_count', 'total_pages'))
@@ -248,7 +261,11 @@ def source_fields(evidence):
     body = plain(terms_data['longDesc'] or '')
     if not body:
         raise ParseError('solo_full_conditions_missing', selector='result.offers[].longDesc')
-    if data['benefitName'] == 'OTHER' and not concrete_other(body):
+    hotel = None
+    if 'visa_hotels' in evidence:
+        from solo_visa_hotels import source_fields as hotel_fields
+        hotel = hotel_fields(data, evidence['visa_hotels'])
+    if data['benefitName'] == 'OTHER' and not concrete_other(body) and hotel is None:
         raise ExcludedOffer('no_concrete_partner_benefit')
     summary = plain(data.get('shortDesc') or '')
     first = body.splitlines()[0]
@@ -324,7 +341,7 @@ def source_fields(evidence):
     action = '\n'.join(line for line in body.splitlines() if re.search(
         r'\b(pay|payment|register|book|activate|download|present|purchase|SOLO|cardholders)\b', line, re.I))
     catalogue_filter = (urlencode(profile_filters(evidence['catalogue_profile']))
-                        if evidence['projection_version'] == 3 else 'productId=3')
+                        if evidence['projection_version'] >= 3 else 'productId=3')
     scope = {'source_product_codes': tokens(data['productCodes']),
              'source_segment_types': tokens(data.get('segmentTypes')),
              'source_benefit_type': data['benefitName'],
@@ -352,6 +369,32 @@ def source_fields(evidence):
         result['warnings'].extend(attachment['warnings'] + ['other_linked_terms_not_fetched'])
         result['document_details'] = attachment['document_details']
         result['locator'] += '; owned FAQ a[href]; PDF numbered questions'
+    if hotel is not None:
+        result['benefit'] = hotel['benefit']
+        result['terms'] = [dict(kind='partner_privilege', fragment=hotel['benefit'])]
+        result['conditions'] += '\n\n' + hotel['conditions']
+        result['activation'] += '\n\n' + hotel['activation']
+        result['scope']['visa_hotels'] = hotel['scope']
+        result['warnings'] = [warning for warning in result['warnings'] if warning != 'linked_terms_not_fetched']
+        result['warnings'].extend(hotel['warnings'])
+        if hotel['valid_until'] != result['valid_until']:
+            conflict = ['Visa: ' + hotel['valid_until'], 'Bank of Georgia: ' + result['valid_until']]
+            result['date_conflict_evidence'].extend(conflict)
+            result['warnings'].append('source_date_conflict')
+            result['conditions'] += '\nСрок требует уточнения: ' + '; '.join(conflict)
+            result['valid_until'] = min(hotel['valid_until'], result['valid_until'])
+        result['locator'] += '; bank-owned Visa href; main richtext privilege and conditions lists'
+    if 'visa_kutaisi' in evidence:
+        from solo_visa_kutaisi import source_fields as kutaisi_fields
+        attachment = kutaisi_fields(data, evidence['visa_kutaisi'])
+        result['conditions'] += '\n\n' + attachment['conditions']
+        result['activation'] += '\n\n' + attachment['activation']
+        result['scope']['visa_kutaisi'] = attachment['scope']
+        result['warnings'] = [warning for warning in result['warnings'] if warning != 'linked_terms_not_fetched']
+        result['warnings'].extend(attachment['warnings'])
+        result['date_conflict_evidence'].extend(attachment['date_conflict_evidence'])
+        result['document_details'] = attachment['document_details']
+        result['locator'] += '; bank-owned Visa offer; owned Operational Information Checklist PDF'
     return result
 
 
@@ -468,7 +511,7 @@ async def collect(client, cfg, report, now, limit):
     profiles = selected_profiles(cfg)
     offers, inventory, blocked, pages, profile_coverage, memberships = await catalogue_union(
         client, profiles, report)
-    rows, excluded, fallback_reads, pdf_reads = [], {}, [], []
+    rows, excluded, fallback_reads, pdf_reads, html_reads = [], {}, [], [], []
     processed = 0
     for native, evidence in offers.items():
         if native in blocked:
@@ -511,6 +554,26 @@ async def collect(client, cfg, report, now, limit):
                                   'final_url': attachment['final_url'],
                                   'document_sha256': attachment['document_sha256'],
                                   'pages': len(attachment['pages'])})
+            from solo_visa_hotels import CAMPAIGN as HOTEL_CAMPAIGN, URL as HOTEL_URL, collect as collect_hotels
+            if item['campaignId'] == HOTEL_CAMPAIGN:
+                phase, active_request_url = 'linked_html', HOTEL_URL
+                attachment, response_sha = await collect_hotels(client, item)
+                evidence['projection_version'] = 4
+                evidence['visa_hotels'] = attachment
+                html_reads.append({'native': native, 'url': HOTEL_URL, 'response_html_sha256': response_sha,
+                                   'owner_sha256': attachment['owner_sha256']})
+            from solo_visa_kutaisi import CAMPAIGN as KUTAISI_CAMPAIGN, API_URL as KUTAISI_API, collect as collect_kutaisi
+            if item['campaignId'] == KUTAISI_CAMPAIGN:
+                phase, active_request_url = 'linked_pdf', KUTAISI_API
+                attachment = await collect_kutaisi(client, item)
+                evidence['projection_version'] = 4
+                evidence['visa_kutaisi'] = attachment
+                pdf_reads.append({'native': native, 'url': attachment['url'],
+                                  'visa_url': attachment['visa_url'],
+                                  'visa_api_url': attachment['visa_api_url'],
+                                  'api_sha256': attachment['api_sha256'],
+                                  'document_sha256': attachment['document_sha256'],
+                                  'pages': len(attachment['pages'])})
             rows.append(make_record(SOURCE, evidence, now))
         except ExcludedOffer as exc:
             excluded[native] = str(exc)
@@ -520,6 +583,7 @@ async def collect(client, cfg, report, now, limit):
             if stops_catalog(exc):
                 break
     coverage = dict(pages=pages, fallback_reads=fallback_reads, linked_pdf_reads=pdf_reads,
+                    linked_html_reads=html_reads,
                     scope='public_SOLO_and_reviewed_card_catalogues_not_personal_entitlement',
                     source_language='en', profiles=profile_coverage, memberships=memberships,
                     expected_total=len(inventory) if all(p['complete'] for p in profile_coverage) else None)

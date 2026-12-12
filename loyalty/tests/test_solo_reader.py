@@ -28,6 +28,7 @@ class SoloReaderTests(unittest.TestCase):
             'campaign:15370': 'travel insurance',
             'campaign:15372': 'Concierge',
             'campaign:15388': 'Fast Track',
+            'campaign:15392': '$25 food or beverage voucher',
             'campaign:16445': 'discount',
             'campaign:16999': '3 nights instead of 4',
             'campaign:17006': '3 nights instead of 4',
@@ -41,14 +42,13 @@ class SoloReaderTests(unittest.TestCase):
                 self.assertIn(literal, row[2])
 
     def test_complete_source_inventory_accounts_for_future_and_generic_ads(self):
-        self.assertEqual(len(self.rows), 105)
+        self.assertEqual(len(self.rows), 106)
         self.assertEqual(self.report['errors'], [])
         inventory = self.report['native_inventory_v1']
         self.assertTrue(inventory['complete'])
         self.assertEqual(inventory['excluded'], {
             'campaign:20436': 'not_started_offer',
             'campaign:20456': 'not_started_offer',
-            'campaign:15392': 'no_concrete_partner_benefit',
             'campaign:18824': 'no_concrete_partner_benefit',
         })
         for native, item in self.normalized.items():
