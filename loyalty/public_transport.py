@@ -9,7 +9,7 @@ from urllib.parse import parse_qsl, urljoin, urlsplit
 from bs4 import BeautifulSoup
 from model import clean_url
 from normalized import BLOCKED
-from source_diagnostics import ReadError, ParseError, mark_read_failure
+from source_diagnostics import ReadError, ParseError, api_request_reason, mark_read_failure
 from playwright.async_api import Error as BrowserError, TimeoutError as BrowserTimeout
 
 
@@ -23,10 +23,11 @@ def retryable_read_error(exc: Exception) -> bool:
     if not isinstance(exc, BrowserError):
         return False
     message = str(exc)
-    if message.startswith('APIRequestContext.') and re.search(r'\bgetaddrinfo EAI_AGAIN\b', message):
-        return True
-    return bool(re.search(r"net::ERR_(?:CONNECTION_TIMED_OUT|CONNECTION_RESET|NETWORK_CHANGED|EMPTY_RESPONSE)\b",
-                          message))
+    if message.startswith('APIRequestContext.'):
+        return api_request_reason(message) in ('dns_temporary_failure', 'connection_reset')
+    first_line = message.split('\n', 1)[0].rstrip('\r')
+    return bool(re.match(r"^(?:(?:Page|Frame)\.[A-Za-z]+:[ \t]*)?net::ERR_(?:CONNECTION_TIMED_OUT|CONNECTION_RESET|NETWORK_CHANGED|EMPTY_RESPONSE)(?=$|[ \t])",
+                         first_line))
 
 
 def allowed_request(url: str, host: str) -> bool:

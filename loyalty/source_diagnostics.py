@@ -31,8 +31,10 @@ _API_MESSAGES = {
 }
 
 
-def _api_request_reason(first_line):
+def api_request_reason(message):
+    """Return a bounded Node cause shared by diagnostics and read retry policy."""
     # Match the leading Node error only: URLs, headers and Call log are not causes.
+    first_line = message.split('\n', 1)[0].rstrip('\r')
     match = re.fullmatch(r'APIRequestContext\.(?:fetch|get|post|head|put|patch|delete):[ \t]*(.*)', first_line)
     if not match:
         return None
@@ -153,7 +155,7 @@ def error_record(exc, phase, url=''):
     reason = value if _CODE.fullmatch(value) and not browser_error else type(exc).__name__
     first_line = value.split('\n', 1)[0].rstrip('\r')
     if first_line.startswith('APIRequestContext.'):
-        reason = _api_request_reason(first_line) or type(exc).__name__
+        reason = api_request_reason(value) or type(exc).__name__
     else:
         marker = _MARKER.match(first_line)
         if marker:

@@ -4,6 +4,7 @@ import hashlib, re
 from bs4 import BeautifulSoup
 from public_reward_projection import plain, one, make_record
 from normalized import number, percent_spans
+from source_diagnostics import error_record
 
 SOURCE = 'mantera_moments'
 URL = 'https://lk.manteratravel.ru/faq'
@@ -79,6 +80,12 @@ def tier_parts(line):
 
 
 def source_fields(e):
+    if e.get('kind') == 'resort_partner':
+        from mantera_resort import source_fields as resort_fields
+        return resort_fields(e)
+    if e.get('kind') == 'rules_tier':
+        from mantera_rules import source_fields as rules_fields
+        return rules_fields(e)
     if e.get('kind') == 'public_partner':
         from mantera_partners import source_fields as partner_fields
         return partner_fields(e)
@@ -173,32 +180,101 @@ def parse(raw, observed_at):
 async def collect(client, cfg, report, observed_at, limit):
     if cfg['url'] != URL or cfg['id'] != SOURCE: raise ValueError('mantera_config_identity')
     from read_budget import within_source_budget
-    records = parse(await within_source_budget(client, lambda:client.read(URL)), observed_at)
+    records = []
+    faq_coverage = 'all_current_FAQ_tiers'
+    try:
+        records = parse(await within_source_budget(client, lambda:client.read(URL)), observed_at)
+    except Exception as exc:
+        report['errors'].append(error_record(exc, 'faq', URL))
+        faq_coverage = 'FAQ_unavailable'
     if len(records)+1 > limit: raise RuntimeError('mantera_record_limit')
     from public_transport import PublicSource
     import mantera_hotel
+    pages = {}
+    coverage = [faq_coverage]
     try:
         async with PublicSource(client.browser,mantera_hotel.URL) as hotel:
             hotel.deadline=getattr(client,'deadline',float('inf'))
-            record=mantera_hotel.parse(await within_source_budget(hotel,lambda:hotel.read(mantera_hotel.URL)),observed_at)
+            raw = await within_source_budget(hotel, lambda:hotel.read(mantera_hotel.URL))
+            pages[mantera_hotel.URL] = raw
+            record=mantera_hotel.parse(raw,observed_at)
             records.append(record)
+            coverage.append('independent_Congress_page')
     except Exception as exc:
-        report['errors'].append({'phase':'hotel_public_page','url':mantera_hotel.URL,'reason':str(exc)[:140] if isinstance(exc,(RuntimeError,ValueError)) else type(exc).__name__})
+        report['errors'].append(error_record(exc, 'hotel_public_page', mantera_hotel.URL))
+        coverage.append('Congress_unavailable')
     import mantera_partners
+    # Read this independent page once even when the Sochi Park roster refuses
+    # access. Its raw text is reused by the pair parser, never carried in errors.
     try:
-        partners, inventory = await mantera_partners.collect(
-            client.browser, getattr(client, 'deadline', float('inf')), observed_at)
+        async with PublicSource(client.browser, mantera_partners.RESORT_URL) as resort:
+            resort.deadline = getattr(client, 'deadline', float('inf'))
+            pages[mantera_partners.RESORT_URL] = await within_source_budget(
+                resort, lambda:resort.read(mantera_partners.RESORT_URL))
+    except Exception as exc:
+        error = error_record(exc, 'public_partner_inventory', mantera_partners.RESORT_URL)
+        error['url'] = mantera_partners.RESORT_URL
+        report['errors'].append(error)
+        coverage.append('Resort_unavailable')
+    else:
+        resort_raw = pages[mantera_partners.RESORT_URL]
+        partners = []
+        try:
+            partners, inventory = await mantera_partners.collect(
+                client.browser, getattr(client, 'deadline', float('inf')), observed_at, resort_raw=resort_raw)
+        except Exception as exc:
+            failed_url = exc.source_url if isinstance(exc, mantera_partners.PartnerSourceError) else mantera_partners.ROSTER_URL
+            cause = exc.__cause__ if isinstance(exc, mantera_partners.PartnerSourceError) and exc.__cause__ else exc
+            error = error_record(cause, 'public_partner_inventory', failed_url)
+            error['url'] = failed_url
+            if isinstance(exc, mantera_partners.PartnerSourceError) and exc.source_urls:
+                error['source_urls'] = exc.source_urls
+            report['errors'].append(error)
+            coverage.append('public_partner_inventory_unavailable')
+            # A separately published named participant list is useful evidence,
+            # but has its own IDs and cannot authorize roster retirement.
+            if BeautifulSoup(resort_raw, 'html.parser').select_one('.filter-cards-carousel'):
+                try:
+                    from mantera_resort import parse as parse_resort
+                    partners = parse_resort(resort_raw, observed_at, exclude_congress=any(
+                        row['native_id'] == 'hotel:mantera-resort-congress' for row in records))
+                    coverage.append('independent_Resort_named_participants')
+                except Exception as resort_exc:
+                    report['errors'].append(error_record(resort_exc, 'resort_named_participants', mantera_partners.RESORT_URL))
+            else:
+                coverage.append('Resort_named_participant_block_unavailable')
+        else:
+            report['mantera_public_inventory'] = inventory
+            coverage.append('public_named_participants_and_scoped_resort_redemption')
         if len(records) + len(partners) > limit:
             raise RuntimeError('mantera_record_limit')
         records.extend(partners)
-        report['mantera_public_inventory'] = inventory
-    except Exception as exc:
-        failed_url = exc.source_url if isinstance(exc, mantera_partners.PartnerSourceError) else mantera_partners.ROSTER_URL
-        error = {'phase':'public_partner_inventory', 'url':failed_url,
-            'reason':str(exc)[:140] if isinstance(exc,(RuntimeError,ValueError)) else type(exc).__name__}
-        if isinstance(exc, mantera_partners.PartnerSourceError) and exc.source_urls:
-            error['source_urls'] = exc.source_urls
-        report['errors'].append(error)
+    if faq_coverage == 'FAQ_unavailable':
+        # A document must still be linked by a freshly read official parent.
+        # Select one publication before any GET; never change copies after a
+        # refusal, and do not infer general rules from a hotel's local terms.
+        from mantera_rules import PDF_LINKS, parse as parse_rules
+        document = next(((parent, url, pages[parent]) for parent, url in PDF_LINKS.items()
+                         if parent in pages and any(a.get('href') == url for a in
+                            BeautifulSoup(pages[parent], 'html.parser').select('a[href]'))), None)
+        if document:
+            parent, url, raw = document
+            rules = []
+            try:
+                async with PublicSource(client.browser, url) as source:
+                    source.deadline = getattr(client, 'deadline', float('inf'))
+                    data = await within_source_budget(source, lambda:source.read_pdf(url))
+                    rules = parse_rules(data, observed_at, url=url, parent_url=parent,
+                                        parent_sha256=hashlib.sha256(raw.encode()).hexdigest())
+                coverage.append('independent_published_programme_rules')
+            except Exception as exc:
+                report['errors'].append(error_record(exc, 'published_programme_rules', url))
+                coverage.append('published_programme_rules_unavailable')
+            if len(records) + len(rules) > limit:
+                raise RuntimeError('mantera_record_limit')
+            records.extend(rules)
+        else:
+            coverage.append('published_programme_rules_link_unavailable')
     report['discovered'] = len(records)+len(report['errors'])
-    report['coverage'] = 'all_current_FAQ_tiers;independent_Congress_page;public_named_participants_and_scoped_resort_redemption;not_all_group_businesses'
+    report['coverage'] = ';'.join([*coverage, 'not_all_group_businesses'])
     return records

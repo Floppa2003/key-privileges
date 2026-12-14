@@ -318,11 +318,14 @@ def parse_pair(roster_raw, resort_raw, observed_at):
     return records, inventory
 
 
-async def collect(browser, deadline, observed_at):
+async def collect(browser, deadline, observed_at, *, resort_raw=None):
     from public_transport import PublicSource
     from read_budget import within_source_budget
     pages = []
     for url in (ROSTER_URL, RESORT_URL):
+        if url == RESORT_URL and resort_raw is not None:
+            pages.append(resort_raw)
+            continue
         try:
             async with PublicSource(browser, url) as client:
                 client.deadline = deadline

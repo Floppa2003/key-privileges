@@ -99,6 +99,65 @@ class PublicRequestPathTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(client.context.request.fetch.await_count, attempts)
                 self.assert_endpoint(row)
 
+    async def test_node_reset_recovers_regions_without_mutating_request(self):
+        regions = {'elements': [{'id': 1, 'name': 'Москва'}]}
+        client = self.client(body=json.dumps(regions))
+        fetch = client.context.request.fetch
+        fetch.side_effect = [BrowserError('APIRequestContext.fetch: read ECONNRESET' + PRIVATE_LOG),
+                             fetch.return_value]
+        with patch('public_transport.asyncio.sleep', new=AsyncMock()):
+            data = await client.json(REQUEST)
+        self.assertEqual(data, regions)
+        self.assertEqual(fetch.await_count, 2)
+        self.assertEqual(fetch.await_args_list[0], fetch.await_args_list[1])
+        self.assertEqual(fetch.await_args_list[0].args, (REQUEST,))
+        self.assertEqual(fetch.await_args_list[0].kwargs,
+                         {'timeout': 20000, 'method': 'GET', 'data': None, 'headers': {}})
+
+    async def test_node_reset_exhaustion_keeps_three_attempts_and_last_error(self):
+        failures = [BrowserError('APIRequestContext.fetch: read ECONNRESET' + PRIVATE_LOG) for _ in range(3)]
+        client = self.client()
+        fetch = client.context.request.fetch
+        fetch.side_effect = [*failures, fetch.return_value]
+        caught, row = await self.failure(client)
+        self.assertIs(caught, failures[-1])
+        self.assertEqual((row['reason'], row['category'], row.get('operation')),
+                         ('connection_reset', 'transport', 'public_request'))
+        self.assertEqual(fetch.await_count, 3)
+        self.assertTrue(all(call == fetch.await_args_list[0] for call in fetch.await_args_list))
+        self.assert_endpoint(row)
+
+    async def test_other_network_errors_and_call_log_markers_do_not_retry(self):
+        messages = (
+            'APIRequestContext.fetch: Client network socket disconnected before secure TLS connection was established',
+            'APIRequestContext.fetch: unable to verify the first certificate',
+            'APIRequestContext.fetch: CERT_HAS_EXPIRED',
+            'APIRequestContext.fetch: socket hang up',
+            'APIRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:443',
+            'APIRequestContext.fetch: unknown failure\nCall log:\n  - GET https://private.test/?hint=getaddrinfo EAI_AGAIN',
+            'APIRequestContext.fetch: unknown failure\nCall log:\n  - GET https://private.test/?hint=net::ERR_CONNECTION_RESET',
+            'APIRequestContext.fetch: request failed for https://private.test/?hint=net::ERR_CONNECTION_RESET',
+            'APIRequestContext.fetch: request failed for https://private.test/?hint=read ECONNRESET',
+            'Page.goto: unknown failure\nCall log:\n  - GET https://private.test/?hint=net::ERR_CONNECTION_RESET',
+        )
+        for message in messages:
+            with self.subTest(message=message):
+                original = BrowserError(message)
+                client = self.client(request_error=original)
+                caught, row = await self.failure(client)
+                self.assertIs(caught, original)
+                self.assertEqual(client.context.request.fetch.await_count, 1)
+                self.assert_endpoint(row)
+
+    async def test_http_access_refusal_and_rate_limit_are_not_retried(self):
+        for status in (403, 429):
+            with self.subTest(status=status):
+                client = self.client(status=status, body='PRIVATE_TOKEN')
+                _, row = await self.failure(client)
+                self.assertEqual(row.get('http_status'), status)
+                self.assertEqual(client.context.request.fetch.await_count, 1)
+                self.assert_endpoint(row)
+
     async def test_response_body_failure_keeps_endpoint_and_status(self):
         for method in ('read', 'json'):
             with self.subTest(method=method):
