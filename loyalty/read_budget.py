@@ -33,5 +33,14 @@ async def within_source_budget(client, operation: Callable[[], Awaitable[T]]) ->
 
 def stops_catalog(exc: Exception) -> bool:
     """Do not continue sending new card requests after a rate limit or deadline."""
-    return isinstance(exc, RuntimeError) and str(exc) in (
-        'source_time_budget_reached', 'http_429')
+    if isinstance(exc, RuntimeError) and str(exc) in ('source_time_budget_reached', 'http_429'):
+        return True
+    diagnostic = getattr(exc, 'diagnostic', {})
+    status = diagnostic.get('http_status') if isinstance(diagnostic, dict) else None
+    if type(status) is int and 100 <= status <= 599:
+        return status == 429
+    # Keep SDK imports out of the shared budget helper's import-time path.
+    # Received headers still bind a body reset/timeout to its actual status.
+    from playwright.async_api import Error as BrowserError
+    from source_diagnostics import api_request_http_status
+    return isinstance(exc, BrowserError) and api_request_http_status(str(exc)) == 429
