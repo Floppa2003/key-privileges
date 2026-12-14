@@ -132,6 +132,35 @@ class IndependentResortTests(unittest.IsolatedAsyncioTestCase):
 
 
 class ResortProjectionTests(unittest.TestCase):
+    def test_own_participation_date_controls_the_reader_period_and_status(self):
+        for date_text, start, status in (
+            ('01.01.2027', '2027-01-01', 'Ещё не началось'),
+            ('13.12.2026', '2026-12-13', 'Срок не указан'),
+            ('14.12.2026', '2026-12-14', 'Срок не указан'),
+        ):
+            with self.subTest(participation=date_text):
+                soup = BeautifulSoup(html('mantera-resort-independent.html'), 'html.parser')
+                soup.select_one('.filter-card-about span').string = 'участник с ' + date_text
+                row = resort.parse(str(soup), NOW)[0]
+                self.assertEqual(row['valid_from'], start)
+                self.assertEqual(row['observed_at'], NOW)
+                report = dict(source_id=mantera.SOURCE, name=mantera.PROGRAM, root=resort.URL,
+                              status='partial', normalized=1, discovered=1, failed=1,
+                              coverage='test-only:participation-date', region=None,
+                              errors=[{'reason': 'test_only'}], observed_at=NOW)
+                payload = dict(schema_version=2, run_id='test-only:participation-date',
+                               observed_at=NOW, sources=[report], records=[row])
+                view, reason = reader(prepare(payload)['parser_offers'][0], NOW[:10])
+                self.assertIsNone(reason)
+                self.assertEqual(view[6], 'с ' + start)
+                self.assertEqual(view[12], status)
+
+    def test_invalid_participation_date_fails_closed(self):
+        soup = BeautifulSoup(html('mantera-resort-independent.html'), 'html.parser')
+        soup.select_one('.filter-card-about span').string = 'участник с 31.02.2027'
+        with self.assertRaises(ValueError):
+            resort.parse(str(soup), NOW)
+
     def test_only_named_redemption_hotels_receive_numeric_rates(self):
         rows = resort.parse(html('mantera-resort-independent.html'), NOW, exclude_congress=True)
         self.assertEqual(len(rows), 17)

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from playwright.async_api import Error as BrowserError
+from playwright.async_api import Error as BrowserError, TimeoutError as BrowserTimeout
 from public_transport import PublicSource
 from source_diagnostics import error_record
 
@@ -103,7 +103,7 @@ class PublicRequestPathTests(unittest.IsolatedAsyncioTestCase):
         regions = {'elements': [{'id': 1, 'name': 'Москва'}]}
         client = self.client(body=json.dumps(regions))
         fetch = client.context.request.fetch
-        fetch.side_effect = [BrowserError('APIRequestContext.fetch: read ECONNRESET' + PRIVATE_LOG),
+        fetch.side_effect = [BrowserError('APIRequestContext.fetch: read ECONNRESET' + PRIVATE_LOG + '\n  - ← 200 OK'),
                              fetch.return_value]
         with patch('public_transport.asyncio.sleep', new=AsyncMock()):
             data = await client.json(REQUEST)
@@ -158,6 +158,34 @@ class PublicRequestPathTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(client.context.request.fetch.await_count, 1)
                 self.assert_endpoint(row)
 
+    async def test_refusal_headers_prevent_retry_when_body_resets_or_times_out(self):
+        for status in (403, 429):
+            for failure_type, detail in ((BrowserError, 'read ECONNRESET'),
+                                         (BrowserTimeout, 'Timeout 20000ms exceeded.')):
+                with self.subTest(status=status, failure_type=failure_type):
+                    original = failure_type('APIRequestContext.fetch: ' + detail + PRIVATE_LOG
+                                            + f'\n  - ← {status} Refused\n  - set-cookie: PRIVATE_TOKEN')
+                    client = self.client(request_error=original)
+                    caught, row = await self.failure(client)
+                    self.assertIs(caught, original)
+                    self.assertEqual(client.context.request.fetch.await_count, 1)
+                    self.assertEqual(row.get('http_status'), status)
+                    if status == 429:
+                        self.assertEqual(row['category'], 'rate_limited')
+                        self.assertEqual(row['reason'], 'connection_reset' if failure_type is BrowserError else 'TimeoutError')
+                    self.assert_endpoint(row)
+
+    async def test_url_or_header_value_cannot_supply_a_refusal_status(self):
+        for line in ('  - GET https://private.test/?hint=← 403',
+                     '  - x-note: ← 403 Forbidden'):
+            with self.subTest(line=line):
+                original = BrowserError('APIRequestContext.fetch: read ECONNRESET' + PRIVATE_LOG + '\n' + line)
+                client = self.client(request_error=original)
+                _, row = await self.failure(client)
+                self.assertEqual(client.context.request.fetch.await_count, 3)
+                self.assertNotIn('http_status', row)
+                self.assert_endpoint(row)
+
     async def test_response_body_failure_keeps_endpoint_and_status(self):
         for method in ('read', 'json'):
             with self.subTest(method=method):
@@ -166,6 +194,18 @@ class PublicRequestPathTests(unittest.IsolatedAsyncioTestCase):
                 caught, row = await self.failure(client, method)
                 self.assertIs(caught, original)
                 self.assertEqual((row.get('operation'), row.get('http_status')), ('response_body', 200))
+                self.assertEqual(client.context.request.fetch.await_count, 1)
+                self.assert_endpoint(row)
+
+    async def test_rate_limit_category_survives_response_body_failure(self):
+        for method in ('read', 'json'):
+            with self.subTest(method=method):
+                original = BrowserError('APIResponse.text: failed' + PRIVATE_LOG)
+                client = self.client(status=429, body_error=original)
+                caught, row = await self.failure(client, method)
+                self.assertIs(caught, original)
+                self.assertEqual((row['category'], row.get('http_status'), row.get('operation')),
+                                 ('rate_limited', 429, 'response_body'))
                 self.assertEqual(client.context.request.fetch.await_count, 1)
                 self.assert_endpoint(row)
 

@@ -117,6 +117,7 @@ def source_fields(e):
         warnings.append('unresolved_redemption_names_preserved_in_source_clause')
     return dict(native=native_id(name), program=PROGRAM, partner=name, title=PROGRAM + ' → ' + name,
                 benefit=benefit, conditions='\n'.join(conditions), activation=source['registration'],
+                valid_from=datetime.strptime(card['participation'][-10:], '%d.%m.%Y').date().isoformat(),
                 url=URL, category='Партнёры / бонусы', link_kind='page_block', locator=HEADING + '; ' + name,
                 terms=terms, scope={'partner': name, 'eligibility_not_verified': True,
                                     'redemption_publicly_supported': can_redeem}, warnings=warnings,

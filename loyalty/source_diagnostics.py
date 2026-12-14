@@ -45,6 +45,16 @@ def api_request_reason(message):
     return _API_CODES.get(code[1]) if code else None
 
 
+def api_request_http_status(message):
+    """Keep a received API status even if reading its body reset or timed out."""
+    if not message.startswith('APIRequestContext.'):
+        return None
+    # Playwright records this dedicated line when headers arrive. A URL/header
+    # value containing a status number is not an HTTP status observation.
+    statuses = re.findall(r'^[ \t]*-[ \t]+←[ \t]+([1-5][0-9]{2})(?:[ \t].*)?$', message, re.M)
+    return int(statuses[-1]) if statuses else None
+
+
 def _request_path(url):
     # The caller supplies its public URL; never recover URLs from exception text.
     if not isinstance(url, str) or not url:
@@ -165,10 +175,17 @@ def error_record(exc, phase, url=''):
     if reason == type(exc).__name__ and result['category'] == 'extraction':
         result['category'] = 'unknown'
     result.update(getattr(exc, 'diagnostic', {}))
+    api_status = api_request_http_status(value)
+    if api_status is not None:
+        result.setdefault('http_status', api_status)
     result['exception_chain'] = safe_exception_chain(exc)
     status = re.search(r'(?:^|_)http_([1-5]\d\d)$', reason)
     if status:
         result['http_status'] = int(status[1])
+    # A broken body does not erase the rate limit already received in headers.
+    # Keep the original transport reason alongside the controlling HTTP status.
+    if result.get('http_status') == 429:
+        result['category'] = 'rate_limited'
     return result
 
 

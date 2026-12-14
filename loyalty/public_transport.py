@@ -9,7 +9,7 @@ from urllib.parse import parse_qsl, urljoin, urlsplit
 from bs4 import BeautifulSoup
 from model import clean_url
 from normalized import BLOCKED
-from source_diagnostics import ReadError, ParseError, api_request_reason, mark_read_failure
+from source_diagnostics import ReadError, ParseError, api_request_http_status, api_request_reason, mark_read_failure
 from playwright.async_api import Error as BrowserError, TimeoutError as BrowserTimeout
 
 
@@ -18,6 +18,8 @@ CONTENT_READY_JS = "selectors => (Array.isArray(selectors) ? selectors : [select
 
 def retryable_read_error(exc: Exception) -> bool:
     """Transient transport failures only; never authentication, TLS or policy errors."""
+    if isinstance(exc, BrowserError) and api_request_http_status(str(exc)) in (401,403,407,429,451):
+        return False
     if isinstance(exc, (TimeoutError, BrowserTimeout)):
         return True
     if not isinstance(exc, BrowserError):

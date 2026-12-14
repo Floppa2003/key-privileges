@@ -38,6 +38,7 @@ PDF = 'https://directus.krasnayapolyanaresort.ru/assets/d9c13b93-6c44-443e-8ae0-
 def fixture():
     # Short synthetic restrictions, with the reviewed ownership and clause shape.
     clauses = {
+        '1.5': 'Преимущества программы запрещено использовать в предпринимательской деятельности.',
         '2.1': 'Бонусная система. Бонусы не являются денежными средствами и не подлежат обмену на наличные деньги.',
         '2.5': 'Организатор – Общество с ограниченной ответственностью «Мантера Трэвел».',
         '3.2': 'Участники должны достигнуть возраста 18 лет.',
@@ -58,8 +59,10 @@ def fixture():
         clauses['4.' + str(i + 1)] = clause
     clauses.update({
         '4.6': 'Ограничение на оплату бонусами действует при каждой покупке. Но внутри транзакции могут быть товары и услуги, на которые расчеты бонусами не распространяются.',
+        '4.7': 'Организатор может повысить уровень на период маркетингового мероприятия. Такое повышение является временным и действует только в течение этого мероприятия.',
         '5.4': 'Новый статус действует 365 дней с момента повышения.',
         '5.5': 'Уровень после периода зависит от оборота; Гость является базовым.',
+        '6.1': 'Достигнутый Статус Участника действует в текущем периоде и сохраняется на следующие 365 дней (12 месяцев).',
         '6.2': 'Статус необходимо подтвердить покупками за следующий период.',
         '6.3': 'При отсутствии активности 24 месяца бонусы обнуляются.',
         '7.1': 'Предъявите Бонусную карту или QR-код; покупка должна соответствовать условиям Программы.',
@@ -73,6 +76,7 @@ def fixture():
         '7.9': 'Перечень исключений публикуется отдельно.',
         '7.11': 'Начисление зависит от правил Партнёров и ограничений.',
         '8.2': 'Настоящая редакция Положения применяется с 1 декабря 2026 года.',
+        '8.3': 'Изменение порогов не изменяет установленного срока действия ранее присвоенного Статуса. Подтверждение, повышение и понижение Статуса с 1 декабря 2026 года используют новые пороги и порядок разделов 5 и 6.',
     })
     return 'Положение о Единой программе лояльности «Мантера Моменты»\n' + '\n'.join(
         key + '. ' + value for key, value in clauses.items())
@@ -142,6 +146,30 @@ class ManteraRulesTests(unittest.TestCase):
             self.assertIn('Каждый Партнёр может', reader[5])
             self.assertFalse(row['native_id'].startswith('tier:'))
 
+    def test_transition_qualifiers_reach_reader_without_changing_tier_identity_rates_or_dates(self):
+        rows = self.rows()
+        qualifiers = ('предпринимательской деятельности',
+                      'Такое повышение является временным',
+                      'действует в текущем периоде',
+                      'не изменяет установленного срока действия ранее присвоенного Статуса')
+        for row in rows:
+            conditions = row['conditions_text']
+            self.assertEqual(conditions.count('Пункт 8.2.'), 1)
+            self.assertIn('Пункт 8.3.', conditions)
+            self.assertLess(conditions.index('Пункт 8.2.'), conditions.index('Пункт 8.3.'))
+            view, reason = record_row(common(row), NOW[:10])
+            self.assertIsNone(reason)
+            for qualifier in qualifiers:
+                self.assertIn(qualifier, conditions)
+                self.assertIn(qualifier, view[5])
+        changed = self.rows(fixture().replace(
+            'в течение этого мероприятия', 'в течение отдельно указанного периода этого мероприятия'))
+        stable = ('id', 'native_id', 'benefit_text', 'observed_at', 'valid_from', 'valid_until')
+        for before, after in zip(rows, changed):
+            self.assertEqual({key: before[key] for key in stable}, {key: after[key] for key in stable})
+            self.assertNotEqual(before['conditions_text'], after['conditions_text'])
+            self.assertIn('отдельно указанного периода', after['conditions_text'])
+
     def test_reviewed_pdf_mirrors_keep_tier_ids_and_separate_document_origin(self):
         first = self.rows()
         parent = 'https://manteracongress.ru/loyalty-program'
@@ -162,7 +190,7 @@ class ManteraRulesTests(unittest.TestCase):
         self.assertEqual(len(common(rows[0])['benefits']), 2)
 
     def test_missing_or_negated_material_restrictions_fail_closed(self):
-        for clause in ('4.6', '7.7'):
+        for clause in ('1.5', '4.6', '4.7', '6.1', '7.7', '8.3'):
             with self.subTest(clause=clause):
                 text = '\n'.join(line for line in fixture().splitlines() if not line.startswith(clause + '. '))
                 with self.assertRaisesRegex(ValueError, 'required_clauses'):
