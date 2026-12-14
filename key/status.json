@@ -1,48 +1,48 @@
 {
   "schema_version": 2,
   "ok": true,
-  "fetched_at": "2026-12-13T21:29:53.528Z",
-  "completed_at": "2026-12-13T21:33:57.234Z",
+  "fetched_at": "2026-12-14T13:59:39.041Z",
+  "completed_at": "2026-12-14T14:03:43.457Z",
   "request_id": null,
   "triggered_by": "schedule",
   "partner_count": 23,
   "special_offer_count": 5,
   "remote_ok": true,
   "source_mode": "netlify+supabase",
-  "content_sha256": "23df552a46c04db75e07d61ff8446ca0a5ebabbb692009c63b0f1fea501d1c86",
+  "content_sha256": "ef336265da8f3c00c82f34c17a1fa204ad72c164cd127fb668bf9255f36008cc",
   "hotel_collection_coverage": {
     "hotel_index": {
       "complete": true,
       "cities": 48,
       "destinations": 2054,
-      "hotels": 5599,
+      "hotels": 5598,
       "hotels_without_programmes": 56,
-      "programme_links": 10056,
-      "programme_links_with_terms": 8485,
+      "programme_links": 10055,
+      "programme_links_with_terms": 8484,
       "programme_links_without_terms": 1571,
-      "unique_hotel_programmes": 10052,
+      "unique_hotel_programmes": 10051,
       "duplicate_programme_links": 4
     },
     "public_offers": {
       "scope": "public-property",
-      "as_of_date": "2026-12-13",
+      "as_of_date": "2026-12-14",
       "complete": true,
-      "planned": 965,
-      "succeeded": 965,
+      "planned": 964,
+      "succeeded": 964,
       "failed": 0,
       "not_attempted": 0,
       "failed_properties": [],
       "not_attempted_properties": [],
-      "active_offer_count": 1546,
+      "active_offer_count": 1545,
       "receipt_budget_bytes": 20000000,
-      "receipt_bytes_charged": 619017
+      "receipt_bytes_charged": 619329
     },
     "private_content_collected": false
   },
   "hotel_collection_provenance": {
-    "fetched_at": "2026-12-13T21:29:53.528Z",
-    "catalog_sha256": "04d78eecae9c82f624a14eaa8f1fd8d1032addbe11406c9aad0bad4703d36ab9",
-    "verified_receipt_count": 965
+    "fetched_at": "2026-12-14T13:59:39.041Z",
+    "catalog_sha256": "7076b689759155e00621e85613ca935b2e3a54db8eddd4f180a07eecc57b8c11",
+    "verified_receipt_count": 964
   },
   "warnings": []
 }
