@@ -3,8 +3,9 @@
 Each registered URL receives exactly one anonymous Playwright API GET, using a
 fresh Chromium context as in collection. Redirects and retries are disabled;
 in particular, a CAPTCHA redirect is observed without following or solving it.
-Only bounded public text, hashes, node counts and fixed boolean markers leave
-memory. Remove this temporary probe before merging the recovery branch.
+Only bounded public text, hashes, node counts, fixed boolean markers and a
+sanitized redirect destination leave memory. Remove this temporary probe before
+merging the recovery branch.
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, unquote_plus, urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Comment
 from playwright.async_api import async_playwright
@@ -35,6 +36,63 @@ CAPTCHA_SELECTORS = {
     'known_captcha_response_input': 'input[name="smart-token"], input[name="g-recaptcha-response"], input[name="h-captcha-response"]',
 }
 MAX_PARSE_BYTES = 6_000_000
+REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+
+
+def opaque_segment(value):
+    return (len(value) > 48 or re.fullmatch(r'[a-fA-F0-9]{16,}|\d{10,}', value) is not None
+            or re.fullmatch(r'[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}', value) is not None
+            or re.fullmatch(r'[A-Za-z0-9_+-]{24,}', value) is not None
+            or re.fullmatch(r'[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]*)?', value) is not None
+            or (len(value) >= 20 and re.fullmatch(r'[A-Za-z0-9_+-]+', value) is not None
+                and re.search(r'[A-Z]', value) is not None
+                and re.search(r'[a-z0-9]', value) is not None))
+
+
+def redirect_metadata(request_url, location):
+    """A Location projection: no userinfo, values, fragments or opaque IDs."""
+    if not location or not location.strip():
+        return None
+    result = {'origin': '[invalid]', 'path': '', 'query_keys': [], 'challenge': 'none'}
+    if len(location) > 8192:
+        return result
+    try:
+        target = urlsplit(urljoin(request_url, location))
+        if target.scheme not in ('http', 'https') or not target.hostname:
+            return result
+        host = target.hostname
+        if ':' in host:
+            host = '[' + host + ']'
+        else:
+            host = '.'.join('[REDACTED]' if opaque_segment(label) else label for label in host.split('.'))
+        result['origin'] = target.scheme + '://' + host + (':' + str(target.port) if target.port else '')
+        segments = []
+        for segment in target.path.split('/'):
+            decoded = unquote(segment)
+            unsafe = (opaque_segment(decoded) or re.search(r'[?&#=@\s\x00-\x1f]', decoded) is not None
+                      or '/' in decoded or '\\' in decoded)
+            segments.append('[REDACTED]' if unsafe else decoded)
+        result['path'] = '/'.join(segments)[:300]
+        keys = []
+        for part in target.query.split('&')[:20]:
+            key = unquote_plus(part.partition('=')[0])
+            if not key:
+                continue
+            safe = key if (re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.-]{0,39}', key)
+                           and not opaque_segment(key)) else '[REDACTED]'
+            if safe not in keys:
+                keys.append(safe)
+        result['query_keys'] = keys
+        path = target.path.casefold()
+        if re.search(r'(?:^|/)showcaptcha(?:/|$)', path):
+            result['challenge'] = 'showcaptcha_path'
+        elif '/cdn-cgi/challenge-platform/' in path:
+            result['challenge'] = 'cloudflare_challenge_path'
+        elif re.search(r'(?:^|/)captcha(?:/|$)', path):
+            result['challenge'] = 'captcha_path'
+    except (ValueError, TypeError):
+        return {'origin': '[invalid]', 'path': '', 'query_keys': [], 'challenge': 'none'}
+    return result
 
 
 def public_text(value, limit):
@@ -53,6 +111,7 @@ def empty_result(url):
     return {'status': None, 'request_path': urlsplit(url).path,
             'body_sha256': None, 'body_bytes': None, 'title': '',
             'visible_text_prefix': '', 'faq_nodes': {'mui_accordion': 0, 'sochi_accordion': 0},
+            'redirect': None,
             'markers': {**{key: False for key in CAPTCHA_SELECTORS},
                         'smartcaptcha_script': False, 'yandex_captcha_header': False,
                         'redirect_to_captcha': False}}
@@ -80,7 +139,7 @@ def summarize(url, status, raw, *, captcha_header=False, redirect_to_captcha=Fal
         if node.parent is not None:
             node.decompose()
     for node in soup.select('[style]'):
-        if re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', node.get('style', ''), re.I):
+        if node.parent is not None and re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', node.get('style', ''), re.I):
             node.decompose()
     for node in soup.find_all(string=lambda value: isinstance(value, Comment)):
         node.extract()
@@ -97,19 +156,20 @@ async def probe(browser, url):
                                                max_redirects=0, max_retries=0,
                                                fail_on_status_code=False)
         result['status'] = response.status
-        # Inspect only two header values in memory, retaining boolean markers.
-        # Never save headers, Location values, cookies, or response URLs.
+        # Inspect only two header values in memory. Keep a sanitized Location
+        # origin/path and key names, never a raw Location, query values or cookies.
         headers = response.headers
         captcha_header = headers.get('x-yandex-captcha', '').casefold() == 'captcha'
-        location = urljoin(url, headers.get('location', ''))
-        redirect_to_captcha = (response.status in (301, 302, 303, 307, 308)
-                               and re.search(r'(?:^|/)(?:showcaptcha|captcha)(?:/|$)',
-                                             urlsplit(location).path, re.I) is not None)
+        redirect = redirect_metadata(url, headers.get('location', '')) if response.status in REDIRECT_STATUSES else None
+        redirect_to_captcha = bool(redirect and redirect['challenge'] != 'none')
+        result['redirect'] = redirect
         result['markers'].update(yandex_captcha_header=captcha_header,
                                  redirect_to_captcha=redirect_to_captcha)
         raw = await response.body()
+        result.update(body_sha256=hashlib.sha256(raw).hexdigest(), body_bytes=len(raw))
         result = summarize(url, response.status, raw, captcha_header=captcha_header,
                            redirect_to_captcha=redirect_to_captcha)
+        result['redirect'] = redirect
     except Exception:
         # SDK exception messages can contain headers/URLs; preserve only the
         # already acquired status and bounded metadata, never the message.
