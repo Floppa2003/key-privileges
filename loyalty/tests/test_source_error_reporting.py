@@ -31,6 +31,26 @@ class AllRouteHealthTests(unittest.TestCase):
         self.assertFalse(r['healthy'])
         self.assertEqual(r['extraction_state'],'failed')
 
+    def test_unknown_public_request_keeps_its_category_in_health(self):
+        bundle = payload(kuper())
+        bundle['sources'].append(self.report('gorod_public', errors=[{
+            'phase': 'source', 'reason': 'Error', 'error_type': 'Error',
+            'category': 'unknown', 'operation': 'public_request',
+        }]))
+        row = next(row for row in health_summary(bundle) if row['source_id'] == 'gorod_public')
+        self.assertEqual(row['error_categories'], ['unknown'])
+        self.assertFalse(row['healthy'])
+        self.assertTrue(row['blocking'])
+        self.assertEqual(row['extraction_state'], 'failed')
+
+    def test_legacy_errors_without_category_are_classified_from_reason(self):
+        bundle = payload(kuper())
+        bundle['sources'].append(self.report('gorod_public', errors=[
+            {'phase': 'source', 'reason': 'http_503'},
+        ]))
+        row = next(row for row in health_summary(bundle) if row['source_id'] == 'gorod_public')
+        self.assertEqual(row['error_categories'], ['upstream_unavailable'])
+
     def test_probe_is_explicitly_not_an_implemented_collector(self):
         b=payload(kuper());b['sources'].append(self.report('aeroflot'))
         r=next(r for r in health_summary(b) if r['source_id']=='aeroflot')

@@ -60,6 +60,8 @@ def check_response(status: int, body: str) -> None:
     leading=soup.get_text(' ',strip=True)[:350] if soup else body[:350]
     if headline.casefold() == 'request rejected' and 'the requested url was rejected' in leading.casefold():
         raise ReadError('access_challenge', status=status, body=body)
+    if headline.casefold() == 'вы не робот?' and soup.select_one('form#checkbox-captcha-form'):
+        raise ReadError('access_challenge', status=status, body=body)
     if BLOCKED.search(headline) or BLOCKED.search(leading) or re.search(
             r'доступ.{0,90}ограничен.{0,40}владельцем|доступ.{0,90}запрещ[её]н.{0,40}владельцем',
             leading, re.I):

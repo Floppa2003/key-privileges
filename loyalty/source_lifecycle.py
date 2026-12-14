@@ -222,7 +222,7 @@ def health_summary(bundle, *, expected_sources=None):
         complete=sid in snapshots if inventory else None
         mac_mir = sid=='mir' and 'mac_mir_snapshot' in r
         if mac_mir:complete=r['mac_mir_snapshot']['complete']
-        categories=sorted({category(e.get('reason','unknown')) for e in errors})
+        categories=sorted({e.get('category') or category(e.get('reason','unknown')) for e in errors})
         retired = (configs.get(sid, {}).get('mode') == 'retired_campaign'
                    and is_closed_powerbank_report(r))
         if probe:state='not_implemented_in_this_route'
