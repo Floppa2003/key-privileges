@@ -52,20 +52,20 @@ def catalog_post_allowed(url: str, data) -> bool:
     return solo_catalog_post_allowed(url, data)
 
 
-def check_response(status: int, body: str) -> None:
+def check_response(status: int, body: str, *, url=None) -> None:
     if status>=400:
-        raise ReadError(f'http_{status}',status=status,body=body)
+        raise ReadError(f'http_{status}',status=status,body=body,url=url)
     soup=BeautifulSoup(body,'html.parser') if body.lstrip().startswith('<') else None
     headline=soup.title.get_text(' ',strip=True) if soup and soup.title else ''
     leading=soup.get_text(' ',strip=True)[:350] if soup else body[:350]
     if headline.casefold() == 'request rejected' and 'the requested url was rejected' in leading.casefold():
-        raise ReadError('access_challenge', status=status, body=body)
+        raise ReadError('access_challenge', status=status, body=body,url=url)
     if headline.casefold() == 'вы не робот?' and soup.select_one('form#checkbox-captcha-form'):
-        raise ReadError('access_challenge', status=status, body=body)
+        raise ReadError('access_challenge', status=status, body=body,url=url)
     if BLOCKED.search(headline) or BLOCKED.search(leading) or re.search(
             r'доступ.{0,90}ограничен.{0,40}владельцем|доступ.{0,90}запрещ[её]н.{0,40}владельцем',
             leading, re.I):
-        raise ReadError('access_challenge',status=status,body=body)
+        raise ReadError('access_challenge',status=status,body=body,url=url)
 
 
 class PublicSource:
@@ -232,7 +232,7 @@ class PublicSource:
                 res=await self.context.request.fetch(url,timeout=20000,**kwargs)
             except Exception as exc:
                 if not retryable_read_error(exc) or attempt == 2:
-                    mark_read_failure(exc, 'public_request')
+                    mark_read_failure(exc, 'public_request', url=url)
                     raise
                 await asyncio.sleep(max(self.request_interval, 2 ** attempt))
                 continue
@@ -254,16 +254,16 @@ class PublicSource:
             await asyncio.sleep(self.request_interval)
             if render:
                 status,body=await self.navigate(url, **({'ready_selector': ready_selector} if ready_selector else {}))
-                check_response(status,body)
+                check_response(status,body,url=url)
             else:
                 res=await self.fetch_read(url,method='GET')
                 if not allowed_request(res.url,self.host):raise RuntimeError('unexpected_redirect')
                 try:
                     body=await res.text()
                 except Exception as exc:
-                    mark_read_failure(exc, 'response_body', status=res.status)
+                    mark_read_failure(exc, 'response_body', status=res.status, url=res.url)
                     raise
-                check_response(res.status,body)
+                check_response(res.status,body,url=res.url)
             if len(body.encode())>6000000:raise RuntimeError('source_response_too_large')
             return body
 
@@ -313,12 +313,12 @@ class PublicSource:
             try:
                 body=await res.text()
             except Exception as exc:
-                mark_read_failure(exc, 'response_body', status=res.status)
+                mark_read_failure(exc, 'response_body', status=res.status, url=res.url)
                 raise
-            check_response(res.status,body)
+            check_response(res.status,body,url=res.url)
             if len(body.encode())>6000000:raise RuntimeError('source_response_too_large')
             try:
                 return json.loads(body)
             except json.JSONDecodeError as exc:
                 raise ReadError('source_invalid_json', status=res.status, body=body,
-                                error_type=type(exc).__name__) from None
+                                error_type=type(exc).__name__, url=res.url) from None
