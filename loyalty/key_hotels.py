@@ -347,6 +347,9 @@ def observation_time(report,record=None):
     if report['source_id']=='mir' and 'mac_mir_snapshot' in report:
         from mac_mir_snapshot import observation_time as mir_observation
         return mir_observation(report,record)
+    if report['source_id']=='gorod_public' and 'mac_gorod_snapshot' in report:
+        from mac_gorod_snapshot import observation_time as gorod_observation
+        return gorod_observation(report,record)
     return report['observed_at']
 
 

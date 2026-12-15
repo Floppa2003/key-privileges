@@ -75,6 +75,10 @@ def reported(report, rows, inventory, excluded, **coverage):
     report['coverage']=json.dumps({'listed':len(inventory),'accepted':len(rows),'excluded':excluded,**coverage},ensure_ascii=False)
 
 def snapshot(report,records,observed):
+    mac = report['source_id']=='gorod_public' and 'mac_gorod_snapshot' in report
+    if mac:
+        from mac_gorod_snapshot import validate_report,observation_time,inventory_time
+        validate_report(report,records)
     snap=report.get('native_inventory_v1')
     if snap is None:return None
     sid=report['source_id']; ids=snap.get('ids',[]);ex=snap.get('excluded',{})
@@ -86,9 +90,10 @@ def snapshot(report,records,observed):
     if report['observed_at']!=observed:raise ValueError('expansion_snapshot_time')
     accepted=[r['native_id'] for r in records]
     if (len(records)!=report['normalized'] or len(accepted)!=len(set(accepted)) or set(accepted)&set(ex)
-        or set(accepted)|set(ex)!=set(ids) or any(r['observed_at']!=observed for r in records)):
+        or set(accepted)|set(ex)!=set(ids)
+        or any(r['observed_at']!=(observation_time(report,r) if mac else observed) for r in records)):
         raise ValueError('expansion_snapshot_accounting')
-    return snap
+    return {**snap,'checked_at':inventory_time(report)} if mac else snap
 
 def hold_reason(row,details,snap):
     from public_reward_projection import fields

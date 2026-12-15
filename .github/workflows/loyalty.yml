@@ -1,5 +1,5 @@
 name: Loyalty normalized catalog and Sheets sync
-run-name: ${{ github.event.schedule == '43 6 * * *' && 'SOLO public daily collection and Sheets sync' || inputs.mac_capture_sha && format('{0} Mac {1}', inputs.mac_capture_source == 'mir' && 'Mir' || 'Ural', inputs.mac_capture_sha) || github.event.head_commit.message || 'Loyalty normalized catalog and Sheets sync' }}
+run-name: ${{ github.event.schedule == '43 6 * * *' && 'SOLO public daily collection and Sheets sync' || inputs.mac_capture_sha && format('{0} Mac {1}', inputs.mac_capture_source == 'gorod' && 'Gorod' || inputs.mac_capture_source == 'mir' && 'Mir' || 'Ural', inputs.mac_capture_sha) || github.event.head_commit.message || 'Loyalty normalized catalog and Sheets sync' }}
 on:
   push:
     branches: ["loyalty/catalog-probe-and-sheets-sync", "loyalty/normalized-sources", "loyalty/source-expansion", "loyalty/finish-catalogs"]
@@ -26,7 +26,7 @@ on:
         description: Public source captured on the Mac
         default: ural
         type: choice
-        options: [ural, mir]
+        options: [ural, mir, gorod]
   schedule:
     - cron: "23 5 * * *"
     # A scoped run gives SOLO its own collection budget, outside the full crawl.
@@ -77,7 +77,7 @@ jobs:
       - run: node --test key/refresh.test.mjs
       - run: python -m playwright install --with-deps chromium
       - name: Read public Mac snapshots as data from the owner branch
-        if: github.repository == 'Floppa2003/key-privileges' && github.ref == 'refs/heads/main' && (inputs.mac_capture_sha || !env.SOURCE_IDS || contains(env.SOURCE_IDS, 'ural') || contains(env.SOURCE_IDS, 'mir'))
+        if: github.repository == 'Floppa2003/key-privileges' && github.ref == 'refs/heads/main' && (inputs.mac_capture_sha || !env.SOURCE_IDS || contains(env.SOURCE_IDS, 'ural') || contains(env.SOURCE_IDS, 'mir') || contains(env.SOURCE_IDS, 'gorod_public'))
         env:
           EXPECTED_BLOB: ${{ inputs.mac_capture_sha }}
           CAPTURE_SOURCE: ${{ inputs.mac_capture_source || 'ural' }}
@@ -88,11 +88,12 @@ jobs:
             case "$CAPTURE_SOURCE" in
               ural) [[ "$SOURCE_IDS" == "ural,ural_tiers" ]] ;;
               mir) [[ "$SOURCE_IDS" == "mir" ]] ;;
+              gorod) [[ "$SOURCE_IDS" == "gorod_public" ]] ;;
               *) exit 1 ;;
             esac
           fi
           if git fetch --no-tags --depth=1 origin refs/heads/loyalty-mac-data; then
-            for source in ural mir; do
+            for source in ural mir gorod; do
               if blob=$(git rev-parse --verify "FETCH_HEAD:$source.json" 2>/dev/null) &&
                  [[ "$(git cat-file -t "$blob")" == blob && "$(git cat-file -s "$blob")" -le 12000000 ]]; then
                 if [[ -n "$EXPECTED_BLOB" && "$source" == "$CAPTURE_SOURCE" ]]; then
@@ -113,9 +114,11 @@ jobs:
           PAGE_LIMIT: ${{ inputs.limit || '500' }}
           PDF_CAPTURE_DIR: loyalty-output/source-documents
           MAC_URAL_SNAPSHOT: ${{ runner.temp }}/mac-ural.json
-          MAC_URAL_EXPECT_BLOB: ${{ inputs.mac_capture_source != 'mir' && inputs.mac_capture_sha || '' }}
+          MAC_URAL_EXPECT_BLOB: ${{ (!inputs.mac_capture_source || inputs.mac_capture_source == 'ural') && inputs.mac_capture_sha || '' }}
           MAC_MIR_SNAPSHOT: ${{ runner.temp }}/mac-mir.json
           MAC_MIR_EXPECT_BLOB: ${{ inputs.mac_capture_source == 'mir' && inputs.mac_capture_sha || '' }}
+          MAC_GOROD_SNAPSHOT: ${{ runner.temp }}/mac-gorod.json
+          MAC_GOROD_EXPECT_BLOB: ${{ inputs.mac_capture_source == 'gorod' && inputs.mac_capture_sha || '' }}
         run: xvfb-run -a python loyalty/collect_normalized.py --limit "$PAGE_LIMIT" --sources "$SOURCE_IDS"
       - name: Validate publication payload without access to Google
         if: always()
