@@ -259,7 +259,7 @@ function excludedCoupon(name) {
     'потребительск' + word + '*\\s+кредит|долгосрочн' + word + '*\\s+сбереж|СберКарт|детск' + word + '*\\s+карт', 'iu').test(name);
 }
 function fatal(error) {
-  return ['http_refusal', 'challenge', 'capture_cancelled', 'capture_timeout', 'snapshot_size_limit',
+  return error.stopCapture === true || ['http_refusal', 'challenge', 'capture_cancelled', 'capture_timeout', 'snapshot_size_limit',
     'browser_disconnected', 'browser_command_failed'].includes(error.reason);
 }
 
@@ -453,7 +453,7 @@ export class Browser {
   }
 }
 
-export async function readDetail(browser, url, {timeout = 40000, signal} = {}) {
+async function navigateDetail(browser, url, {timeout = 40000, signal} = {}) {
   detailURL(url);
   if (signal?.aborted) throw failure('capture_cancelled');
   if (browser.denied) throw browser.denied;
@@ -519,7 +519,7 @@ export async function readDetail(browser, url, {timeout = 40000, signal} = {}) {
         if (denied || browser.denied) throw denied || browser.denied;
         if (signal?.aborted) throw failure('capture_cancelled');
         if (!sameDocument(page.frameTree.frame.url, url)) throw failure('unexpected_navigation');
-        return receipt;
+        return {receipt, frame: page.frameTree.frame};
       }
       await sleep(100);
     }
@@ -534,6 +534,152 @@ export async function readDetail(browser, url, {timeout = 40000, signal} = {}) {
       if (browser.denied) throw browser.denied;
       if (signal?.aborted) throw failure('capture_cancelled');
     }
+  }
+}
+
+// Executed in the publisher's ordinary disposable-browser context. It drains
+// one bounded HTML response without executing that document's frontend. The
+// returned value is control metadata only; evidence comes from CDP below.
+async function fetchHTML({url, limit, timeout, token}) {
+  if (location.origin !== new URL(url).origin) return {ok: false, reason: 'unexpected_navigation'};
+  if (globalThis.__loyaltyGorodHTML) return {ok: false, reason: 'browser_network_error'};
+  const controller = new AbortController();
+  let stopped;
+  const state = {token, cancel() { stopped = 'capture_cancelled'; controller.abort(); }};
+  globalThis.__loyaltyGorodHTML = state;
+  const timer = setTimeout(() => { stopped = 'request_timeout'; controller.abort(); }, timeout);
+  try {
+    const response = await fetch(url, {mode: 'same-origin', credentials: 'same-origin',
+      redirect: 'error', cache: 'no-store', signal: controller.signal});
+    if (response.redirected || response.url !== url) return {ok: false, reason: 'unexpected_navigation'};
+    if (response.status !== 200) return {ok: false,
+      reason: [401, 403, 429].includes(response.status) ? 'http_refusal' : 'http_error', http_status: response.status};
+    const reader = response.body?.getReader();
+    if (!reader) return {ok: false, reason: 'browser_network_error'};
+    let bytes = 0;
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) return {ok: true, bytes};
+      bytes += value.byteLength;
+      if (bytes > limit) { controller.abort(); return {ok: false, reason: 'response_size_limit'}; }
+    }
+  } catch {
+    return {ok: false, reason: stopped || 'browser_network_error'};
+  } finally {
+    clearTimeout(timer);
+    if (globalThis.__loyaltyGorodHTML === state) delete globalThis.__loyaltyGorodHTML;
+  }
+}
+
+async function fetchDetail(browser, url, {timeout = 40000, signal} = {}) {
+  const until = Date.now() + timeout, bootstrap = browser.detailDocument;
+  let requestId, response, finished = false, denied, submitted = false, abortCall, observedFailure;
+  const token = String(browser.htmlSequence = (browser.htmlSequence || 0) + 1);
+  const guard = () => {
+    if (browser.denied || denied) throw browser.denied || denied;
+    if (signal?.aborted) throw failure('capture_cancelled');
+  };
+  const abort = () => {
+    if (submitted && !abortCall) abortCall = browser.call('Runtime.evaluate', {
+      expression: 'globalThis.__loyaltyGorodHTML?.token === ' + JSON.stringify(token) +
+        ' && globalThis.__loyaltyGorodHTML.cancel()', returnByValue: true,
+    }).catch(() => {});
+    return abortCall;
+  };
+  guard();
+  const {frameTree} = await browser.call('Page.getFrameTree');
+  if (frameTree.frame.id !== bootstrap.id || !sameDocument(frameTree.frame.url, bootstrap.url)) {
+    throw failure('unexpected_navigation');
+  }
+  browser.onEvent = ({sessionId, method, params}) => {
+    if (sessionId !== browser.session) return;
+    if (method === 'Network.responseReceived') browser.denied ||= publisherRefusal(params.response, params.type);
+    if (method === 'Network.requestWillBeSent') {
+      if (params.type === 'Document' && params.frameId === bootstrap.id) denied ||= failure('unexpected_navigation');
+      if (requestId && params.requestId === requestId) denied ||= failure('http_redirect', params.redirectResponse?.status);
+      else if (submitted && params.type === 'Fetch' && params.frameId === bootstrap.id &&
+          params.request.url === url && params.request.method === 'GET') {
+        if (requestId) denied ||= failure('response_identity');
+        else requestId = params.requestId;
+      }
+    }
+    if (requestId && params.requestId === requestId) {
+      if (method === 'Network.responseReceived') {
+        response = params.response;
+        if (params.type !== 'Fetch' || response.url !== url) denied ||= failure('unexpected_navigation');
+        if (response.status !== 200) denied ||= failure(response.status >= 300 && response.status < 400 ?
+          'http_redirect' : 'http_error', response.status);
+      }
+      if (method === 'Network.loadingFinished') {
+        if (params.encodedDataLength > BODY_LIMIT) denied ||= failure('response_size_limit');
+        finished = true;
+      }
+      if (method === 'Network.loadingFailed' && !params.canceled) denied ||= failure('browser_network_error');
+    }
+    if (browser.denied || denied) abort();
+  };
+  signal?.addEventListener('abort', abort, {once: true});
+  try {
+    await browser.call('Network.enable', {maxResourceBufferSize: BODY_LIMIT, maxTotalBufferSize: BODY_LIMIT * 2});
+    guard();
+    if (Date.now() >= until) throw failure('detail_timeout');
+    const params = {url, limit: BODY_LIMIT, timeout: Math.min(9000, until - Date.now()), token};
+    // Nothing awaited between the final refusal/cancellation check and fetch.
+    guard();
+    submitted = true;
+    const result = await browser.call('Runtime.evaluate', {
+      expression: '(' + fetchHTML.toString() + ')(' + JSON.stringify(params) + ')',
+      returnByValue: true, awaitPromise: true,
+    });
+    guard();
+    const state = result.result?.value;
+    if (result.exceptionDetails || !object(state) || typeof state.ok !== 'boolean') {
+      throw Object.assign(failure('browser_command_failed'), {method: 'Runtime.evaluate'});
+    }
+    if (!state.ok) {
+      const reasons = ['unexpected_navigation', 'browser_network_error', 'http_error', 'http_refusal',
+        'capture_cancelled', 'request_timeout', 'response_size_limit'];
+      throw failure(reasons.includes(state.reason) ? state.reason : 'browser_network_error',
+        Number.isInteger(state.http_status) && state.http_status >= 100 && state.http_status <= 599 ? state.http_status : undefined);
+    }
+    if (!Number.isSafeInteger(state.bytes) || state.bytes < 0 || state.bytes > BODY_LIMIT) throw failure('response_size_limit');
+    while (!finished && Date.now() < until) { guard(); await sleep(20); }
+    guard();
+    if (!requestId || !response || !finished) throw failure('detail_timeout');
+    const body = await browser.call('Network.getResponseBody', {requestId});
+    guard();
+    const raw = body.base64Encoded ? Buffer.from(body.body, 'base64').toString('utf8') : body.body;
+    const receipt = detailReceipt(url, raw);
+    const page = await browser.call('Page.getFrameTree');
+    guard();
+    if (page.frameTree.frame.id !== bootstrap.id || !sameDocument(page.frameTree.frame.url, bootstrap.url)) {
+      throw failure('unexpected_navigation');
+    }
+    return receipt;
+  } catch (error) {
+    observedFailure = browser.denied || denied || (signal?.aborted ? failure('capture_cancelled') : error);
+    throw observedFailure;
+  } finally {
+    signal?.removeEventListener('abort', abort);
+    if (observedFailure) await abort();
+    browser.onEvent = () => {};
+    await browser.call('Page.stopLoading').catch(() => {});
+    if (!observedFailure) guard();
+  }
+}
+
+export async function readDetail(browser, url, options = {}) {
+  detailURL(url);
+  try {
+    if (browser.detailDocument) return await fetchDetail(browser, url, options);
+    const {receipt, frame} = await navigateDetail(browser, url, options);
+    browser.detailDocument = {id: frame.id, url};
+    return receipt;
+  } catch (error) {
+    // One bad card shape may leave useful neighbours. A transport/challenge
+    // failure stops the traversal instead of repeating it for every next URL.
+    if (!['invalid_public_shape', 'invalid_json', 'detail_identity'].includes(error.reason)) error.stopCapture = true;
+    throw error;
   }
 }
 

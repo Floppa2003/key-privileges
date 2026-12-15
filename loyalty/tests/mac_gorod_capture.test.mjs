@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { test } from 'node:test';
+import { createContext, runInContext } from 'node:vm';
 
 const script = new URL('../mac_gorod_capture.mjs', import.meta.url);
 assert.ok(existsSync(script), 'standalone Gorod capture is not implemented');
@@ -269,6 +270,199 @@ test('an already cancelled detail never navigates to the publisher', async () =>
   page.call = async (method, params) => { calls.push(method); return original(method, params); };
   await assert.rejects(readDetail(page, DETAIL_URL, {signal: controller.signal}), {reason: 'capture_cancelled'});
   assert.equal(calls.includes('Page.navigate'), false);
+});
+
+const SECOND_DETAIL = HOST + '/partners/257';
+function htmlBrowser() {
+  const second = structuredClone(partner);
+  second.partnerData.id = 257; second.partnerData.name = 'Второй';
+  const plans = new Map([[DETAIL_URL, {raw: html(partner)}], [SECOND_DETAIL, {raw: html(second)}]]);
+  const child = new EventEmitter();
+  child.stdio = [null, null, null, new PassThrough(), new PassThrough()];
+  const browser = new Browser(child); browser.session = 'page';
+  const f = {browser, plans, calls: [], navigations: [], fetches: [], bodyReads: [], timers: [], aborts: 0};
+  let current = 'about:blank', serial = 0;
+  const bodies = new Map();
+  const emit = f.emit = (method, params) => child.stdio[4].write(JSON.stringify({sessionId: 'page', method, params}) + '\0');
+  f.refuse = () => emit('Network.responseReceived', {requestId: 'background', type: 'Fetch',
+    response: {url: HOST + '/api/partners/256/coupons', status: 429}});
+  f.context = createContext({URL, AbortController, Uint8Array,
+    location: {origin: HOST, href: DETAIL_URL},
+    setTimeout(callback, delay) { f.timers.push(delay); return setTimeout(callback, delay); }, clearTimeout,
+    async fetch(url, options) {
+      f.fetches.push({url, options});
+      assert.equal(options.mode, 'same-origin');
+      assert.equal(options.credentials, 'same-origin');
+      assert.equal(options.redirect, 'error');
+      assert.equal(options.cache, 'no-store');
+      assert.equal(options.headers, undefined);
+      const plan = plans.get(url); assert.ok(plan, 'unreviewed HTML URL');
+      const requestId = 'fetch-' + (++serial), status = plan.status || 200;
+      bodies.set(requestId, plan.raw);
+      emit('Network.requestWillBeSent', {requestId, frameId: 'main', type: 'Fetch', request: {url, method: 'GET'}});
+      emit('Network.responseReceived', {requestId, frameId: 'main', type: 'Fetch', response: {url, status}});
+      options.signal.addEventListener('abort', () => {
+        f.aborts++;
+        emit('Network.loadingFailed', {requestId, canceled: true, errorText: 'net::ERR_ABORTED'});
+      }, {once: true});
+      await f.onFetch?.(requestId);
+      if (plan.reject) throw new TypeError('Failed to fetch');
+      let step = 0;
+      return {url, status, redirected: false, headers: {get: () => null}, body: {getReader: () => ({
+        async read() {
+          if (options.signal.aborted) throw new DOMException('Aborted', 'AbortError');
+          if (plan.stall) return new Promise((resolve, reject) => {
+            options.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), {once: true});
+          });
+          if (!step++) return {done: false, value: new Uint8Array(Buffer.from(plan.raw))};
+          emit('Network.loadingFinished', {requestId, encodedDataLength: Buffer.byteLength(plan.raw)});
+          return {done: true};
+        },
+        async cancel() {},
+      })}};
+    },
+  });
+  child.stdio[3].on('data', data => {
+    for (const raw of data.toString().split('\0').filter(Boolean)) {
+      const request = JSON.parse(raw); f.calls.push({method: request.method, params: request.params});
+      queueMicrotask(async () => {
+        try {
+          await f.beforeCommand?.(request);
+          let result = {};
+          if (request.method === 'Page.getFrameTree') result = {frameTree: {frame: {id: 'main', url: current}}};
+          else if (request.method === 'Page.navigate') {
+            current = request.params.url; f.navigations.push(current);
+            f.context.location.href = current; f.context.location.origin = new URL(current).origin;
+            const plan = plans.get(current); assert.ok(plan, 'unreviewed navigation');
+            const requestId = 'document-' + (++serial); bodies.set(requestId, plan.raw);
+            emit('Network.requestWillBeSent', {requestId, frameId: 'main', type: 'Document', request: {url: current, method: 'GET'}});
+            emit('Network.responseReceived', {requestId, frameId: 'main', type: 'Document', response: {url: current, status: 200}});
+            emit('Network.loadingFinished', {requestId, encodedDataLength: Buffer.byteLength(plan.raw)});
+          } else if (request.method === 'Network.getResponseBody') {
+            f.bodyReads.push(request.params.requestId);
+            result = {body: bodies.get(request.params.requestId), base64Encoded: false};
+          } else if (request.method === 'Runtime.evaluate') {
+            const value = await runInContext(request.params.expression, f.context);
+            result = {result: {value: f.changeRuntimeValue ? f.changeRuntimeValue(value) : value}};
+          } else assert.ok(['Network.enable', 'Page.stopLoading'].includes(request.method), request.method);
+          child.stdio[4].write(JSON.stringify({id: request.id, result}) + '\0');
+        } catch (error) {
+          child.stdio[4].write(JSON.stringify({id: request.id, error: {code: -32000, message: error.message}}) + '\0');
+        }
+      });
+    }
+  });
+  return f;
+}
+
+test('one ordinary navigation initializes the browser; later HTML reads do not execute another frontend', async () => {
+  const f = htmlBrowser();
+  await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+  const row = await readDetail(f.browser, SECOND_DETAIL, {timeout: 100});
+  assert.deepEqual(f.navigations, [DETAIL_URL]);
+  assert.equal(f.fetches.length, 1);
+  assert.equal(f.fetches[0].url, SECOND_DETAIL);
+  assert.equal(row.data.partnerData.id, 257);
+  assert.equal(row.response_sha256, createHash('sha256').update(f.plans.get(SECOND_DETAIL).raw).digest('hex'));
+});
+
+test('the exact CDP HTML response supplies evidence even when runtime returns unrelated HTML', async () => {
+  const f = htmlBrowser();
+  await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+  f.changeRuntimeValue = value => ({...value, body: html(partner), response_sha256: 'not evidence'});
+  f.onFetch = () => {
+    f.emit('Network.responseReceived', {requestId: 'old-background', type: 'Fetch',
+      response: {url: SECOND_DETAIL, status: 200}});
+    f.emit('Network.loadingFinished', {requestId: 'old-background', encodedDataLength: 100});
+    f.emit('Network.requestWillBeSent', {requestId: 'another-frame', frameId: 'other', type: 'Fetch',
+      request: {url: SECOND_DETAIL, method: 'GET'}});
+    f.emit('Network.responseReceived', {requestId: 'another-frame', type: 'Fetch', response: {url: SECOND_DETAIL, status: 200}});
+    f.emit('Network.loadingFinished', {requestId: 'another-frame', encodedDataLength: 100});
+  };
+  const row = await readDetail(f.browser, SECOND_DETAIL, {timeout: 100});
+  assert.deepEqual(f.navigations, [DETAIL_URL]);
+  assert.equal(row.data.partnerData.id, 257);
+  assert.ok(f.bodyReads.at(-1).startsWith('fetch-'));
+  assert.equal(f.bodyReads.includes('old-background') || f.bodyReads.includes('another-frame'), false);
+  assert.equal(row.response_sha256, createHash('sha256').update(f.plans.get(SECOND_DETAIL).raw).digest('hex'));
+});
+
+for (const stage of ['setup', 'body', 'cleanup']) {
+  test('a background HTTP 429 during HTML fetch ' + stage + ' cannot yield a receipt', async () => {
+    const f = htmlBrowser();
+    await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+    const at = {setup: 'Network.enable', body: 'Network.getResponseBody', cleanup: 'Page.stopLoading'}[stage];
+    f.beforeCommand = ({method}) => { if (method === at) f.refuse(); };
+    await assert.rejects(readDetail(f.browser, SECOND_DETAIL, {timeout: 100}), {reason: 'http_refusal', http_status: 429});
+    assert.deepEqual(f.navigations, [DETAIL_URL]);
+    assert.equal(f.fetches.length, stage === 'setup' ? 0 : 1);
+  });
+}
+
+test('cancellation after awaited HTML setup prevents dispatch of browser fetch', async () => {
+  const f = htmlBrowser(), controller = new AbortController();
+  await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+  f.beforeCommand = ({method}) => { if (method === 'Network.enable') controller.abort(); };
+  await assert.rejects(readDetail(f.browser, SECOND_DETAIL, {timeout: 100, signal: controller.signal}), {reason: 'capture_cancelled'});
+  assert.equal(f.fetches.length, 0);
+  assert.deepEqual(f.navigations, [DETAIL_URL]);
+});
+
+test('an origin change after frame setup cannot send HTML fetch from another site', async () => {
+  const f = htmlBrowser();
+  await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+  f.beforeCommand = ({method}) => { if (method === 'Runtime.evaluate') f.context.location.origin = 'https://other.test'; };
+  await assert.rejects(readDetail(f.browser, SECOND_DETAIL, {timeout: 100}), {reason: 'unexpected_navigation'});
+  assert.equal(f.fetches.length, 0);
+  assert.deepEqual(f.navigations, [DETAIL_URL]);
+});
+
+for (const condition of ['cancel', 'timeout']) {
+  test('a stalled HTML stream is aborted on ' + condition + ' without another navigation or request', async () => {
+    const f = htmlBrowser(), controller = new AbortController();
+    await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+    f.plans.get(SECOND_DETAIL).stall = true;
+    if (condition === 'cancel') f.onFetch = () => { queueMicrotask(() => controller.abort()); };
+    await assert.rejects(readDetail(f.browser, SECOND_DETAIL, {timeout: 20, signal: controller.signal}),
+      {reason: condition === 'cancel' ? 'capture_cancelled' : 'request_timeout'});
+    assert.equal(f.fetches.length, 1);
+    assert.equal(f.aborts, 1);
+    assert.ok(f.timers.every(delay => delay > 0 && delay <= 9000));
+    assert.deepEqual(f.navigations, [DETAIL_URL]);
+  });
+}
+
+for (const condition of ['redirect', 'challenge', 'missing', 'oversize']) {
+  test('HTML ' + condition + ' fails closed without fallback navigation', async () => {
+    const f = htmlBrowser();
+    await readDetail(f.browser, DETAIL_URL, {timeout: 100});
+    const plan = f.plans.get(SECOND_DETAIL);
+    if (condition === 'redirect') { plan.status = 302; plan.reject = true; }
+    if (condition === 'challenge') plan.raw = '<h1>CAPTCHA</h1>';
+    if (condition === 'missing') plan.raw = '<script>location.search="consent=1"</script>';
+    if (condition === 'oversize') plan.raw = ' '.repeat(6_000_001);
+    const reasons = {redirect: 'http_redirect', challenge: 'challenge', missing: 'missing_public_state', oversize: 'response_size_limit'};
+    await assert.rejects(readDetail(f.browser, SECOND_DETAIL, {timeout: 100}), error => {
+      assert.equal(error.reason, reasons[condition]);
+      assert.equal(error.stopCapture, true);
+      return true;
+    });
+    assert.equal(f.fetches.length, 1);
+    assert.deepEqual(f.navigations, [DETAIL_URL]);
+    if (condition === 'oversize') assert.equal(f.aborts, 1);
+  });
+}
+
+test('missing HTML state stops the batch after its first failed fetch and retains prior evidence', async () => {
+  const f = fixture(), page = htmlBrowser();
+  page.plans.get(SECOND_DETAIL).raw = '<html>Unavailable public state</html>';
+  f.transport.detail = url => readDetail(page.browser, url, {timeout: 100});
+  const result = await collectSnapshot(f.transport, {now: f.now});
+  assert.equal(result.status, 'partial');
+  assert.ok(result.errors.some(error => error.reason === 'missing_public_state'));
+  assert.equal(result.responses.filter(row => row.kind === 'partner').length, 1);
+  assert.equal(page.fetches.length, 1);
+  assert.deepEqual(page.navigations, [DETAIL_URL]);
 });
 
 function fixture() {

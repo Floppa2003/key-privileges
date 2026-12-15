@@ -77,8 +77,12 @@ Moscow time, and wake/login catch-up apply.
 
 The collector reads all published regions, every partner and coupon-group
 cursor page, nested coupon inventories, and the full detail payloads. Ordinary
-Node HTTPS reads public API pages; a disposable Chrome profile renders detail
-pages. Captures contain scoped public fields and observation receipts, without
+Node HTTPS reads public API pages. A disposable Chrome profile opens the first
+detail page normally, then reads subsequent public HTML with same-origin fetch
+without running each card's frontend again. Receipts use the corresponding
+browser network response body. API reads are spaced by 1.5 seconds and detail
+reads by 5 seconds; an HTTP refusal ends the attempt without automatic retries.
+Captures contain scoped public fields and observation receipts, without
 browser cookies or profile data. The importer replays the existing Gorod parser
 against those receipts to verify pagination and completeness. It preserves
 each detail's original observation time and response hash. An incomplete
