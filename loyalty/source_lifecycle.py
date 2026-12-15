@@ -115,6 +115,7 @@ def reconcile_rows(bundle, existing, incoming):
     from x5_partners import migration_holds
     protected_ids = migration_holds(bundle, existing_by_id, 'x5_partners_public' in snapshots)
     chronological_ids = {record['id'] for record in bundle['records'] if record['source_id'] in ('ural','ural_tiers','mir')}
+    gorod_ids = {record['id'] for record in bundle['records'] if record['source_id']=='gorod_public'}
     output, accepted = [], set()
     for row in incoming:
         prev = existing_by_id.get(row[0])
@@ -131,7 +132,7 @@ def reconcile_rows(bundle, existing, incoming):
             d = json.loads(prev[20] or '{}')
             if d.get('public_reward_source') in FRESHNESS_DAYS:
                 last = max(_stamp(prev[22]), _stamp(d.get('_lifecycle', {}).get('checked_at', prev[22])))
-                if last > now:
+                if last > (_stamp(row[22]) if row[0] in gorod_ids else now):
                     continue
             if key_hotel_binding(d) is not None:
                 last = max(_stamp(prev[22]), _stamp(d.get('_lifecycle', {}).get('checked_at', prev[22])))
@@ -148,7 +149,7 @@ def reconcile_rows(bundle, existing, incoming):
         if sid not in snapshots:
             continue
         snap = snapshots[sid]
-        checked_at = snap['checked_at'] if sid == 'key' else bundle['observed_at']
+        checked_at = snap['checked_at'] if sid == 'key' or (sid=='gorod_public' and 'checked_at' in snap) else bundle['observed_at']
         if sid in EXPANSION_SOURCES:
             from expansion_common import hold_reason
             reason = hold_reason(row, d, snap)
@@ -238,6 +239,7 @@ def health_summary(bundle, *, expected_sources=None):
         # on usable extracted records. Count mismatches still mean corrupt data.
         blocking=not probe and (counts[sid]!=count or (count==0 and not complete and not retired))
         if mac_mir and not healthy:blocking=True
+        if sid=='gorod_public' and 'mac_gorod_snapshot' in r and not healthy:blocking=True
         if sid == 'mir_neva' and errors:
             # Its single archived row says nothing about the current inventory.
             blocking = True

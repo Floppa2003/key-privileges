@@ -221,6 +221,8 @@ async def one(browser,cfg,now,limit,mac_snapshot=None,mac_blob=''):
         imported = False
         mir_path = os.getenv('MAC_MIR_SNAPSHOT')
         mir_blob = os.getenv('MAC_MIR_EXPECT_BLOB','')
+        gorod_path = os.getenv('MAC_GOROD_SNAPSHOT')
+        gorod_blob = os.getenv('MAC_GOROD_EXPECT_BLOB','')
         if (mac_snapshot or mac_blob) and cfg['id'] in ('ural','ural_tiers'):
             from mac_ural_snapshot import read_snapshot
             try:
@@ -240,6 +242,17 @@ async def one(browser,cfg,now,limit,mac_snapshot=None,mac_blob=''):
                 report['mac_mir_attempt'] = 'unavailable_or_invalid'
                 if mir_blob:
                     raise ValueError('required_mac_mir_snapshot_rejected') from exc
+            else:
+                report.update(evidence)
+                imported = True
+        if (gorod_path or gorod_blob) and cfg['id']=='gorod_public':
+            from mac_gorod_snapshot import read_snapshot
+            try:
+                records,evidence = await read_snapshot(gorod_path,now,limit,gorod_blob)
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError) as exc:
+                report['mac_gorod_attempt'] = 'unavailable_or_invalid'
+                if gorod_blob:
+                    raise ValueError('required_mac_gorod_snapshot_rejected') from exc
             else:
                 report.update(evidence)
                 imported = True

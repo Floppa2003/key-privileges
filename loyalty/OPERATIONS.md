@@ -58,6 +58,42 @@ The Mir preset uses the same scheduler with `--source-set mir`, its own `local.l
 
 Mir captures all four payment/region listings and reads each card independently in every listed region. An official native ID binds observed category-URL aliases. Records preserve individual observation times and the actual listing, browser and canonical addresses. The importer compares regional terms before merging shared cards. A complete capture is delivered as `mir.json` on the same data branch, with `mac_capture_source=mir` and its exact `mac_capture_sha`. A partial or contradictory imported result produces a failing source-health report. Pause this preset with `launchctl bootout gui/$(id -u)/local.loyalty.mir-collector`.
 
+### Gorod / Troika on the Mac
+
+The Gorod preset uses the same scheduler with `--source-set gorod`, its own
+`local.loyalty.gorod-collector` LaunchAgent, and
+`~/Library/Application Support/loyalty-gorod/`. Install `mac_ural_job.py` alongside
+`mac_gorod_capture.mjs` in that directory's `bin/`, then run
+`/usr/bin/python3 mac_ural_job.py --source-set gorod --install`.
+Only `gorod_public` is dispatched, with `mac_capture_source=gorod` and the exact
+Git blob of `gorod.json` on `loyalty-mac-data`.
+
+Installation normally runs the scheduler immediately. To activate a new task
+at a future scheduled time without collecting, uploading or dispatching during
+installation, supply `--not-before` with that time as a UTC ISO timestamp.
+The LaunchAgent retains this gate, including across restart. After activation
+the existing quarter-hour checks, one successful daily capture after 05:00
+Moscow time, and wake/login catch-up apply.
+
+The collector reads all published regions, every partner and coupon-group
+cursor page, nested coupon inventories, and the full detail payloads. Ordinary
+Node HTTPS reads public API pages. A disposable Chrome profile opens the first
+detail page normally, then reads subsequent public HTML with same-origin fetch
+without running each card's frontend again. Receipts use the corresponding
+browser network response body. API reads are spaced by 1.5 seconds and detail
+reads by 5 seconds; an HTTP refusal ends the attempt without automatic retries.
+Captures contain scoped public fields and observation receipts, without
+browser cookies or profile data. The importer replays the existing Gorod parser
+against those receipts to verify pagination and completeness. It preserves
+each detail's original observation time and response hash. An incomplete
+capture cannot retire missing rows or replace newer observations.
+
+For a collection-only check, run `node mac_gorod_capture.mjs OUTPUT.json`
+directly. This command does not upload data or dispatch GitHub Actions. The
+scheduler delivers only a complete capture; failed attempts retain local
+diagnostics and a partial capture where available. To pause the installed task,
+run `launchctl bootout gui/$(id -u)/local.loyalty.gorod-collector`.
+
 ## Authorized account sources — scope extension, not a deployed adapter
 
 On 2026-09-15 the user explicitly permitted using their own accounts, including creating/activating a CoralBonus account, to increase original-source coverage. Anonymous-only access is no longer a project-wide product constraint. Use the ordinary account flow and only the user's authorized access; account IDs are identifiers, not substitutes for a valid session. New paid commitments, purchases, bonus spending and coupon redemption are not implied by authorization to read discounts.

@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
-from urllib.parse import urlencode
+from urllib.parse import parse_qsl, urlencode, urlsplit
 from zoneinfo import ZoneInfo
 
 REPO = 'Floppa2003/key-privileges'
@@ -32,6 +32,9 @@ SOURCE_SETS = {
     'mir': {'label': 'local.loyalty.mir-collector', 'directory': 'loyalty-mir',
             'file': 'mir.json', 'collector': 'mac_mir_capture.mjs', 'timeout': 3600,
             'sources': 'mir', 'title': 'Mir Mac ', 'name': 'Mir'},
+    'gorod': {'label': 'local.loyalty.gorod-collector', 'directory': 'loyalty-gorod',
+              'file': 'gorod.json', 'collector': 'mac_gorod_capture.mjs', 'timeout': 3600,
+              'sources': 'gorod_public', 'title': 'Gorod Mac ', 'name': 'Gorod'},
 }
 SOURCES = {'partners': 'https://www.uralairlines.ru/partners/',
            'rules': 'https://www.uralairlines.ru/wings_rules/'}
@@ -104,12 +107,68 @@ def mir_observations(data):
     return observed
 
 
+def gorod_observations(data):
+    fields = {'schema_version', 'source_url', 'started_at', 'completed_at', 'status', 'responses', 'errors'}
+    if (set(data) != fields or type(data['schema_version']) is not int or data['schema_version'] != 1 or
+            data['source_url'] != 'https://gorodtroika.ru/bonus-plus/coupons' or
+            data['status'] != 'complete' or data['errors'] != [] or
+            not isinstance(data['responses'], list) or not 1 <= len(data['responses']) <= 6501):
+        raise ValueError('Incomplete public Gorod capture')
+    response_fields = {'kind', 'url', 'observed_at', 'http_status', 'response_sha256', 'data'}
+    observations = [stamp(data['started_at']), stamp(data['completed_at'])]
+    seen = set()
+    for response in data['responses']:
+        if (set(response) != response_fields or response['http_status'] != 200 or
+                not isinstance(response['data'], dict) or
+                not re.fullmatch('[0-9a-f]{64}', response['response_sha256'])):
+            raise ValueError('Invalid public Gorod response')
+        url = urlsplit(response['url'])
+        query = parse_qsl(url.query, keep_blank_values=True, strict_parsing=True)
+        params = dict(query)
+        if (url.scheme != 'https' or url.netloc != 'gorodtroika.ru' or url.fragment or
+                len(params) != len(query)):
+            raise ValueError('Unexpected public Gorod URL')
+        kind = response['kind']
+        if kind == 'json':
+            allowed = {'region_id'}
+            if url.path == '/api/system/regions':
+                valid = params == {'region_id': '1'}
+            elif url.path in ('/api/bonus_plus/partners', '/api/bonus_plus/coupons/partners'):
+                partner = url.path == '/api/bonus_plus/partners'
+                allowed |= {'limit', 'element_id'} | ({'spend_bonuses', 'search_id'} if partner else set())
+                valid = (params.get('limit') == ('30' if partner else '10') and
+                         (not partner or params.get('spend_bonuses') == '0') and
+                         bool(re.fullmatch('[1-9][0-9]*', params.get('region_id', ''))) and
+                         ('element_id' not in params or bool(re.fullmatch('[1-9][0-9]*', params['element_id']))))
+            else:
+                valid = False
+            if not valid or not set(params) <= allowed or any(len(v) > 1000 for v in params.values()):
+                raise ValueError('Unexpected public Gorod catalogue URL')
+        elif kind in ('partner', 'coupon'):
+            pattern = r'/partners/[1-9][0-9]*' if kind == 'partner' else r'/bonus-plus/coupons/[1-9][0-9]*'
+            if query or not re.fullmatch(pattern, url.path):
+                raise ValueError('Unexpected public Gorod detail URL')
+        else:
+            raise ValueError('Unexpected public Gorod response kind')
+        key = (kind, url.path, tuple(sorted(query)))
+        if key in seen:
+            raise ValueError('Duplicate public Gorod response')
+        seen.add(key)
+        observations.append(stamp(response['observed_at']))
+    started, completed = observations[:2]
+    if completed < started or any(t < started or t > completed for t in observations):
+        raise ValueError('Gorod observations outside their capture interval')
+    return tuple(observations)
+
+
 def observations(raw, source_set='ural'):
     if not 0 < len(raw) <= MAX_BYTES:
         raise ValueError('Unexpected capture size')
     data = json.loads(raw)
     if source_set == 'mir':
         return mir_observations(data)
+    if source_set == 'gorod':
+        return gorod_observations(data)
     if set(data) != {'schema_version', *SOURCES} or data['schema_version'] != 1:
         raise ValueError('Unsupported public capture')
     if set(data['partners']) != {'source_url', 'observed_at', 'cards', 'catalog'}:
@@ -160,7 +219,7 @@ class Github:
     def upload(self, raw, now):
         local_sha = blob_id(raw)
         times = observations(raw, self.source_set)
-        if self.source_set == 'mir':
+        if self.source_set in ('mir', 'gorod'):
             times = times[:2]  # Completed capture interval is stable when the catalogue changes size or order.
         remote = self.file()
         if remote:
@@ -173,7 +232,7 @@ class Github:
             if blob_id(previous) != remote_sha:
                 raise ValueError('Stored snapshot readback mismatch')
             previous_times = observations(previous, self.source_set)
-            if self.source_set == 'mir':
+            if self.source_set in ('mir', 'gorod'):
                 previous_times = previous_times[:2]
             if any(t > now + timedelta(minutes=5) for t in previous_times):
                 raise ValueError('Stored observation is dated in the future')
@@ -207,8 +266,8 @@ class Github:
 
     def dispatch(self, sha):
         inputs = {'sources': self.profile['sources'], 'publish': 'true', 'mac_capture_sha': sha}
-        if self.source_set == 'mir':
-            inputs['mac_capture_source'] = 'mir'
+        if self.source_set != 'ural':
+            inputs['mac_capture_source'] = self.source_set
         self.api('actions/workflows/' + WORKFLOW + '/dispatches', method='POST', body={
             'ref': 'main', 'inputs': inputs})
 
@@ -312,7 +371,7 @@ def capture(args, destination):
         try:
             if result['status'] == 'failed':
                 checkpoint = destination
-                if args.source_set == 'mir' and result['exit_code'] != 0:
+                if args.source_set in ('mir', 'gorod') and result['exit_code'] != 0:
                     checkpoint = Path(str(destination) + '.partial')
                 if checkpoint.exists():
                     size = checkpoint.stat().st_size
@@ -333,6 +392,8 @@ def capture(args, destination):
 
 def job(args):
     now = datetime.now(UTC)
+    if getattr(args, 'not_before', None) and now < args.not_before:
+        return
     local = now.astimezone(MOSCOW)
     day = local.date().isoformat()
     if local.hour < 5:
@@ -389,6 +450,8 @@ def install(args):
             'ProcessType': 'Standard', 'LimitLoadToSessionType': 'Aqua',
             'StandardOutPath': str(args.state / 'job.log'), 'StandardErrorPath': str(args.state / 'errors.log'),
             'Umask': 0o077}
+    if getattr(args, 'not_before', None):
+        task['ProgramArguments'].extend(['--not-before', args.not_before.isoformat()])
     encoded = plistlib.dumps(task)
     loaded = subprocess.run(['/bin/launchctl', 'print', target], capture_output=True).returncode == 0
     if loaded and plist.exists() and plist.read_bytes() == encoded:
@@ -404,6 +467,8 @@ def install(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--install', action='store_true', help='Register the current installed script as a user LaunchAgent')
+    parser.add_argument('--not-before', type=stamp,
+                        help='Do not collect, upload or dispatch before this UTC timestamp')
     parser.add_argument('--source-set', choices=SOURCE_SETS, default='ural')
     parser.add_argument('--state', type=Path)
     parser.add_argument('--node', type=Path, default=Path('/opt/homebrew/bin/node'))
