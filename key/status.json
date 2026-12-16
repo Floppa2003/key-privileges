@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "ok": true,
-  "fetched_at": "2026-12-16T08:31:01.025Z",
-  "completed_at": "2026-12-16T08:35:02.028Z",
+  "fetched_at": "2026-12-16T21:01:28.436Z",
+  "completed_at": "2026-12-16T21:05:29.249Z",
   "request_id": null,
   "triggered_by": "schedule",
   "partner_count": 23,
@@ -40,7 +40,7 @@
     "private_content_collected": false
   },
   "hotel_collection_provenance": {
-    "fetched_at": "2026-12-16T08:31:01.025Z",
+    "fetched_at": "2026-12-16T21:01:28.436Z",
     "catalog_sha256": "7076b689759155e00621e85613ca935b2e3a54db8eddd4f180a07eecc57b8c11",
     "verified_receipt_count": 954
   },
