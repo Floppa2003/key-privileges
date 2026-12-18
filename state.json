@@ -323,7 +323,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646715,
+      "last_checked": 1797571146.4245374,
       "last_result": {
         "provider": "kilo",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -959,12 +959,12 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797488888.5955846,
+      "last_checked": 1797573312.2466965,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "278a22b9e75efd1b8a3f0885ff838cde98397f7289495796caac94000bcf4b59",
+        "request_body_sha256": "e11d3f69e4d6d59b8b39823db0675b3daeece66789be327032c3490dd3e5b2a1",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -972,14 +972,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "278a22b9e75efd1b8a3f0885ff838cde98397f7289495796caac94000bcf4b59",
-            "seconds": 149.697962062,
+            "request_body_sha256": "e11d3f69e4d6d59b8b39823db0675b3daeece66789be327032c3490dd3e5b2a1",
+            "seconds": 162.33829014399998,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
               "prompt_tokens": 8309,
-              "completion_tokens": 12178,
-              "total_tokens": 20487,
+              "completion_tokens": 9220,
+              "total_tokens": 17529,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -994,7 +994,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 10668,
+                "reasoning_tokens": 7212,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -1004,8 +1004,8 @@
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
           "prompt_tokens": 8309,
-          "completion_tokens": 12178,
-          "total_tokens": 20487,
+          "completion_tokens": 9220,
+          "total_tokens": 17529,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -1020,102 +1020,132 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 10668,
+            "reasoning_tokens": 7212,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 149.71626169299998,
+        "seconds": 162.34984691199998,
         "http_attempts": 1
       },
-      "fingerprint": "753743a716a1150d754b7d8972cf32f070e56968fe0b4a7c88e90f55dceb2462",
+      "fingerprint": "e5e8d8588db08f72ab799afb3696c8d9b52a60875a8c0a6515a50da6c7dc0f39",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "points",
-            "benefit_text": "1 миля за каждые 100 рублей, потраченные в фирменных магазинах Askona.",
+            "benefit_text": "Начисление 1 мили за каждые 100 рублей, потраченные в фирменных магазинах Askona",
             "value": 1,
             "value_qualifier": "exact",
-            "unit": "миль",
+            "unit": "мили",
             "basis": "покупки в фирменных магазинах Askona",
-            "audience": "Участники программы «Аэрофлот Бонус»",
+            "audience": "участники «Аэрофлот Бонус»",
             "restrictions": [
-              "Начисление производится только на платежи, осуществленные в салонах и только при применении номера карты в момент платежа.",
-              "Мили не начисляются за покупки, совершенные в интернет-магазине Askona, а также за покупки, оплаченные на сайте www.askona.ru.",
-              "Мили не начисляют за товары, оформленные в рассрочку.",
-              "Предложение не суммируется с другими акциями, спецпредложениями и бонусной программой лояльности Askona. Клиент может воспользоваться либо бонусами Askona, либо милями «Аэрофлот Бонус»."
+              "начисление только на платежи, осуществленные в салонах и только при применении номера карты в момент платежа",
+              "не начисляются за покупки, совершенные в интернет-магазине Askona, а также за покупки, оплаченные на сайте www.askona.ru",
+              "не начисляются за товары, оформленные в рассрочку",
+              "начисление в течение 55 дней после оплаты покупки",
+              "предложение не суммируется с другими акциями, спецпредложениями и бонусной программой лояльности Askona"
             ],
             "how_to_get": [
-              "Предъявить карту участника программы «Аэрофлот Бонус» или сообщить номер карты"
+              "предъявить карту участника программы «Аэрофлот Бонус» или сообщить номер карты"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": "в течение 55 дней после оплаты покупки",
             "evidence": [
               "Участники «Аэрофлот Бонус» могут начислять 1 милю за каждые 100 рублей, потраченные в фирменных магазинах Askona.",
-              "1 миля начисляется за каждые потраченные 100 рублей."
+              "Мили начисляют за любые покупки в фирменных магазинах Askona в течение 55 дней. Начисление производится только на платежи, осуществленные в салонах и только при применении номера карты в момент платежа.",
+              "Мили не начисляются за покупки, совершенные в интернет-магазине Askona, а также за покупки, оплаченные на сайте www.askona.ru.",
+              "Мили «Аэрофлот Бонус» не начисляют за товары, оформленные в рассрочку."
             ],
-            "practical_advice": []
+            "practical_advice": [
+              {
+                "text": "Чтобы получить мили, нужно называть номер карты «Аэрофлот Бонус» или предъявлять карту прямо при оплате в салоне.",
+                "basis": "inference"
+              }
+            ]
           },
           {
             "benefit_kind": "points",
-            "benefit_text": "2 мили за каждые 100 рублей, потраченные в фирменных магазинах Askona и Askona Home в период с 01.11.2026 по 30.11.2026.",
+            "benefit_text": "Начисление 2 миль за каждые 100 рублей, потраченные в фирменных магазинах Askona и Askona Home с 01.11.2026 по 30.11.2026",
             "value": 2,
             "value_qualifier": "exact",
-            "unit": "миль",
+            "unit": "мили",
             "basis": "покупки в фирменных магазинах Askona и Askona Home",
-            "audience": "Участники программы «Аэрофлот Бонус»",
+            "audience": "участники «Аэрофлот Бонус»",
             "restrictions": [
-              "Начисление производится только на платежи, осуществленные в салонах и только при применении номера карты в момент платежа.",
-              "Мили не начисляются за покупки, совершенные в интернет-магазине Askona, а также за покупки, оплаченные на сайте www.askona.ru.",
-              "Мили не начисляют за товары, оформленные в рассрочку.",
-              "Предложение не суммируется с другими акциями, спецпредложениями и бонусной программой лояльности Askona. Клиент может воспользоваться либо бонусами Askona, либо милями «Аэрофлот Бонус»."
+              "акция действует с 01.11.2026 по 30.11.2026",
+              "начисление только на платежи, осуществленные в салонах и только при применении номера карты в момент платежа",
+              "не начисляются за покупки, совершенные в интернет-магазине Askona, а также за покупки, оплаченные на сайте www.askona.ru",
+              "не начисляются за товары, оформленные в рассрочку",
+              "предложение не суммируется с другими акциями, спецпредложениями и бонусной программой лояльности Askona"
             ],
             "how_to_get": [
-              "Предъявить карту участника программы «Аэрофлот Бонус» или сообщить номер карты"
+              "предъявить карту участника программы «Аэрофлот Бонус» или сообщить номер карты"
             ],
             "promo_code": null,
             "valid_until": "2026-11-30",
             "accrual_timing": "в течение 55 дней после оплаты покупки",
             "evidence": [
               "В период с 1.11.2026 по 30.11.2026 за каждые потраченные 100 рублей начисляется 2 мили в Askona и Askona Home",
-              "Получайте 2 мили за каждые 100₽, потраченные за покупки в фирменных магазинах Askona и Askona Home в ноябре",
+              "Получайте 2 мили за каждую 100₽, потраченные за покупки в фирменных магазинах Askona и Askona Home в ноябре",
               "Период акции: 01.11.2026-30.11.2026"
             ],
-            "practical_advice": []
+            "practical_advice": [
+              {
+                "text": "Двойные мили в ноябре начисляются только при предъявлении карты или номера карты в момент оплате в фирменном магазине.",
+                "basis": "inference"
+              }
+            ]
           },
           {
             "benefit_kind": "other",
-            "benefit_text": "Накопленные мили можно использовать при оплате продукции Askona (минимальный платеж – 1 рубль), только в первом платеже.",
+            "benefit_text": "Использование накопленных миль при оплате продукции Askona (минимальный платеж – 1 рубль, только в первом платеже)",
             "value": null,
             "value_qualifier": null,
             "unit": null,
             "basis": "оплата продукции Askona накопленными милями",
-            "audience": "Участники программы «Аэрофлот Бонус»",
+            "audience": "участники «Аэрофлот Бонус»",
             "restrictions": [
-              "Для использования миль программы «Аэрофлот Бонус» в магазине необходимо заранее получить ПИН-код в Личном кабинете участника программы, а при посещении магазина предъявить карту «Аэрофлот Бонус» или сообщить номер карты и ввести ПИН-код на POS-терминале.",
-              "Использование накопленных миль возможно только в первом платеже."
+              "минимальный платеж – 1 рубль",
+              "использование накопленных миль возможно только в первом платеже",
+              "необходимо заранее получить ПИН-код в Личном кабинете участника программы",
+              "при посещении магазина предъявить карту «Аэрофлот Бонус» или сообщить номер карты и ввести ПИН-код на POS-терминале",
+              "при возврате/обмене приобретенного товара списанные мили не возвращаются, за исключением случаев выявления бракованного товара"
             ],
             "how_to_get": [
-              "Получить ПИН-код в Личном кабинете участника программы",
-              "Предъявить карту «Аэрофлот Бонус» или сообщить номер карты и ввести ПИН-код на POS-терминале при оплате"
+              "заранее получить ПИН-код в Личном кабинете участника программы",
+              "при посещении магазина предъявить карту «Аэрофлот Бонус» или сообщить номер карты и ввести ПИН-код на POS-терминале"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
               "Накопленные мили можно использовать при оплате продукции Askona – (минимальный платеж – 1 рубль). Использование накопленных миль возможно только в первом платеже.",
-              "Для использования миль программы «Аэрофлот Бонус» в магазине необходимо заранее получить ПИН-код в Личном кабинете участника программы, а при посещении магазина предъявить карту «Аэрофлот Бонус» или сообщить номер карты и ввести ПИН-код на POS-терминале."
+              "Для использования миль программы «Аэрофлот Бонус» в магазине необходимо заранее получить ПИН-код в Личном кабинете участника программы, а при посещении магазина предъявить карту «Аэрофлот Бонус» или сообщить номер карты и ввести ПИН-код на POS-терминале.",
+              "При возврате/обмене приобретенного товара списанные мили не возвращаются, за исключением случаев выявления бракованного товара."
             ],
-            "practical_advice": []
+            "practical_advice": [
+              {
+                "text": "Перед поездкой в магазин стоит заранее получить ПИН-код в Личном кабинете, иначе оплатить покупку милями не получится.",
+                "basis": "inference"
+              }
+            ]
           }
         ],
         "unknowns": [],
-        "program_restrictions": []
+        "program_restrictions": [
+          {
+            "text": "Клиент может воспользоваться либо бонусами Askona, либо милями «Аэрофлот Бонус»; предложение не суммируется с другими акциями, спецпредложениями и бонусной программой лояльности Askona",
+            "evidence": [
+              "Предложение не суммируется с другими акциями, спецпредложениями и бонусной программой лояльности Askona. Клиент может воспользоваться либо бонусами Askona, либо милями «Аэрофлот Бонус»."
+            ]
+          }
+        ]
       },
-      "inferred_as_of": "2026-12-17",
-      "inferred_at": 1797488888.595589,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797573312.2467017,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
@@ -1437,7 +1467,7 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797488589.5130436,
+      "last_checked": 1797571001.0993707,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -1713,13 +1743,13 @@
           }
         ]
       },
-      "status": "cached",
-      "last_checked": 1797486959.064684,
+      "status": "completed",
+      "last_checked": 1797572989.5549448,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "64434c5d75e95bd9062b70c17ae50b28b3228d9c32a37248284664d9a1fd4aa8",
+        "request_body_sha256": "a983d8b4b218ed0401b6ab3a3516879810b808629efab5b5fb2d77cdbb47860f",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -1727,14 +1757,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "64434c5d75e95bd9062b70c17ae50b28b3228d9c32a37248284664d9a1fd4aa8",
-            "seconds": 81.21031640399997,
+            "request_body_sha256": "a983d8b4b218ed0401b6ab3a3516879810b808629efab5b5fb2d77cdbb47860f",
+            "seconds": 53.63628793900034,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
               "prompt_tokens": 8565,
-              "completion_tokens": 7422,
-              "total_tokens": 15987,
+              "completion_tokens": 4667,
+              "total_tokens": 13232,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -1749,7 +1779,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 6243,
+                "reasoning_tokens": 3457,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -1759,8 +1789,8 @@
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
           "prompt_tokens": 8565,
-          "completion_tokens": 7422,
-          "total_tokens": 15987,
+          "completion_tokens": 4667,
+          "total_tokens": 13232,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -1775,92 +1805,92 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 6243,
+            "reasoning_tokens": 3457,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 81.22061725799995,
+        "seconds": 53.64655827500019,
         "http_attempts": 1
       },
-      "fingerprint": "b53e740b29501715424b8847339217b10f1bc80d396a9829a62d1968045652ae",
+      "fingerprint": "ae05f38064230d3d4afbfc97154a56b898c55902ba5ae723a8c06484c0536119",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "points",
-            "benefit_text": "Начисляется 1 миля «Аэрофлот Бонус» за каждые 40 рублей, потраченные на оплату парковки Park&Fly во Внуково и Шереметьево",
+            "benefit_text": "Начисляется 1 миля «Аэрофлот Бонус» за каждые 40 рублей, потраченные на оплату парковки Park&Fly во Внуково и Шереметьево.",
             "value": 1,
             "value_qualifier": "exact",
-            "unit": "миля",
-            "basis": "оплата парковки Park&Fly",
-            "audience": "",
+            "unit": "миль",
+            "basis": "оплата парковки Park&Fly во Внуково и Шереметьево",
+            "audience": "участники программы «Аэрофлот Бонус»",
             "restrictions": [
-              "Начисление миль только за парковку во Внуково и Шереметьево",
-              "Мили не начисляются, если парковка оформлена за мили",
-              "Мили не суммируются с акционными предложениями Park&Fly и с другими программами лояльности"
+              "Мили начисляются только за парковку во Внуково и Шереметьево.",
+              "Мили не начисляются, если парковка оформлена за мили.",
+              "Мили не суммируются с акционными предложениями Park&Fly и с другими программами лояльности."
             ],
             "how_to_get": [
-              "Зарегистрироваться или авторизоваться в Личном кабинете Park&Fly",
-              "Оформить бронирование",
-              "Выбрать программу «Аэрофлот Бонус»",
-              "Ввести номер участника программы «Аэрофлот Бонус»"
+              "Зарегистрируйтесь или авторизуйтесь в Личном кабинете Park&Fly.",
+              "Оформите бронирование.",
+              "Выберите программу «Аэрофлот Бонус» и введите номер участника."
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": "в течение 14 дней после окончания парковки",
             "evidence": [
               "1 миля начисляется за каждые 40 рублей, потраченные на оплату парковки.",
-              "Обратите внимание, что мили начисляются только за парковку во Внуково и Шереметьево.",
+              "Мили начисляются только за парковку во Внуково и Шереметьево.",
+              "Мили начисляются в течение 14 дней после окончания парковки.",
               "Мили не начисляются, если парковка оформлена за мили.",
               "Мили не суммируются с акционными предложениями Park&Fly и с другими программами лояльности."
             ],
-            "practical_advice": [
-              {
-                "text": "Мили, начисленные за завершившуюся парковку, появятся на счете не ранее чем через 14 дней, поэтому их нельзя использовать для оплаты этой же парковки.",
-                "basis": "inference"
-              }
-            ]
+            "practical_advice": []
           },
           {
             "benefit_kind": "other",
-            "benefit_text": "Оплата услуг парковки Park&Fly во Внуково и Шереметьево милями «Аэрофлот Бонус» в полном объеме (частичная оплата милями невозможна)",
+            "benefit_text": "Оплата услуг парковки Park&Fly во Внуково и Шереметьево полностью милями «Аэрофлот Бонус» (частичная оплата милями невозможна).",
             "value": null,
             "value_qualifier": null,
             "unit": null,
-            "basis": "услуги парковки Park&Fly",
-            "audience": "",
+            "basis": "наличие необходимого количества миль на счете участника программы «Аэрофлот Бонус»",
+            "audience": "участники программы «Аэрофлот Бонус»",
             "restrictions": [
-              "Оплата милями возможна только при оформлении парковки Park&Fly в Международных аэропортах Внуково и Шереметьево",
-              "Оформление премии в виде услуг парковки за мили возможно только в полном объеме. Частичное оформление премии за мили невозможно.",
-              "Обязательным условием является наличие на счете участника программы «Аэрофлот Бонус» необходимого количества миль",
-              "В случае отмены парковки, оформленной за мили, или в случае раннего возвращения, возврат миль не производится",
-              "Если не удалось забрать автомобиль в срок, по возвращению необходимо доплатить за каждые сутки простоя рублями"
+              "Оформление премии за мили возможно только в полном объеме. Частичное оформление премии за мили невозможно.",
+              "Мили можно использовать только при оформлении парковки Park&Fly в Международных аэропортах Внуково и Шереметьево.",
+              "При отмене парковки, оформленной за мили, или в случае раннего возвращения возврат миль не производится.",
+              "Если автомобиль не забрать во время, необходимо доплачивать за каждые сутки простоя рублями."
             ],
             "how_to_get": [
-              "Зарегистрироваться или авторизоваться в Личном кабинете Park&Fly",
-              "Оформить бронирование",
-              "Нажать на кнопку «Оплатить онлайн»",
-              "Выбрать способ оформления заказа «Оформление за мили»",
-              "Кликнуть на «Списать мили «Аэрофлот Бонус»»"
+              "Зарегистрируйтесь или авторизуйтесь в Личном кабинете Park&Fly.",
+              "Оформите бронирование.",
+              "Нажмите «Оплатить онлайн», выберите способ оформления «Оформление за мили» и кликните «Списать мили «Аэрофлот Бонус»»."
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Для использования миль программы «Аэрофлот Бонус» зарегистрируйтесь или авторизуйтесь в Личном кабинете Park&Fly, оформите бронирование. Далее нажмите на кнопку «Оплатить онлайн», выберите способ оформления заказа «Оформление за мили» и кликните на «Списать мили «Аэрофлот Бонус»».",
               "Оформление премии в виде услуг парковки за мили возможно только в полном объеме. Частичное оформление премии за мили невозможно.",
               "Мили можно использовать только при оформлении парковки Park&Fly в Международных аэропортах Внуково и Шереметьево.",
-              "Обязательным условием для оформления парковки за мили является наличие на счете участника программы «Аэрофлот Бонус» необходимого количества миль."
+              "Обязательным условием для оформления парковки за мили является наличие на счете участника программы «Аэрофлот Бонус» необходимого количества миль.",
+              "В случае отмены парковки, оформленной за мили, или в случае раннего возвращения, возврат миль не производится. Если Вы оформили парковку за мили, но по какой-то причине не смогли забрать в срок свой автомобиль, то по возвращению необходимо будет доплатить за каждые сутки простоя рублями."
             ],
-            "practical_advice": []
+            "practical_advice": [
+              {
+                "text": "Чтобы снизить стоимость парковки перед оплатой милями, стоит сначала приобрести клубную карту Park&Fly за рубли, чтобы парковка пересчиталась со скидкой.",
+                "basis": "inference"
+              }
+            ]
           }
         ],
-        "unknowns": [],
+        "unknowns": [
+          "Конечный срок действия условий начисления и списания миль не указан.",
+          "Точное количество миль, необходимое для оформления парковки за мили, не указано."
+        ],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-16",
-      "inferred_at": 1797424563.490494,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797572989.554951,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
@@ -1940,7 +1970,7 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797488654.026848,
+      "last_checked": 1797571095.3866117,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -2056,7 +2086,7 @@
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
       "capture_status": "failed",
-      "capture_error": "Error",
+      "capture_error": "TimeoutError",
       "input_contract_version": 2
     },
     "fe5c38a0e5daa5ad7295079227b81c9c": {
@@ -2548,7 +2578,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.064686,
+      "last_checked": 1797571146.4245276,
       "last_result": {
         "provider": "kilo",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -3038,7 +3068,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646906,
+      "last_checked": 1797571146.424524,
       "last_result": {
         "provider": "kilo",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -3479,13 +3509,13 @@
           }
         ]
       },
-      "status": "cached",
-      "last_checked": 1797486959.0646956,
+      "status": "completed",
+      "last_checked": 1797573144.636298,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "264acd60b89ea0f19a2b48aac8af97f76563172ca4f44b715666c31ab11e87ce",
+        "request_body_sha256": "523bc831d834bc9674b7a793662d1db472dd8c5cdccc0aef04c685272b63c9f8",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -3493,14 +3523,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "264acd60b89ea0f19a2b48aac8af97f76563172ca4f44b715666c31ab11e87ce",
-            "seconds": 43.07478691899996,
+            "request_body_sha256": "523bc831d834bc9674b7a793662d1db472dd8c5cdccc0aef04c685272b63c9f8",
+            "seconds": 49.94084650500008,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
-              "prompt_tokens": 8413,
-              "completion_tokens": 3931,
-              "total_tokens": 12344,
+              "prompt_tokens": 8456,
+              "completion_tokens": 4557,
+              "total_tokens": 13013,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -3515,7 +3545,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 3195,
+                "reasoning_tokens": 3698,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -3524,9 +3554,9 @@
         ],
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
-          "prompt_tokens": 8413,
-          "completion_tokens": 3931,
-          "total_tokens": 12344,
+          "prompt_tokens": 8456,
+          "completion_tokens": 4557,
+          "total_tokens": 13013,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -3541,59 +3571,64 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 3195,
+            "reasoning_tokens": 3698,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 43.082979947999775,
+        "seconds": 49.95100537600001,
         "http_attempts": 1
       },
-      "fingerprint": "77eaf05cecfc34ce05df89fa4e4483e7d9a92b959541f8c128388486c250f284",
+      "fingerprint": "56ddfed5bf0ea58123ecbf6e1d3ca64f1716e32fc1e94c799230943588b0cbb8",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "discount",
-            "benefit_text": "Скидка 7% на любую покупку в «АртФлора» для всех держателей карты «Единая карта петербуржца» (ЕКП) — в пунктах выдачи и интернет-магазине; промокод многоразовый.",
+            "benefit_text": "Дополнительная скидка 7% на любую покупку в «АртФлора» для держателей карты «Единая карта петербуржца» (ЕКП), действует в пунктах выдачи и интернет-магазине.",
             "value": 7,
             "value_qualifier": "exact",
             "unit": "percent",
-            "basis": "любая покупка в «АртФлора» (пункты выдачи и интернет-магазин)",
+            "basis": "любая покупка в «АртФлора» (пункт выдачи или интернет-заказ)",
             "audience": "все держатели карты «Единая карта петербуржца» (ЕКП)",
             "restrictions": [
-              "При применении скидки по ЕКП нельзя списать или начислить баллы по системе лояльности «АртФлора»"
+              "при применении скидки по ЕКП нельзя списать или начислить баллы по системе лояльности «АртФлора»",
+              "скидка действует в любом пункте выдачи «АртФлора» и при интернет-заказе",
+              "промокод многоразовый, применяется к любой покупке в АртФлора"
             ],
             "how_to_get": [
-              "Показать ЕКП или назвать промокод в любом пункте выдачи «АртФлора»",
-              "Ввести промокод в поле «промокод» в корзине интернет-магазина, назвать оператору при звонке или в чате в соцсетях"
+              "показать карту ЕКП в любом пункте выдачи «АртФлора»",
+              "или назвать промокод в пункте выдачи",
+              "или применить промокод в поле «промокод» в корзине интернет-магазина",
+              "или назвать оператору при звонке",
+              "или в чате в соцсетях"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Все держатели карты ЕКП могут совершать еще более выгодные покупки в «АртФлора» и получить дополнительную скидку 7%.",
-              "Объем скидки 7%. Для получения скидки достаточно показать ЕКП или назвать промокод.",
-              "Применить промокод к любому интернет-заказу в нашем интернет-магазине. Вы можете вести промокод в поле «промокод» в корзине, назвать оператору при звонке или в чате в соцсетях.",
-              "Промокод многоразовый. Вы можете его применить к любой покупке в АртФлора.",
-              "при применении скидки по ЕКП нельзя списать или начислить балы по системе лояльности «АртФлора»."
+              "«Это значит, что все держатели карты ЕКП могут совершать еще более выгодные покупки в «АртФлора» и получить дополнительную скидку 7%.»",
+              "«В любом пункте выдачи «АртФлора». Объем скидки 7%. Для получения скидки достаточно показать ЕКП или назвать промокод.»",
+              "«Применить промокод к любому интернет-заказу в нашем интернет-магазине. Вы можете вести промокод в поле «промокод» в корзине, назвать оператору при звонке или в чате в соцсетях.»",
+              "«Промокод многоразовый. Вы можете его применить к любой покупке в АртФлора.»",
+              "«Обращаем ваше внимание, что при применении скидки по ЕКП нельзя списать или начислить балы по системе лояльности «АртФлора».»"
             ],
             "practical_advice": [
               {
-                "text": "Скидку 7% по ЕКП нельзя совмещать с начислением или списанием баллов программы лояльности «АртФлора», поэтому при оформлении заказа стоит выбрать более выгодный вариант.",
+                "text": "Скидка 7% по ЕКП не совместима с начислением и списанием баллов «АртФлора», поэтому перед заказом стоит сравнить, что выгоднее: скидка по карте петербуржца или использование бонусов программы лояльности.",
                 "basis": "inference"
               }
             ]
           }
         ],
         "unknowns": [
-          "Конкретное значение промокода на странице не приведено; указано только, что его нужно узнать на официальном сайте ЕКП.",
-          "Срок действия скидки не указан (в статье есть только дата публикации 12.06.2023, которая не является сроком акции)."
+          "Значение промокода не раскрыто в источнике; указано лишь, что его можно узнать на официальном сайте ЕКП.",
+          "Срок действия скидки не указан (validity_status: not_stated, valid_until: null); дата публикации 12.06.2023 не является окончанием акции."
         ],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-14",
-      "inferred_at": 1797258397.2585778,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797573144.6363037,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
@@ -4726,12 +4761,12 @@
         ]
       },
       "status": "failed_validation",
-      "last_checked": 1796815665.5129874,
+      "last_checked": 1797572297.4688773,
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
         "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
-        "request_body_sha256": "7da17a403859cb3c31217d6c698973986ff0735b9e3163fd5f4b9f4a9492ce1e",
+        "request_body_sha256": "33110b66d21f61f9eb1b54ff4ede26cedba0de9550009a67bbdd2b61eedbe912",
         "status": "failed_validation",
         "schema_valid": false,
         "publication_allowed": false,
@@ -4739,41 +4774,41 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "7da17a403859cb3c31217d6c698973986ff0735b9e3163fd5f4b9f4a9492ce1e",
-            "seconds": 37.895184922000226,
+            "request_body_sha256": "33110b66d21f61f9eb1b54ff4ede26cedba0de9550009a67bbdd2b61eedbe912",
+            "seconds": 102.4161700450004,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "prompt_tokens": 13229,
-              "completion_tokens": 16384,
-              "total_tokens": 29613,
+              "prompt_tokens": 13408,
+              "completion_tokens": 11618,
+              "total_tokens": 25026,
               "prompt_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 1664
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 16384
+                "reasoning_tokens": 10136
               },
               "cost": 0.0,
               "is_byok": false
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "deepseek-flash-latest",
         "usage": {
-          "prompt_tokens": 13229,
-          "completion_tokens": 16384,
-          "total_tokens": 29613,
+          "prompt_tokens": 13408,
+          "completion_tokens": 11618,
+          "total_tokens": 25026,
           "prompt_tokens_details": {
-            "cached_tokens": 0
+            "cached_tokens": 1664
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 16384
+            "reasoning_tokens": 10136
           },
           "cost": 0.0,
           "is_byok": false
         },
-        "error": "incomplete_or_blocked_generation",
-        "seconds": 37.897853017000216,
+        "error": "returned_model_mismatch",
+        "seconds": 102.41891211199982,
         "http_attempts": 1
       },
       "fingerprint": "eea19d635726df19e1b91be30c584e6e4b783b15b11d7b916b8e18a36feb9b3b",
@@ -6006,12 +6041,12 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797423356.7161403,
+      "last_checked": 1797572672.7725506,
       "last_result": {
-        "provider": "experiential",
-        "requested_model": "deepseek-v4.1-flash:free",
-        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
-        "request_body_sha256": "e4ca8ea59424fb1a54a8210894a9990a62456e6d8351d5ea7da0df022ce9e96f",
+        "provider": "openrouter",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "request_body_sha256": "4981fa4f2287f91f0833de4068d17e0f22fbda95c4449f58c0ec39b69217fdee",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -6019,47 +6054,63 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "e4ca8ea59424fb1a54a8210894a9990a62456e6d8351d5ea7da0df022ce9e96f",
-            "seconds": 14.680524549999973,
+            "request_body_sha256": "4981fa4f2287f91f0833de4068d17e0f22fbda95c4449f58c0ec39b69217fdee",
+            "seconds": 59.63370914899997,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
-              "prompt_tokens": 5281,
-              "completion_tokens": 4301,
-              "total_tokens": 9582,
+              "prompt_tokens": 5878,
+              "completion_tokens": 5152,
+              "total_tokens": 11030,
+              "cost": 0,
+              "is_byok": false,
               "prompt_tokens_details": {
                 "cached_tokens": 0,
-                "cache_write_tokens": 0
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 3518,
-                "image_tokens": 0
-              },
-              "cost": 0.0,
-              "is_byok": false
+                "reasoning_tokens": 4461,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
-          "prompt_tokens": 5281,
-          "completion_tokens": 4301,
-          "total_tokens": 9582,
+          "prompt_tokens": 5878,
+          "completion_tokens": 5152,
+          "total_tokens": 11030,
+          "cost": 0,
+          "is_byok": false,
           "prompt_tokens_details": {
             "cached_tokens": 0,
-            "cache_write_tokens": 0
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 3518,
-            "image_tokens": 0
-          },
-          "cost": 0.0,
-          "is_byok": false
+            "reasoning_tokens": 4461,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
         },
-        "seconds": 14.690920643000027,
+        "seconds": 59.64387883500012,
         "http_attempts": 1
       },
-      "fingerprint": "6bb9330bff7af0f93cb545a1c1a2615f65421151d8e918b500e00f8c924f521d",
+      "fingerprint": "5a3c81c1b86fdf515de0089d2ca92c44a49f56c91a0cc92cee38731123ce023f",
       "extracted": {
         "has_offer": true,
         "offers": [
@@ -6069,45 +6120,38 @@
             "value": 15,
             "value_qualifier": "exact",
             "unit": "percent",
-            "basis": "Услуги проживания в отеле при бронировании номера",
+            "basis": "услуги проживания в отеле при бронировании номера на официальном сайте www.rk-hotel.ru",
             "audience": "Участники программы «РЖД Бонус»",
             "restrictions": [
-              "Предложение не суммируется с другими акциями и предложениями."
+              "Предложение не суммируется с другими акциями и предложениями",
+              "При заезде в отель предъявить действующую карту «РЖД Бонус» на пластиковом носителе или экране электронного устройства"
             ],
             "how_to_get": [
-              "Забронировать номер на официальном сайте отеля www.rk-hotel.ru.",
-              "На сайте www.rk-hotel.ru перейти в раздел «Бронировать».",
-              "Нажать ссылку «Ввести промокод».",
-              "Ввести специальный промокод во всплывающем окне.",
-              "Нажать кнопку «Применить».",
-              "При заезде предъявить действующую карту «РЖД Бонус» на пластиковом носителе или экране электронного устройства."
+              "На сайте www.rk-hotel.ru перейти в раздел «Бронировать»",
+              "Нажать ссылку «Ввести промокод»",
+              "Ввести промокод в всплывающем окне",
+              "Нажать кнопку «Применить»"
             ],
             "promo_code": null,
             "valid_until": "2025-12-31",
             "accrual_timing": null,
             "evidence": [
-              "Скидка 15% на проживание в отеле",
               "Участники программы «РЖД Бонус» при бронировании номера на официальном сайте отеля www.rk-hotel.ru получают скидку на услуги проживания 15% по специальному промокоду.",
               "Предложение не суммируется с другим и акциями и предложениями.",
-              "Для получения скидки необходимо:",
-              "На сайте www.rk-hotel.ru перейти в раздел «Бронировать».",
-              "Нажать ссылку «Ввести промокод».",
-              "Ввести промокод в всплывающем окне.",
-              "Нажать кнопку «Применить».",
               "При заезде в отель предъявить действующую карту «РЖД Бонус» на пластиковом носителе или экране электронного устройства.",
               "Срок действия предложения: до 31.12.2025"
             ],
             "practical_advice": [
               {
-                "text": "С учётом даты проверки 16.12.2026 опубликованный срок действия предложения — до 31.12.2025 — уже истёк.",
+                "text": "При заезде в отель необходимо иметь при себе действующую карту «РЖД Бонус» (физическую или электронную), иначе скидка может не быть применена.",
                 "basis": "inference"
               }
             ]
           }
         ],
         "unknowns": [
-          "Фактический промокод в источнике не указан: упоминается только «специальный промокод».",
-          "Текст называет официальным сайтом отеля www.rk-hotel.ru, но опубликованная ссылка с подписью «www.rk-hotel.ru» ведёт на относительный путь «/»; фактический адрес бронирования по этой ссылке не подтверждён."
+          "Фактическое значение специального промокода не указано в источнике",
+          "Акция истекла 31.12.2025, что относится к дате as_of 2026-12-18"
         ],
         "program_restrictions": [
           {
@@ -6118,10 +6162,10 @@
           }
         ]
       },
-      "inferred_as_of": "2026-12-16",
-      "inferred_at": 1797423356.7161465,
-      "inferred_provider": "experiential",
-      "returned_model": "deepseek-v4.1-flash",
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797572672.7725546,
+      "inferred_provider": "openrouter",
+      "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
       "input_contract_version": 2
     },
@@ -6437,8 +6481,8 @@
           }
         ]
       },
-      "status": "completed",
-      "last_checked": 1797489016.3724718,
+      "status": "cached",
+      "last_checked": 1797571146.4245353,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -6837,7 +6881,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646966,
+      "last_checked": 1797571146.4245217,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -7279,13 +7323,13 @@
           }
         ]
       },
-      "status": "cached",
-      "last_checked": 1797486959.0646918,
+      "status": "completed",
+      "last_checked": 1797573089.4314866,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "747274e76a7640fe8fd225e5d26b7031ed985f749cf394d4b645bcc557958dc0",
+        "request_body_sha256": "26293847c9e816705affeb8709e0b04baf477e2b52d0130ac30ea265a1fe77e1",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -7293,14 +7337,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "747274e76a7640fe8fd225e5d26b7031ed985f749cf394d4b645bcc557958dc0",
-            "seconds": 35.99414778299979,
+            "request_body_sha256": "26293847c9e816705affeb8709e0b04baf477e2b52d0130ac30ea265a1fe77e1",
+            "seconds": 29.932040254000185,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
               "prompt_tokens": 8997,
-              "completion_tokens": 3304,
-              "total_tokens": 12301,
+              "completion_tokens": 2374,
+              "total_tokens": 11371,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -7315,7 +7359,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 2961,
+                "reasoning_tokens": 1958,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -7325,8 +7369,8 @@
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
           "prompt_tokens": 8997,
-          "completion_tokens": 3304,
-          "total_tokens": 12301,
+          "completion_tokens": 2374,
+          "total_tokens": 11371,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -7341,31 +7385,31 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 2961,
+            "reasoning_tokens": 1958,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 36.00445466800011,
+        "seconds": 29.94241207799996,
         "http_attempts": 1
       },
-      "fingerprint": "6468000330ad8e9762aad5add8211b1508ca80a600670289d7b4cc8f42758f90",
+      "fingerprint": "1453df410d6e1add21b3dd4d79da004b08b621585cdac59972ddde8d739e8517",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "discount",
-            "benefit_text": "Скидка 15% при оплате обучения на программах бизнес-школы ITC Group картой Единая карта петербуржца (ЕКП)",
+            "benefit_text": "Скидка 15% на обучение на программах бизнес-школы ITC Group при оплате Единой картой петербуржца (ЕКП).",
             "value": 15,
             "value_qualifier": "exact",
-            "unit": "percent",
-            "basis": "обучение на программах бизнес-школы ITC Group",
-            "audience": "",
+            "unit": "процент",
+            "basis": "оплата обучения на программах бизнес-школы",
+            "audience": "обладатели карты Единой карты петербуржца (ЕКП)",
             "restrictions": [
-              "Оплата производится картой Единая карта петербуржца (ЕКП)"
+              "скидка применяется при оплате ЕКП"
             ],
             "how_to_get": [
-              "Оплатить обучение на программах бизнес-школы картой Единая карта петербуржца (ЕКП)"
+              "оплатить обучение Единой картой петербуржца (ЕКП)"
             ],
             "promo_code": null,
             "valid_until": null,
@@ -7373,16 +7417,23 @@
             "evidence": [
               "Теперь обладатели карты смогут воспользоваться специальными предложениями и привилегиями при обучении на наших программах, а именно -15% при оплате ЕКП!"
             ],
-            "practical_advice": []
+            "practical_advice": [
+              {
+                "text": "При наличии ЕКП можно сэкономить 15% на оплате программ обучения в ITC Group.",
+                "basis": "inference"
+              }
+            ]
           }
         ],
         "unknowns": [
-          "Срок действия предложения не указан в источнике (valid_until: null, validity_status: not_stated)"
+          "Не подтверждена региональная эквивалентность карты.",
+          "Не подтверждена применимость к пользователю (право на скидку).",
+          "Срок действия акции не указан."
         ],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-16",
-      "inferred_at": 1797423877.5071964,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797573089.4314919,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
@@ -7932,7 +7983,7 @@
           }
         ]
       },
-      "last_checked": 1797486959.064679,
+      "last_checked": 1797571146.4245346,
       "capture_status": "failed",
       "capture_error": "ValueError",
       "status": "cached",
@@ -8171,7 +8222,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646935,
+      "last_checked": 1797571146.4245152,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -9185,13 +9236,13 @@
           }
         ]
       },
-      "status": "cached",
-      "last_checked": 1797486959.0646763,
+      "status": "completed",
+      "last_checked": 1797572930.6533692,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "522eeddf8972fdb3f3e04e78660cf5e3eb26ba5066ca5177db4a22dc610c2c4b",
+        "request_body_sha256": "b33379abbee681cf08e100a6fa56918a3cf3bb00d90a09d6a5e199b86539f256",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -9199,14 +9250,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "522eeddf8972fdb3f3e04e78660cf5e3eb26ba5066ca5177db4a22dc610c2c4b",
-            "seconds": 16.099179253999864,
+            "request_body_sha256": "b33379abbee681cf08e100a6fa56918a3cf3bb00d90a09d6a5e199b86539f256",
+            "seconds": 78.32180707099997,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
               "prompt_tokens": 5393,
-              "completion_tokens": 1709,
-              "total_tokens": 7102,
+              "completion_tokens": 6285,
+              "total_tokens": 11678,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -9221,7 +9272,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 1253,
+                "reasoning_tokens": 5773,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -9231,8 +9282,8 @@
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
           "prompt_tokens": 5393,
-          "completion_tokens": 1709,
-          "total_tokens": 7102,
+          "completion_tokens": 6285,
+          "total_tokens": 11678,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -9247,15 +9298,15 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 1253,
+            "reasoning_tokens": 5773,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 16.10868745100015,
+        "seconds": 78.33226502099978,
         "http_attempts": 1
       },
-      "fingerprint": "dbc4be89508e2faa9564c592759e85a499782a4c8b2adf101591bc04e591749a",
+      "fingerprint": "32fc8c7c36561108950df8c782cacd9734c104579c6b544cf6ccd332940e902a",
       "extracted": {
         "has_offer": true,
         "offers": [
@@ -9264,19 +9315,18 @@
             "benefit_text": "За покупку экскурсий на сайте aeroflot.tripster.pro начисляются 3 мили «Аэрофлот Бонус» за каждые потраченные 100 рублей.",
             "value": 3,
             "value_qualifier": "exact",
-            "unit": "миль",
-            "basis": "покупка экскурсий на сайте aeroflot.tripster.pro",
-            "audience": "",
+            "unit": "miles",
+            "basis": "Покупка экскурсий на сайте aeroflot.tripster.pro за каждые потраченные 100 рублей",
+            "audience": "Владелец карты «Аэрофлот Бонус», указанный при бронировании",
             "restrictions": [
-              "Мили начисляются только владельцу карты, указанной при бронировании.",
               "Мили не начисляются, если бронирование отменено."
             ],
             "how_to_get": [
-              "Ввести номер карты «Аэрофлот Бонуc» в специальное поле на странице оплаты."
+              "Ввести номер карты «Аэрофлот Бонус» в специальное поле на странице оплаты."
             ],
             "promo_code": null,
             "valid_until": null,
-            "accrual_timing": "в течение 10 календарных дней от даты проведения экскурсии.",
+            "accrual_timing": "в течение 10 календарных дней от даты проведения экскурсии",
             "evidence": [
               "За покупку экскурсий на сайте aeroflot.tripster.pro начисляются 3 мили «Аэрофлот Бонус» за каждые потраченные 100 рублей.",
               "Для начисления миль введите номер карты «Аэрофлот Бонуc» в специальное поле на странице оплаты.",
@@ -9287,11 +9337,13 @@
             "practical_advice": []
           }
         ],
-        "unknowns": [],
+        "unknowns": [
+          "Срок действия правил начисления миль «Аэрофлот Бонус» не указан (valid_until = null, validity_status = not_stated)."
+        ],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-16",
-      "inferred_at": 1797424420.9411597,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797572930.6533737,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
@@ -9378,7 +9430,7 @@
           }
         ]
       },
-      "last_checked": 1797489095.6620848,
+      "last_checked": 1797573491.42475,
       "capture_status": "failed",
       "capture_error": "ValueError",
       "status": "completed",
@@ -9386,7 +9438,7 @@
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "49ddbdb86d12afb88d068741556f87283a7fec22f0e31b916d7289756282284f",
+        "request_body_sha256": "f53f2447699bb28d455bbcbd89cfbf971bf645ecf9da99efd078619db521c52e",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -9394,14 +9446,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "49ddbdb86d12afb88d068741556f87283a7fec22f0e31b916d7289756282284f",
-            "seconds": 73.4555139310005,
+            "request_body_sha256": "f53f2447699bb28d455bbcbd89cfbf971bf645ecf9da99efd078619db521c52e",
+            "seconds": 173.87848171099995,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
               "prompt_tokens": 15062,
-              "completion_tokens": 7221,
-              "total_tokens": 22283,
+              "completion_tokens": 8656,
+              "total_tokens": 23718,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -9416,7 +9468,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 6470,
+                "reasoning_tokens": 7749,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -9426,8 +9478,8 @@
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
           "prompt_tokens": 15062,
-          "completion_tokens": 7221,
-          "total_tokens": 22283,
+          "completion_tokens": 8656,
+          "total_tokens": 23718,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -9442,25 +9494,25 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 6470,
+            "reasoning_tokens": 7749,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 73.47562806799942,
+        "seconds": 173.89126243600003,
         "http_attempts": 1
       },
-      "fingerprint": "3e94f8e63491c338ed489a11686a82fa0184395942104fac95df567950e26840",
+      "fingerprint": "58f43874bd4bae7945f81e2b420b2211fafc5301236fb6ef369a3663f094e20a",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "points",
-            "benefit_text": "Начисление 1 мили за каждые потраченные 60 рублей на услуги Comfort Pass.",
+            "benefit_text": "1 миля за каждые потраченные 60 рублей",
             "value": 1,
             "value_qualifier": "exact",
             "unit": "miles",
-            "basis": "Потраченные 60 рублей",
+            "basis": "за каждые потраченные 60 рублей",
             "audience": "",
             "restrictions": [],
             "how_to_get": [
@@ -9470,21 +9522,51 @@
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Получайте 1 милю за каждые потраченные 60 рублей"
+              "Получайте 1 милю за каждые потраченные 60 рублей или используйте мили при бронировании бизнес-залов на сайте."
             ],
             "practical_advice": []
           },
           {
+            "benefit_kind": "points",
+            "benefit_text": "3 мили за каждые потраченные 60 ₽ (в три раза больше миль) в период акции: 01.07.2023 – 31.08.2023",
+            "value": 3,
+            "value_qualifier": "exact",
+            "unit": "miles",
+            "basis": "за каждые потраченные 60 ₽",
+            "audience": "",
+            "restrictions": [
+              "период акции: 01.07.2023 – 31.08.2023",
+              "броньрование услуг на сайте Comfort Pass"
+            ],
+            "how_to_get": [
+              "Указать номер карты «Аэрофлот Бонус» при бронировании",
+              "Бронировать услуги на сайте"
+            ],
+            "promo_code": null,
+            "valid_until": "2023-08-31",
+            "accrual_timing": null,
+            "evidence": [
+              "3 мили за каждые потраченные 60 ₽; период акции: 01.07.2023 – 31.08.2023."
+            ],
+            "practical_advice": [
+              {
+                "text": "Акция с повышенной ставкой завершена 31.08.2023 и не действует на дату as_of 2026-12-18.",
+                "basis": "inference"
+              }
+            ]
+          },
+          {
             "benefit_kind": "other",
-            "benefit_text": "Использование миль «Аэрофлот Бонус» при бронировании бизнес-залов на сайте Comfort Pass.",
+            "benefit_text": "Использование миль «Аэрофлот Бонус» при бронировании бизнес-залов на сайте",
             "value": null,
             "value_qualifier": null,
             "unit": null,
-            "basis": "Бронирование бизнес-залов",
+            "basis": "броньрование бизнес-залов на сайте",
             "audience": "",
             "restrictions": [],
             "how_to_get": [
-              "Забронировать бизнес-зал на сайте и использовать мили"
+              "Бронировать бизнес-залы на сайте Comfort Pass",
+              "Оплатить милями «Аэрофлот Бонус»"
             ],
             "promo_code": null,
             "valid_until": null,
@@ -9493,38 +9575,16 @@
               "используйте мили при бронировании бизнес-залов на сайте"
             ],
             "practical_advice": []
-          },
-          {
-            "benefit_kind": "points",
-            "benefit_text": "Начисление 3 миль за каждые потраченные 60 ₽ в рамках летней акции с 01.07.2023 по 31.08.2023.",
-            "value": 3,
-            "value_qualifier": "exact",
-            "unit": "miles",
-            "basis": "Потраченные 60 ₽",
-            "audience": "",
-            "restrictions": [
-              "Период акции: 01.07.2023 – 31.08.2023"
-            ],
-            "how_to_get": [
-              "Потратить 60 ₽ на услуги Comfort Pass в период акции"
-            ],
-            "promo_code": null,
-            "valid_until": "2023-08-31",
-            "accrual_timing": null,
-            "evidence": [
-              "3 мили за каждые потраченные 60 ₽; период акции: 01.07.2023 – 31.08.2023."
-            ],
-            "practical_advice": []
           }
         ],
         "unknowns": [
-          "Не указан курс обмена миль на рубли при оплате бизнес-залов.",
-          "Срок действия базовой ставки начисления 1 мили за 60 рублей не указан."
+          "Срок действия базовой ставки (1 миля за 60 рублей) не указан.",
+          "Акция с повышенной ставкой (3 мили за 60 рублей) имеет период 01.07.2023 – 31.08.2023, что предшествует дате as_of (2026-12-18); актуальность базовой ставки на эту дату не подтверждена текстом страницы."
         ],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-17",
-      "inferred_at": 1797489095.6620889,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797573491.4247546,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "input_contract_version": 2,
@@ -9631,7 +9691,7 @@
           }
         ]
       },
-      "last_checked": 1797486959.064685,
+      "last_checked": 1797571146.424523,
       "capture_status": "failed",
       "capture_error": "ParseError",
       "status": "cached",
@@ -11839,8 +11899,8 @@
           }
         ]
       },
-      "status": "completed",
-      "last_checked": 1797365452.042891,
+      "status": "cached",
+      "last_checked": 1797571146.4245164,
       "last_result": {
         "provider": "vercel",
         "requested_model": "nvidia/nemotron-3.5-super-vl",
@@ -13826,7 +13886,7 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797486322.6070004,
+      "last_checked": 1797570735.7068467,
       "last_result": {
         "provider": "vercel",
         "requested_model": "nvidia/nemotron-3.5-super-vl",
@@ -14074,7 +14134,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646675,
+      "last_checked": 1797571146.4245384,
       "last_result": {
         "provider": "kilo",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -14293,7 +14353,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646927,
+      "last_checked": 1797571146.4245179,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -14515,7 +14575,7 @@
           }
         ]
       },
-      "last_checked": 1797486959.0646827,
+      "last_checked": 1797571146.424536,
       "capture_status": "failed",
       "capture_error": "Error",
       "status": "cached",
@@ -14915,7 +14975,7 @@
           }
         ]
       },
-      "last_checked": 1797486959.06468,
+      "last_checked": 1797571146.424532,
       "capture_status": "failed",
       "capture_error": "Error",
       "status": "cached",
@@ -15241,7 +15301,7 @@
           }
         ]
       },
-      "last_checked": 1797486309.6216867,
+      "last_checked": 1797570727.055737,
       "capture_status": "failed",
       "capture_error": "ReadError"
     },
@@ -16087,28 +16147,28 @@
           }
         ]
       },
-      "status": "cached",
-      "last_checked": 1797486959.0646753,
+      "status": "failed_validation",
+      "last_checked": 1797572847.0758924,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "72f147b4c39c2ec7ac46b4c15b3a4cb3f2e04ba2e41ec4d16317518ee8304ab3",
-        "status": "completed",
-        "schema_valid": true,
+        "request_body_sha256": "7d5ae7ec73692b21641f391d48a7bb68bd0b9c498a7e7d5ac5f75e6119c5fc32",
+        "status": "failed_validation",
+        "schema_valid": false,
         "publication_allowed": false,
         "semantic_review": "pending",
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "72f147b4c39c2ec7ac46b4c15b3a4cb3f2e04ba2e41ec4d16317518ee8304ab3",
-            "seconds": 76.8800492409996,
+            "request_body_sha256": "7d5ae7ec73692b21641f391d48a7bb68bd0b9c498a7e7d5ac5f75e6119c5fc32",
+            "seconds": 169.0525333820001,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
-              "prompt_tokens": 6724,
-              "completion_tokens": 7689,
-              "total_tokens": 14413,
+              "prompt_tokens": 6730,
+              "completion_tokens": 16384,
+              "total_tokens": 23114,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -16123,7 +16183,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 5827,
+                "reasoning_tokens": 14619,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -16132,9 +16192,9 @@
         ],
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
-          "prompt_tokens": 6724,
-          "completion_tokens": 7689,
-          "total_tokens": 14413,
+          "prompt_tokens": 6730,
+          "completion_tokens": 16384,
+          "total_tokens": 23114,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -16149,12 +16209,13 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 5827,
+            "reasoning_tokens": 14619,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 76.89065617100005,
+        "error": "incomplete_or_blocked_generation",
+        "seconds": 169.05389876499976,
         "http_attempts": 1
       },
       "fingerprint": "b87e72a9c6eaf4c7be8f0e55217b78a8c41fe6cffe5449de80d6622d61cf1577",
@@ -16418,10 +16479,10 @@
           }
         ]
       },
-      "last_checked": 1797488733.0953774,
+      "last_checked": 1797571146.42453,
       "capture_status": "failed",
       "capture_error": "ValueError",
-      "status": "completed",
+      "status": "cached",
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -16766,7 +16827,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646894,
+      "last_checked": 1797570836.4682598,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -16941,7 +17002,7 @@
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
       "capture_status": "failed",
-      "capture_error": "TimeoutError",
+      "capture_error": "Error",
       "input_contract_version": 2
     },
     "3edf363da55380e414e3b88ad52165a5": {
@@ -17024,12 +17085,12 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797423242.279121,
+      "last_checked": 1797572607.8738914,
       "last_result": {
-        "provider": "experiential",
-        "requested_model": "deepseek-v4.1-flash:free",
-        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
-        "request_body_sha256": "dc860690b38dec18ae846a616e194717b03ff9d971d8d9ec007c0a618f0cb9c3",
+        "provider": "openrouter",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "request_body_sha256": "206912f8ea5a4c55f42741a136fdc275172dca6d74b89539de14547a9f63dcd9",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -17037,90 +17098,107 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "dc860690b38dec18ae846a616e194717b03ff9d971d8d9ec007c0a618f0cb9c3",
-            "seconds": 38.444366194000395,
+            "request_body_sha256": "206912f8ea5a4c55f42741a136fdc275172dca6d74b89539de14547a9f63dcd9",
+            "seconds": 57.521410538000055,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
-              "prompt_tokens": 6157,
-              "completion_tokens": 2887,
-              "total_tokens": 9044,
+              "prompt_tokens": 6952,
+              "completion_tokens": 4678,
+              "total_tokens": 11630,
+              "cost": 0,
+              "is_byok": false,
               "prompt_tokens_details": {
                 "cached_tokens": 0,
-                "cache_write_tokens": 0
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 2309,
-                "image_tokens": 0
-              },
-              "cost": 0.0,
-              "is_byok": false
+                "reasoning_tokens": 4055,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
-          "prompt_tokens": 6157,
-          "completion_tokens": 2887,
-          "total_tokens": 9044,
+          "prompt_tokens": 6952,
+          "completion_tokens": 4678,
+          "total_tokens": 11630,
+          "cost": 0,
+          "is_byok": false,
           "prompt_tokens_details": {
             "cached_tokens": 0,
-            "cache_write_tokens": 0
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 2309,
-            "image_tokens": 0
-          },
-          "cost": 0.0,
-          "is_byok": false
+            "reasoning_tokens": 4055,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
         },
-        "seconds": 38.45429946200011,
+        "seconds": 57.53206116899992,
         "http_attempts": 1
       },
-      "fingerprint": "31c4e18728c2a335d2905b8c78f1f6c442bd905b95b63d167927e88ec712c1b0",
+      "fingerprint": "a5f7330f67908db9f6c243672671e73fc168b24d1614b8dec8b796342de5ff23",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "discount",
-            "benefit_text": "Скидка 15% на проживание в бутик-отеле «Золотой Треугольник» для участников программы лояльности «Крылья».",
+            "benefit_text": "Только для участников программы лояльности «Крылья» скидка 15% на проживание в бутик-отеле «Золотой Треугольник»",
             "value": 15,
             "value_qualifier": "exact",
             "unit": "percent",
             "basis": "проживание в бутик-отеле «Золотой Треугольник»",
             "audience": "участники программы лояльности «Крылья»",
             "restrictions": [
-              "Предложение не может быть использовано совместно с другими акциями и предложениями, действующими в отеле.",
-              "Предложение не может быть использовано совместно с программой лояльности отеля.",
-              "Предложение не действительно при бронировании через посредников."
+              "Не может использоваться совместно с другими акциями и предложениями, действующими в отеле",
+              "Не может использоваться совместно с программой лояльности отеля",
+              "Не действительно при бронировании через посредников"
             ],
             "how_to_get": [
-              "Стать участником программы лояльности «Крылья».",
-              "Оформить бронирование номера по телефону или через сайт отеля с промокодом URALAIRLINES.",
-              "Предъявить карту/виртуальную карту из мобильного приложения на стойке ресепшн при заезде."
+              "Оформить бронирование номера по телефону или через сайт отеля с промокодом URALAIRLINES",
+              "Предъявить карту/виртуальную карту из мобильного приложения на стойке ресепшн при заезде"
             ],
             "promo_code": "URALAIRLINES",
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
               "Только для участников программы лояльности «Крылья» бутик-отель «Золотой Треугольник» предоставляет скидку 15% на проживание!",
-              "Оформить бронирование номера по телефону или через сайт отеля с промокодом URALAIRLINES.",
-              "Предъявить карту/виртуальную карту из мобильного приложения на стойке ресепшн при заезде.",
-              "Предложение не может быть использовано совместно с другими акциями и предложениями, действующими в отеле, с программой лояльности отеля, а также не действительно при бронировании через посредников.",
-              "Хотите получить скидку на проживание - станьте участником программы «Крылья»!"
+              "Как получить скидку:\nОформить бронирование номера по телефону или через сайт отеля с промокодом URALAIRLINES.\nПредъявить карту/виртуальную карту из мобильного приложения на стойке ресепшн при заезде.\nПредложение не может быть использовано совместно с другими акциями и предложениями, действующими в отеле, с программой лояльности отеля, а также не действительно при бронировании через посредников."
             ],
-            "practical_advice": []
+            "practical_advice": [
+              {
+                "text": "Чтобы получить скидку, бронируйте номер напрямую в отеле (по телефону или через сайт), так как при бронировании через посредников предложение не действует.",
+                "basis": "inference"
+              }
+            ]
           }
         ],
         "unknowns": [
-          "Срок действия предложения на странице не указан."
+          "Конечный срок действия предложения не указан в источнике (valid_until = null)."
         ],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-16",
-      "inferred_at": 1797423242.279127,
-      "inferred_provider": "experiential",
-      "returned_model": "deepseek-v4.1-flash",
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797572607.873896,
+      "inferred_provider": "openrouter",
+      "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
       "capture_status": "failed",
       "capture_error": "ReadError",
@@ -17217,13 +17295,13 @@
           }
         ]
       },
-      "status": "cached",
-      "last_checked": 1797486959.0646882,
+      "status": "completed",
+      "last_checked": 1797573054.2320838,
       "last_result": {
-        "provider": "vercel",
-        "requested_model": "nvidia/nemotron-3.5-super-vl",
-        "endpoint": "https://ai-gateway.vercel.sh/v1/chat/completions",
-        "request_body_sha256": "9f2da060c0f92cf4ade0f9e7024b80f677bcf7b69acd57a7838a50326369e928",
+        "provider": "openrouter",
+        "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "request_body_sha256": "c2b0a394601a7dc83de941ea025dec00c746c492f5b857347e56d6e16b19cbbd",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -17231,152 +17309,152 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "9f2da060c0f92cf4ade0f9e7024b80f677bcf7b69acd57a7838a50326369e928",
-            "seconds": 16.3229876219998,
+            "request_body_sha256": "c2b0a394601a7dc83de941ea025dec00c746c492f5b857347e56d6e16b19cbbd",
+            "seconds": 59.40641817899996,
             "http_status": 200,
-            "returned_model": "nvidia/nemotron-3.5-super-vl",
+            "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
-              "prompt_tokens": 8599,
-              "completion_tokens": 5748,
-              "total_tokens": 14347,
-              "cost": 0.00416385,
+              "prompt_tokens": 8610,
+              "completion_tokens": 6117,
+              "total_tokens": 14727,
+              "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
                 "cached_tokens": 0,
+                "cache_write_tokens": 0,
                 "audio_tokens": 0,
                 "video_tokens": 0
               },
               "cost_details": {
-                "upstream_inference_cost": null,
+                "upstream_inference_cost": 0,
                 "upstream_inference_prompt_cost": 0,
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 4706,
-                "image_tokens": 0
-              },
-              "cache_creation_input_tokens": 0,
-              "market_cost": 0.00416385,
-              "gateway_cost": 0.00416385
+                "reasoning_tokens": 4786,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
             }
           }
         ],
-        "credit_guard": {
-          "allowed": true,
-          "balance_before": "3.79575597",
-          "total_used_before": "3.33568285",
-          "request_upper_bound_usd": "0.2179072",
-          "reservation_usd": "0.25"
-        },
-        "returned_model": "nvidia/nemotron-3.5-super-vl",
+        "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
-          "prompt_tokens": 8599,
-          "completion_tokens": 5748,
-          "total_tokens": 14347,
-          "cost": 0.00416385,
+          "prompt_tokens": 8610,
+          "completion_tokens": 6117,
+          "total_tokens": 14727,
+          "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
             "cached_tokens": 0,
+            "cache_write_tokens": 0,
             "audio_tokens": 0,
             "video_tokens": 0
           },
           "cost_details": {
-            "upstream_inference_cost": null,
+            "upstream_inference_cost": 0,
             "upstream_inference_prompt_cost": 0,
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 4706,
-            "image_tokens": 0
-          },
-          "cache_creation_input_tokens": 0,
-          "market_cost": 0.00416385,
-          "gateway_cost": 0.00416385
+            "reasoning_tokens": 4786,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
         },
-        "seconds": 16.52967048699975,
+        "seconds": 59.41855574300007,
         "http_attempts": 1
       },
-      "fingerprint": "bf19e780051bf3cc3648359bc7618486ec1814d878e65c76908a78cb67f37a04",
+      "fingerprint": "e4b91e431ada9fd164d7d85332c67626b879ba06996551ae74e46fc330165165",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "discount",
-            "benefit_text": "Скидка 7% на номера категории Делюкс и Делюкс твин при прямом бронировании",
+            "benefit_text": "Скидка 7% на номера категории Делюкс, Делюкс твин в отеле «Высоцкий» для участников программы «Крылья» со статусом Silver или Gold.",
             "value": 7,
             "value_qualifier": "exact",
             "unit": "percent",
-            "basis": "бронирование номера категории Делюкс или Делюкс твин",
-            "audience": "участники программы «Крылья» с картами статуса Silver или Gold",
+            "basis": "бронь номера категории Делюкс, Делюкс твин",
+            "audience": "участники программы «Крылья» со статусом Silver или Gold",
             "restrictions": [
-              "скидка предоставляется только при прямом бронировании — по телефону, электронной почте, с сайта, на ресепшен отеля"
+              "скидки предоставляются только при прямом бронировании - по телефону, электронной почте, с сайта, на ресепшен отеля"
             ],
             "how_to_get": [
-              "предъявить карту программы «Крылья» со статусом Silver или Gold при бронировании номера категории Делюкс или Делюкс твин"
+              "предъявить карту программы «Крылья» со статусом Silver или Gold",
+              "забронировать номер напрямую (по телефону, электронной почте, с сайта, на ресепшен отеля)"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Делюкс, Делюкс твин - 7%"
+              "Делюкс, Делюкс твин - 7%",
+              "* Скидки предоставляются только при прямом бронировании - по телефону, электронной почте, с сайта, на ресепшен отеля.",
+              "Данным спецпредложением могут воспользоваться участники программы \"Крылья\" при предъявлении карт со статусом Silver или Gold."
             ],
             "practical_advice": [
               {
-                "text": "При бронировании уточните, относится ли выбранный номер к категории Делюкс или Делюкс твин, чтобы применить скидку 7%.",
+                "text": "Необходимо иметь при себе карту программы «Крылья» со статусом Silver или Gold для получения скидки.",
                 "basis": "inference"
               }
             ]
           },
           {
             "benefit_kind": "discount",
-            "benefit_text": "Скидка 10% на номера категории Джуниор Сьют и Сьют Представительский при прямом бронировании",
+            "benefit_text": "Скидка 10% на номера категории Джуниор Сьют, Сьют Представительский в отеле «Высоцкий» для участников программы «Крылья» со статусом Silver или Gold.",
             "value": 10,
             "value_qualifier": "exact",
             "unit": "percent",
-            "basis": "бронирование номера категории Джуниор Сьют или Сьют Представительский",
-            "audience": "участники программы «Крылья» с картами статуса Silver или Gold",
+            "basis": "бронь номера категории Джуниор Сьют, Сьют Представительский",
+            "audience": "участники программы «Крылья» со статусом Silver или Gold",
             "restrictions": [
-              "скидка предоставляется только при прямом бронировании — по телефону, электронной почте, с сайта, на ресепшен отеля"
+              "скидки предоставляются только при прямом бронировании - по телефону, электронной почте, с сайта, на ресепшен отеля"
             ],
             "how_to_get": [
-              "предъявить карту программы «Крылья» со статусом Silver или Gold при бронировании номера категории Джуниор Сьют или Сьют Представительский"
+              "предъявить карту программы «Крылья» со статусом Silver или Gold",
+              "забронировать номер напрямую (по телефону, электронной почте, с сайта, на ресепшен отеля)"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Джуниор Сьют, Сьют Представительский - 10%"
+              "Джуниор Сьют, Сьют Представительский - 10%",
+              "* Скидки предоставляются только при прямом бронировании - по телефону, электронной почте, с сайта, на ресепшен отеля.",
+              "Данным спецпредложением могут воспользоваться участники программы \"Крылья\" при предъявлении карт со статусом Silver или Gold."
             ],
             "practical_advice": [
               {
-                "text": "При бронировании уточните, относится ли выбранный номер к категории Джуниор Сьют или Сьют Представительский, чтобы применить скидку 10%.",
+                "text": "Необходимо иметь при себе карту программы «Крылья» со статусом Silver или Gold для получения скидки.",
                 "basis": "inference"
               }
             ]
           },
           {
             "benefit_kind": "discount",
-            "benefit_text": "Скидка 15% на номера категории Вип при прямом бронировании",
+            "benefit_text": "Скидка 15% на номер категории Вип в отеле «Высоцкий» для участников программы «Крылья» со статусом Silver или Gold.",
             "value": 15,
             "value_qualifier": "exact",
             "unit": "percent",
-            "basis": "бронирование номера категории Вип",
-            "audience": "участники программы «Крылья» с картами статуса Silver или Gold",
+            "basis": "бронь номера категории Вип",
+            "audience": "участники программы «Крылья» со статусом Silver или Gold",
             "restrictions": [
-              "скидка предоставляется только при прямом бронировании — по телефону, электронной почте, с сайта, на ресепшен отеля"
+              "скидки предоставляются только при прямом бронировании - по телефону, электронной почте, с сайта, на ресепшен отеля"
             ],
             "how_to_get": [
-              "предъявить карту программы «Крылья» со статусом Silver или Gold при бронировании номера категории Вип"
+              "предъявить карту программы «Крылья» со статусом Silver или Gold",
+              "забронировать номер напрямую (по телефону, электронной почте, с сайта, на ресепшен отеля)"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Вип - 15%"
+              "Вип - 15%",
+              "* Скидки предоставляются только при прямом бронировании - по телефону, электронной почте, с сайта, на ресепшен отеля.",
+              "Данным спецпредложением могут воспользоваться участники программы \"Крылья\" при предъявлении карт со статусом Silver или Gold."
             ],
             "practical_advice": [
               {
-                "text": "При бронировании уточните, относится ли выбранный номер к категории Вип, чтобы применить скидку 15%.",
+                "text": "Необходимо иметь при себе карту программы «Крылья» со статусом Silver или Gold для получения скидки.",
                 "basis": "inference"
               }
             ]
@@ -17385,10 +17463,10 @@
         "unknowns": [],
         "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-15",
-      "inferred_at": 1797365613.4608157,
-      "inferred_provider": "vercel",
-      "returned_model": "nvidia/nemotron-3.5-super-vl",
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797573054.2320905,
+      "inferred_provider": "openrouter",
+      "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
       "capture_status": "failed",
       "capture_error": "TimeoutError",
@@ -17731,7 +17809,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646741,
+      "last_checked": 1797571146.4245267,
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
@@ -29365,9 +29443,59 @@
           }
         ]
       },
-      "last_checked": 1792903064.0185373,
+      "last_checked": 1797571793.7931392,
       "capture_status": "failed",
-      "capture_error": "ValueError"
+      "capture_error": "ValueError",
+      "status": "failed_validation",
+      "last_result": {
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "20c01790a8e9c270e18488b4662a4316b2f0de55373658f640f9b0f4f4b1d484",
+        "status": "failed_validation",
+        "schema_valid": false,
+        "publication_allowed": false,
+        "semantic_review": "pending",
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_body_sha256": "20c01790a8e9c270e18488b4662a4316b2f0de55373658f640f9b0f4f4b1d484",
+            "seconds": 36.40879121499984,
+            "http_status": 200,
+            "returned_model": "deepseek-flash-latest",
+            "usage": {
+              "prompt_tokens": 28811,
+              "completion_tokens": 3386,
+              "total_tokens": 32197,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3004
+              },
+              "cost": 0.0,
+              "is_byok": false
+            }
+          }
+        ],
+        "returned_model": "deepseek-flash-latest",
+        "usage": {
+          "prompt_tokens": 28811,
+          "completion_tokens": 3386,
+          "total_tokens": 32197,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3004
+          },
+          "cost": 0.0,
+          "is_byok": false
+        },
+        "error": "returned_model_mismatch",
+        "seconds": 36.41248963399994,
+        "http_attempts": 1
+      }
     },
     "a3c5c9149f1782d1631c93b990aaf708": {
       "target": {
@@ -43535,12 +43663,12 @@
         ]
       },
       "status": "failed_validation",
-      "last_checked": 1792991396.5243952,
+      "last_checked": 1797571853.0155482,
       "last_result": {
-        "provider": "orcarouter",
-        "requested_model": "deepseek/deepseek-v4.1-flash-free",
-        "endpoint": "https://api.orcarouter.ai/v1/chat/completions",
-        "request_body_sha256": "ce39997b87d325da96552f825a2c84154a43261b50dd259124ca1dc1ccbc9809",
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "5bc37093f11cecf70f06a8c7b6e988b990a1b558d4703b83c1376cc71a54272d",
         "status": "failed_validation",
         "schema_valid": false,
         "publication_allowed": false,
@@ -43548,25 +43676,41 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "ce39997b87d325da96552f825a2c84154a43261b50dd259124ca1dc1ccbc9809",
-            "seconds": 24.933560444999785,
+            "request_body_sha256": "5bc37093f11cecf70f06a8c7b6e988b990a1b558d4703b83c1376cc71a54272d",
+            "seconds": 50.965118028000006,
             "http_status": 200,
-            "returned_model": "deepseek-v4-1-flash-economy-261017",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "completion_tokens": 8192,
-              "prompt_tokens": 7024,
-              "total_tokens": 15216,
+              "prompt_tokens": 9749,
+              "completion_tokens": 5920,
+              "total_tokens": 15669,
               "prompt_tokens_details": {
-                "cached_tokens": 256
+                "cached_tokens": 1664
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 8192
-              }
+                "reasoning_tokens": 5529
+              },
+              "cost": 0.0,
+              "is_byok": false
             }
           }
         ],
+        "returned_model": "deepseek-flash-latest",
+        "usage": {
+          "prompt_tokens": 9749,
+          "completion_tokens": 5920,
+          "total_tokens": 15669,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 5529
+          },
+          "cost": 0.0,
+          "is_byok": false
+        },
         "error": "returned_model_mismatch",
-        "seconds": 24.935413621999942,
+        "seconds": 50.96723325200014,
         "http_attempts": 1
       }
     },
@@ -48376,50 +48520,55 @@
           }
         ]
       },
-      "status": "completed",
-      "last_checked": 1794724269.4149227,
+      "status": "failed_validation",
+      "last_checked": 1797572156.7218945,
       "last_result": {
-        "provider": "orcarouter",
-        "requested_model": "deepseek/deepseek-v4.1-flash-free",
-        "endpoint": "https://api.orcarouter.ai/v1/chat/completions",
-        "request_body_sha256": "41c15ab025c9af24aa0347427ba75422918b4749f35acb6c6f274ea941bd23f9",
-        "status": "completed",
-        "schema_valid": true,
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "52229735eceb8fdcd44a197b0de2b0fde4f96c20c2bab020c9a87c29295f056d",
+        "status": "failed_validation",
+        "schema_valid": false,
         "publication_allowed": false,
         "semantic_review": "pending",
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "41c15ab025c9af24aa0347427ba75422918b4749f35acb6c6f274ea941bd23f9",
-            "seconds": 35.85057474799987,
+            "request_body_sha256": "52229735eceb8fdcd44a197b0de2b0fde4f96c20c2bab020c9a87c29295f056d",
+            "seconds": 36.39475746499966,
             "http_status": 200,
-            "returned_model": "deepseek/deepseek-v4.1-flash-free",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "prompt_tokens": 5318,
-              "completion_tokens": 4848,
-              "total_tokens": 10166,
+              "prompt_tokens": 5317,
+              "completion_tokens": 4753,
+              "total_tokens": 10070,
               "prompt_tokens_details": {
-                "cached_tokens": 0
+                "cached_tokens": 1664
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 4045
-              }
+                "reasoning_tokens": 3840
+              },
+              "cost": 0.0,
+              "is_byok": false
             }
           }
         ],
-        "returned_model": "deepseek/deepseek-v4.1-flash-free",
+        "returned_model": "deepseek-flash-latest",
         "usage": {
-          "prompt_tokens": 5318,
-          "completion_tokens": 4848,
-          "total_tokens": 10166,
+          "prompt_tokens": 5317,
+          "completion_tokens": 4753,
+          "total_tokens": 10070,
           "prompt_tokens_details": {
-            "cached_tokens": 0
+            "cached_tokens": 1664
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 4045
-          }
+            "reasoning_tokens": 3840
+          },
+          "cost": 0.0,
+          "is_byok": false
         },
-        "seconds": 35.8602836550001,
+        "error": "returned_model_mismatch",
+        "seconds": 36.395530705000056,
         "http_attempts": 1
       },
       "fingerprint": "624caeca2df4e9784318bfe865c22e45e74862eed648df311443ce8e8ad26c5a",
@@ -53269,7 +53418,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1796141082.3742664,
+      "last_checked": 1797571146.4245336,
       "last_result": {
         "provider": "orcarouter",
         "requested_model": "deepseek/deepseek-v4.1-flash-free",
@@ -58505,12 +58654,12 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797169612.7038255,
+      "last_checked": 1797572344.1216478,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "caaf514d272420f88c9ac71a2420a791ff07274432743ecabb276b755b1c940f",
+        "request_body_sha256": "57cff189053f27274f27c6a14c2d631f074c3d8e18d810ed69bd90a565af671b",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -58518,14 +58667,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "caaf514d272420f88c9ac71a2420a791ff07274432743ecabb276b755b1c940f",
-            "seconds": 44.71430351699928,
+            "request_body_sha256": "57cff189053f27274f27c6a14c2d631f074c3d8e18d810ed69bd90a565af671b",
+            "seconds": 38.278812503000154,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
               "prompt_tokens": 10849,
-              "completion_tokens": 4041,
-              "total_tokens": 14890,
+              "completion_tokens": 3352,
+              "total_tokens": 14201,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -58540,7 +58689,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 3596,
+                "reasoning_tokens": 3017,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -58550,8 +58699,8 @@
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
           "prompt_tokens": 10849,
-          "completion_tokens": 4041,
-          "total_tokens": 14890,
+          "completion_tokens": 3352,
+          "total_tokens": 14201,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -58566,15 +58715,15 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 3596,
+            "reasoning_tokens": 3017,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 44.72224125899993,
+        "seconds": 38.28952799599983,
         "http_attempts": 1
       },
-      "fingerprint": "03fcc8d0c58543ddc36c0bccf7a82556292f5e38590006e482fc683beee11045",
+      "fingerprint": "e3cb27f858a6d7180fd537c86d490e02e37f4c8e6678f2d34c6e0025ef0c2061",
       "extracted": {
         "has_offer": true,
         "offers": [
@@ -58584,13 +58733,13 @@
             "value": 10,
             "value_qualifier": "exact",
             "unit": "percent",
-            "basis": "покупки в кафе и магазине «Подписные в музее»",
-            "audience": "Держатели карт уровней «Друг музея» и «Друзья музея»",
+            "basis": "кафе и магазин «Подписные в музее»",
+            "audience": "Держатели карт «Друг музея» и «Друзья музея»",
             "restrictions": [
-              "Действует для уровней участия «Друг музея» и «Друзья музея»"
+              "Только для держателей карт «Друг музея» и «Друзья музея»"
             ],
             "how_to_get": [
-              "Быть держателем карты уровня «Друг музея» или «Друзья музея»"
+              "Являться держателем карты «Друг музея» или «Друзья музея»"
             ],
             "promo_code": null,
             "valid_until": null,
@@ -58598,24 +58747,19 @@
             "evidence": [
               "Скидка 10% в кафе и магазине «Подписные в музее»"
             ],
-            "practical_advice": []
-          }
-        ],
-        "unknowns": [
-          "Не указаны ограничения на сумму чека или исключения товаров для скидки в «Подписные в музее»",
-          "Не указаны часы работы кафе и магазина, в которые действует скидка"
-        ],
-        "program_restrictions": [
-          {
-            "text": "Выгоды программы доступны держателям карт Клуба Друзей музея.",
-            "evidence": [
-              "Держатели карт могут бесплатно посещать постоянную экспозицию и временные выставки, дважды в месяц приходить в музей утром до открытия, а также получать приглашения на специальные мероприятия и бонусы у партнеров."
+            "practical_advice": [
+              {
+                "text": "Предъявите карту Клуба Друзей музея при оплате в кафе и магазине «Подписные в музее».",
+                "basis": "inference"
+              }
             ]
           }
-        ]
+        ],
+        "unknowns": [],
+        "program_restrictions": []
       },
-      "inferred_as_of": "2026-12-13",
-      "inferred_at": 1797169612.7038307,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797572344.121653,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "publication_allowed": false,
@@ -59053,7 +59197,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797422410.3168342,
+      "last_checked": 1797571146.4245286,
       "last_result": {
         "provider": "vercel",
         "requested_model": "nvidia/nemotron-3.5-super-vl",
@@ -65230,7 +65374,7 @@
           }
         ]
       },
-      "last_checked": 1797168180.0689557,
+      "last_checked": 1797571146.42451,
       "capture_status": "failed",
       "capture_error": "ReadError",
       "status": "cached",
@@ -74865,12 +75009,12 @@
         ]
       },
       "status": "failed_validation",
-      "last_checked": 1793077781.0069447,
+      "last_checked": 1797571946.033292,
       "last_result": {
-        "provider": "orcarouter",
-        "requested_model": "deepseek/deepseek-v4.1-flash-free",
-        "endpoint": "https://api.orcarouter.ai/v1/chat/completions",
-        "request_body_sha256": "34bf8284c5ade86799df96fce94045e63b5919cce10723ecfe0318e0ee1e053f",
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "cb7d3050ac7d829853fc0318672b7e64520b25329dbec288b6157e84f748d465",
         "status": "failed_validation",
         "schema_valid": false,
         "publication_allowed": false,
@@ -74878,25 +75022,41 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "34bf8284c5ade86799df96fce94045e63b5919cce10723ecfe0318e0ee1e053f",
-            "seconds": 3.9841206689998216,
+            "request_body_sha256": "cb7d3050ac7d829853fc0318672b7e64520b25329dbec288b6157e84f748d465",
+            "seconds": 84.77437804800002,
             "http_status": 200,
-            "returned_model": "deepseek-v4-1-flash-economy-261017",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "completion_tokens": 338,
-              "prompt_tokens": 2654,
-              "total_tokens": 2992,
+              "prompt_tokens": 6105,
+              "completion_tokens": 9448,
+              "total_tokens": 15553,
               "prompt_tokens_details": {
-                "cached_tokens": 256
+                "cached_tokens": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 294
-              }
+                "reasoning_tokens": 8710
+              },
+              "cost": 0.0,
+              "is_byok": false
             }
           }
         ],
+        "returned_model": "deepseek-flash-latest",
+        "usage": {
+          "prompt_tokens": 6105,
+          "completion_tokens": 9448,
+          "total_tokens": 15553,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8710
+          },
+          "cost": 0.0,
+          "is_byok": false
+        },
         "error": "returned_model_mismatch",
-        "seconds": 3.984764149000057,
+        "seconds": 84.77520298500008,
         "http_attempts": 1
       }
     },
@@ -85181,38 +85341,55 @@
           }
         ]
       },
-      "status": "needs_source",
-      "last_checked": 1793512446.471045,
+      "status": "failed_validation",
+      "last_checked": 1797571989.4823325,
       "last_result": {
-        "provider": "tokenharbor",
+        "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
-        "endpoint": "https://tokenharbor.ai/v1/chat/completions",
-        "request_body_sha256": "dfd9cc73a1fb5deed11b4bf6a5121b89f91ae532e7dcbb119ca41c32591d45b4",
-        "status": "completed",
-        "schema_valid": true,
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "86fa3b347592f3dff54ed2b5e60074339ca8b4a1b19231761b6f0e03a4e641b9",
+        "status": "failed_validation",
+        "schema_valid": false,
         "publication_allowed": false,
         "semantic_review": "pending",
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "dfd9cc73a1fb5deed11b4bf6a5121b89f91ae532e7dcbb119ca41c32591d45b4",
-            "seconds": 4.781917655999678,
+            "request_body_sha256": "86fa3b347592f3dff54ed2b5e60074339ca8b4a1b19231761b6f0e03a4e641b9",
+            "seconds": 35.201753223000196,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "prompt_tokens": 2631,
-              "completion_tokens": 358,
-              "total_tokens": 2989
+              "prompt_tokens": 6279,
+              "completion_tokens": 4452,
+              "total_tokens": 10731,
+              "prompt_tokens_details": {
+                "cached_tokens": 1664
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3544
+              },
+              "cost": 0.0,
+              "is_byok": false
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "deepseek-flash-latest",
         "usage": {
-          "prompt_tokens": 2631,
-          "completion_tokens": 358,
-          "total_tokens": 2989
+          "prompt_tokens": 6279,
+          "completion_tokens": 4452,
+          "total_tokens": 10731,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3544
+          },
+          "cost": 0.0,
+          "is_byok": false
         },
-        "seconds": 4.792243427000358,
+        "error": "returned_model_mismatch",
+        "seconds": 35.20249933800005,
         "http_attempts": 1
       },
       "fingerprint": "82bd059375fc8795aa158a48afb2310d7c0d2372d6c840324180055eb862f2e0",
@@ -89208,8 +89385,8 @@
           }
         ]
       },
-      "status": "failed_validation",
-      "last_checked": 1796913862.737769,
+      "status": "cached",
+      "last_checked": 1797571146.424531,
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
@@ -92040,7 +92217,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797422410.3168252,
+      "last_checked": 1797571146.4245253,
       "last_result": {
         "provider": "kilo",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -92612,7 +92789,7 @@
           }
         ]
       },
-      "last_checked": 1796140022.3424003,
+      "last_checked": 1797570229.3729951,
       "capture_status": "failed",
       "capture_error": "RuntimeError"
     },
@@ -94717,7 +94894,7 @@
           }
         ]
       },
-      "last_checked": 1797486305.4896858,
+      "last_checked": 1797570723.9244928,
       "capture_status": "failed",
       "capture_error": "ReadError"
     },
@@ -94939,10 +95116,10 @@
           }
         ]
       },
-      "last_checked": 1797423333.780823,
+      "last_checked": 1797571146.4245393,
       "capture_status": "failed",
       "capture_error": "Error",
-      "status": "failed_validation",
+      "status": "cached",
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
@@ -97038,40 +97215,57 @@
           }
         ]
       },
-      "last_checked": 1794118631.2221243,
+      "last_checked": 1797572112.0716898,
       "capture_status": "failed",
       "capture_error": "ValueError",
-      "status": "completed",
+      "status": "failed_validation",
       "last_result": {
-        "provider": "tokenharbor",
+        "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
-        "endpoint": "https://tokenharbor.ai/v1/chat/completions",
-        "request_body_sha256": "97b8615b26d64c54e6c41fcc7df8aba0bbabfa9ce961d8a2881a1e252a958c18",
-        "status": "completed",
-        "schema_valid": true,
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "5e834c5ca9fb5379500045914e9dcc122094f42db5391b0efc611e22bcb7f3b0",
+        "status": "failed_validation",
+        "schema_valid": false,
         "publication_allowed": false,
         "semantic_review": "pending",
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "97b8615b26d64c54e6c41fcc7df8aba0bbabfa9ce961d8a2881a1e252a958c18",
-            "seconds": 31.26488832600012,
+            "request_body_sha256": "5e834c5ca9fb5379500045914e9dcc122094f42db5391b0efc611e22bcb7f3b0",
+            "seconds": 33.13803180399964,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "prompt_tokens": 8209,
-              "completion_tokens": 4176,
-              "total_tokens": 12385
+              "prompt_tokens": 8166,
+              "completion_tokens": 4073,
+              "total_tokens": 12239,
+              "prompt_tokens_details": {
+                "cached_tokens": 1664
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3692
+              },
+              "cost": 0.0,
+              "is_byok": false
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "deepseek-flash-latest",
         "usage": {
-          "prompt_tokens": 8209,
-          "completion_tokens": 4176,
-          "total_tokens": 12385
+          "prompt_tokens": 8166,
+          "completion_tokens": 4073,
+          "total_tokens": 12239,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3692
+          },
+          "cost": 0.0,
+          "is_byok": false
         },
-        "seconds": 31.272938893000173,
+        "error": "returned_model_mismatch",
+        "seconds": 33.13876805700011,
         "http_attempts": 1
       },
       "fingerprint": "cc24819ffe43929acbcfed1b976993e8d1c8700655f41d9e0af550b4f6ec40b0",
@@ -107590,7 +107784,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1796727850.3725252,
+      "last_checked": 1797571146.424519,
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
@@ -114606,7 +114800,7 @@
         ]
       },
       "status": "failed_validation",
-      "last_checked": 1795159678.5837426,
+      "last_checked": 1797570219.934579,
       "last_result": {
         "provider": "orcarouter",
         "requested_model": "deepseek/deepseek-v4.1-flash-free",
@@ -114726,7 +114920,9 @@
       "inferred_at": 1793253776.6624322,
       "inferred_provider": "orcarouter",
       "returned_model": "deepseek-v4-1-flash-economy-261017",
-      "publication_allowed": false
+      "publication_allowed": false,
+      "capture_status": "failed",
+      "capture_error": "ValueError"
     },
     "1714fd0579c3516a6d0ae5353351c2fb": {
       "target": {
@@ -120607,54 +120803,55 @@
           }
         ]
       },
-      "status": "completed",
-      "last_checked": 1793514875.6151578,
+      "status": "failed_validation",
+      "last_checked": 1797572070.6856184,
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
         "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
-        "request_body_sha256": "ac5843007367da4ebcf3632a7354046be82dfbc42cf816094e83a739db467c42",
-        "status": "completed",
-        "schema_valid": true,
+        "request_body_sha256": "eb5c67da9d3be27a083e87a552d27db2a3b6db0cb9b9b25bdf5f002745b36342",
+        "status": "failed_validation",
+        "schema_valid": false,
         "publication_allowed": false,
         "semantic_review": "pending",
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "ac5843007367da4ebcf3632a7354046be82dfbc42cf816094e83a739db467c42",
-            "seconds": 26.141465174999666,
+            "request_body_sha256": "eb5c67da9d3be27a083e87a552d27db2a3b6db0cb9b9b25bdf5f002745b36342",
+            "seconds": 72.95619255099973,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "prompt_tokens": 5091,
-              "completion_tokens": 5094,
-              "total_tokens": 10185,
+              "prompt_tokens": 7055,
+              "completion_tokens": 8208,
+              "total_tokens": 15263,
               "prompt_tokens_details": {
-                "cached_tokens": 256
+                "cached_tokens": 1664
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 4439
+                "reasoning_tokens": 5596
               },
               "cost": 0.0,
               "is_byok": false
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "deepseek-flash-latest",
         "usage": {
-          "prompt_tokens": 5091,
-          "completion_tokens": 5094,
-          "total_tokens": 10185,
+          "prompt_tokens": 7055,
+          "completion_tokens": 8208,
+          "total_tokens": 15263,
           "prompt_tokens_details": {
-            "cached_tokens": 256
+            "cached_tokens": 1664
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 4439
+            "reasoning_tokens": 5596
           },
           "cost": 0.0,
           "is_byok": false
         },
-        "seconds": 26.152440956999726,
+        "error": "returned_model_mismatch",
+        "seconds": 72.95702508500017,
         "http_attempts": 1
       },
       "fingerprint": "04cb104b8d9517863b7c3a6c4a688144dc1dc410647076e0c7f1f1909cf5ee40",
@@ -172717,6 +172914,57 @@
             "content_sha256": "c6a679b3edfeb1123aca0b4540a29e69a6024a174bccba3e6b3476c1933ee219"
           }
         ]
+      },
+      "status": "failed_validation",
+      "last_checked": 1797571465.9840128,
+      "last_result": {
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "8f3415a70990664d97a1c4207bb56a32cf89023a51cb5bda7e923f8492ba5e37",
+        "status": "failed_validation",
+        "schema_valid": false,
+        "publication_allowed": false,
+        "semantic_review": "pending",
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_body_sha256": "8f3415a70990664d97a1c4207bb56a32cf89023a51cb5bda7e923f8492ba5e37",
+            "seconds": 101.40412441000012,
+            "http_status": 200,
+            "returned_model": "deepseek-flash-latest",
+            "usage": {
+              "prompt_tokens": 6520,
+              "completion_tokens": 8864,
+              "total_tokens": 15384,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 8222
+              },
+              "cost": 0.0,
+              "is_byok": false
+            }
+          }
+        ],
+        "returned_model": "deepseek-flash-latest",
+        "usage": {
+          "prompt_tokens": 6520,
+          "completion_tokens": 8864,
+          "total_tokens": 15384,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8222
+          },
+          "cost": 0.0,
+          "is_byok": false
+        },
+        "error": "returned_model_mismatch",
+        "seconds": 101.40515233099995,
+        "http_attempts": 1
       }
     },
     "de2188a4a8086684040aed9200cd0048": {
@@ -177449,9 +177697,9 @@
           }
         ]
       },
-      "last_checked": 1796140042.757855,
+      "last_checked": 1797570237.8273551,
       "capture_status": "failed",
-      "capture_error": "ReadError"
+      "capture_error": "ValueError"
     },
     "6b572f2dac6cbba943418e29c354803a": {
       "target": {
@@ -178758,7 +179006,7 @@
         ]
       },
       "status": "failed_validation",
-      "last_checked": 1797486317.0014746,
+      "last_checked": 1797570731.1210284,
       "last_result": {
         "provider": "vercel",
         "requested_model": "nvidia/nemotron-3.5-super-vl",
@@ -179297,7 +179545,7 @@
         ]
       },
       "status": "cached",
-      "last_checked": 1797486959.0646946,
+      "last_checked": 1797571146.4245205,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
@@ -181852,9 +182100,9 @@
           }
         ]
       },
-      "last_checked": 1796458859.6817274,
+      "last_checked": 1797570246.9105313,
       "capture_status": "failed",
-      "capture_error": "ValueError",
+      "capture_error": "ReadError",
       "status": "completed",
       "last_result": {
         "provider": "vercel",
@@ -193237,36 +193485,36 @@
           }
         ]
       },
-      "last_checked": 1795330647.1952372,
+      "last_checked": 1797572186.7760963,
       "capture_status": "failed",
       "capture_error": "ReadError",
-      "status": "completed",
+      "status": "failed_validation",
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
         "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
-        "request_body_sha256": "61e50a222a71ce79ea623169e23928f9b06c809a82005612afbba118e1ccb3c0",
-        "status": "completed",
-        "schema_valid": true,
+        "request_body_sha256": "86f04a5e8186919aede85a1a5e8763e03a104c2609e04225c887832490ab9986",
+        "status": "failed_validation",
+        "schema_valid": false,
         "publication_allowed": false,
         "semantic_review": "pending",
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "61e50a222a71ce79ea623169e23928f9b06c809a82005612afbba118e1ccb3c0",
-            "seconds": 35.562637190999794,
+            "request_body_sha256": "86f04a5e8186919aede85a1a5e8763e03a104c2609e04225c887832490ab9986",
+            "seconds": 21.799689306000346,
             "http_status": 200,
-            "returned_model": "deepseek-v4.1-flash",
+            "returned_model": "deepseek-flash-latest",
             "usage": {
-              "prompt_tokens": 7322,
-              "completion_tokens": 6657,
-              "total_tokens": 13979,
+              "prompt_tokens": 7339,
+              "completion_tokens": 4330,
+              "total_tokens": 11669,
               "prompt_tokens_details": {
                 "cached_tokens": 0,
                 "cache_write_tokens": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 5771,
+                "reasoning_tokens": 3021,
                 "image_tokens": 0
               },
               "cost": 0.0,
@@ -193274,23 +193522,24 @@
             }
           }
         ],
-        "returned_model": "deepseek-v4.1-flash",
+        "returned_model": "deepseek-flash-latest",
         "usage": {
-          "prompt_tokens": 7322,
-          "completion_tokens": 6657,
-          "total_tokens": 13979,
+          "prompt_tokens": 7339,
+          "completion_tokens": 4330,
+          "total_tokens": 11669,
           "prompt_tokens_details": {
             "cached_tokens": 0,
             "cache_write_tokens": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 5771,
+            "reasoning_tokens": 3021,
             "image_tokens": 0
           },
           "cost": 0.0,
           "is_byok": false
         },
-        "seconds": 35.575617930000135,
+        "error": "returned_model_mismatch",
+        "seconds": 21.80053722899993,
         "http_attempts": 1
       },
       "fingerprint": "b5439f523848020991ff15aee90d976abea3b455d2776d87a41735a2fc12e1ac",
@@ -238376,7 +238625,10 @@
             "content_sha256": "630f547962622db474763ec1bba7620c1110f3e28e543a57a8e71ffb3c456c1b"
           }
         ]
-      }
+      },
+      "last_checked": 1797570036.294262,
+      "capture_status": "failed",
+      "capture_error": "TimeoutError"
     },
     "68f681bdfba62a522a1bfabcb7cea61a": {
       "target": {
@@ -274373,6 +274625,29 @@
             "content_sha256": "5c7168a25768e631d523fb25f62a7fd478f64d98205871ba71016070724ca888"
           }
         ]
+      },
+      "status": "transport_error",
+      "last_checked": 1797571624.3329034,
+      "last_result": {
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "1db9947fc4548246fcfaa47a5515949df5f5e709720cea03361ef1309423fbbb",
+        "status": "transport_error",
+        "schema_valid": false,
+        "publication_allowed": false,
+        "semantic_review": "pending",
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_body_sha256": "1db9947fc4548246fcfaa47a5515949df5f5e709720cea03361ef1309423fbbb",
+            "seconds": 150.09155070199995,
+            "error_type": "ReadTimeout"
+          }
+        ],
+        "error": "unknown_execution_outcome_not_retried",
+        "seconds": 150.0922847910001,
+        "http_attempts": 1
       }
     },
     "cae672845a62e7b069554f1aae632dd6": {
@@ -298537,9 +298812,9 @@
           }
         ]
       },
-      "last_checked": 1797167303.265227,
+      "last_checked": 1797570333.7272263,
       "capture_status": "failed",
-      "capture_error": "Error"
+      "capture_error": "TimeoutError"
     },
     "5e0806cb4a6c2d46b78cc988858b9c35": {
       "target": {
@@ -306245,7 +306520,7 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797423386.0333169,
+      "last_checked": 1797570515.4351532,
       "last_result": {
         "provider": "experiential",
         "requested_model": "deepseek-v4.1-flash:free",
@@ -306423,7 +306698,7 @@
           }
         ]
       },
-      "last_checked": 1797421542.6322837,
+      "last_checked": 1797570377.2941694,
       "capture_status": "failed",
       "capture_error": "ReadError"
     },
@@ -310803,6 +311078,57 @@
             "content_sha256": "b8132254fc8f06db61e5f14de992693fa2af328f13ee1ab6c08df1f318cec816"
           }
         ]
+      },
+      "status": "failed_validation",
+      "last_checked": 1797571660.6048326,
+      "last_result": {
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "a21540d15fb662f859f28c103b816f0e678e4bb3fae79726b3319148927d4d6d",
+        "status": "failed_validation",
+        "schema_valid": false,
+        "publication_allowed": false,
+        "semantic_review": "pending",
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_body_sha256": "a21540d15fb662f859f28c103b816f0e678e4bb3fae79726b3319148927d4d6d",
+            "seconds": 28.02852872299991,
+            "http_status": 200,
+            "returned_model": "deepseek-flash-latest",
+            "usage": {
+              "prompt_tokens": 7119,
+              "completion_tokens": 3650,
+              "total_tokens": 10769,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2837
+              },
+              "cost": 0.0,
+              "is_byok": false
+            }
+          }
+        ],
+        "returned_model": "deepseek-flash-latest",
+        "usage": {
+          "prompt_tokens": 7119,
+          "completion_tokens": 3650,
+          "total_tokens": 10769,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2837
+          },
+          "cost": 0.0,
+          "is_byok": false
+        },
+        "error": "returned_model_mismatch",
+        "seconds": 28.031349514000112,
+        "http_attempts": 1
       }
     },
     "6a67c8df928d62637b2cf31e0866b297": {
@@ -317300,6 +317626,57 @@
             "content_sha256": "3594a03c9c5b80d5e9eaf60224218f75a431e3672c50ec9dd37019f2c833811c"
           }
         ]
+      },
+      "status": "failed_validation",
+      "last_checked": 1797571749.12771,
+      "last_result": {
+        "provider": "experiential",
+        "requested_model": "deepseek-v4.1-flash:free",
+        "endpoint": "https://api.experientiallabs.ai/v1/chat/completions",
+        "request_body_sha256": "3a6a177fa7843ed53672507c98e76a0dc3378db3b32b837659e6d787650ee163",
+        "status": "failed_validation",
+        "schema_valid": false,
+        "publication_allowed": false,
+        "semantic_review": "pending",
+        "attempts": [
+          {
+            "attempt": 1,
+            "request_body_sha256": "3a6a177fa7843ed53672507c98e76a0dc3378db3b32b837659e6d787650ee163",
+            "seconds": 80.26145743100005,
+            "http_status": 200,
+            "returned_model": "deepseek-flash-latest",
+            "usage": {
+              "prompt_tokens": 4634,
+              "completion_tokens": 8444,
+              "total_tokens": 13078,
+              "prompt_tokens_details": {
+                "cached_tokens": 1664
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 7121
+              },
+              "cost": 0.0,
+              "is_byok": false
+            }
+          }
+        ],
+        "returned_model": "deepseek-flash-latest",
+        "usage": {
+          "prompt_tokens": 4634,
+          "completion_tokens": 8444,
+          "total_tokens": 13078,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 7121
+          },
+          "cost": 0.0,
+          "is_byok": false
+        },
+        "error": "returned_model_mismatch",
+        "seconds": 80.26230006900005,
+        "http_attempts": 1
       }
     },
     "e4dfde31e54c7598ee0f0174a707ddf0": {
@@ -1223996,7 +1224373,10 @@
             "content_sha256": "994df5dec23d9fe37f972fdd0f0ec39db8f8e59181667626ce4c8df724200d50"
           }
         ]
-      }
+      },
+      "last_checked": 1797570097.7288852,
+      "capture_status": "failed",
+      "capture_error": "ReadError"
     },
     "92456ad1bdcd61bf707c2c7064abc76f": {
       "target": {
@@ -1268031,7 +1268411,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "e8d0c42ce4be9527ddc24d249c3e91df8344e1c7aef99308ac86f9c2636505ed"
           }
         ]
@@ -1268097,7 +1268477,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "91f52fa052c6eb0483c36ab6de22028d9e4ea6e3aab53cbd284b61853fee1e0e"
           }
         ]
@@ -1268158,7 +1268538,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "4afc68b25509a3ec27464ed7994590e42ef63c28b8d6002453e00209146c4fd5"
           }
         ]
@@ -1268247,7 +1268627,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "8e2021fda76bed2df934ceff05b7b64c183f94f8cf588c7ce79481027b6664b6"
           }
         ]
@@ -1268405,7 +1268785,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "72c65ecb353fa1ca14590cf663bc8d15acfd3a84f8f04c1382bc507ba102d231"
           }
         ]
@@ -1268471,7 +1268851,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a24c01f04f87eebfb5691b520893590c29781c4dc9e90affcca7d9ed33a8abac"
           }
         ]
@@ -1268532,7 +1268912,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "17770857666a4b3f0923d67407db5a14e2b27dbd92467b2ea00fa5a6d187496f"
           }
         ]
@@ -1268610,7 +1268990,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "979e112574eb077ffd7550441103abb9a0d6f6ba17e7e7f4dd8d6ba5260741a3"
           }
         ]
@@ -1268676,7 +1269056,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "259f8f22fa9c6805c0d2672ab5f13cf1c64a1facfc78f67b7a535d8724bf2132"
           }
         ]
@@ -1268761,7 +1269141,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "c32df6ebdf49a001caf5c57a1dd40956424c4038a163ed9fe59f6089dc2b7b8c"
           }
         ]
@@ -1268924,7 +1269304,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "4f46348b5b1d3f72efb62514e42a2b77244ad9591313dfe63e5cf64f48930b0e"
           }
         ]
@@ -1269034,7 +1269414,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "feddc107588cdb4f5705ca8d4d48bd8ce72c3757087a87d12f47edf0b0298dc7"
           }
         ]
@@ -1269128,7 +1269508,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "74859900c105995b0d918c935c2ad787dfc89f9d8b0a08f9c6e98744e8b8b5c5"
           }
         ]
@@ -1269460,7 +1269840,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "39c284f0293e59df9ff7b96cf76efc691cda7dd23a64fbee8fff28caf9d33139"
           }
         ]
@@ -1269619,7 +1269999,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "adbb4c57b174be74975f72ee2b77ae0416e304d9d47690fadc4a9eb8076b4117"
           }
         ]
@@ -1269713,7 +1270093,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "af42f91d89f3a42ffc65454b3238c984a171c4e4df21ce9c104878857d631135"
           }
         ]
@@ -1269872,7 +1270252,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "1b324ce4603ac593c1cafc0a1c76d32f18d1e0f1605eea97ae5a6617d5704c1f"
           }
         ]
@@ -1269957,7 +1270337,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "435dc8444172849b3f205a1a439e2893e236a4aeece02eaa5f5bc9b51f138625"
           }
         ]
@@ -1270115,11 +1270495,14 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "9336f87a7cf9f223ae3d59b2b646bad21d3af08e99c376fe7f6b2a628a8b8233"
           }
         ]
-      }
+      },
+      "last_checked": 1797570100.889565,
+      "capture_status": "failed",
+      "capture_error": "ReadError"
     },
     "4d8638ed84c3e6722fe33fa6091ccd83": {
       "target": {
@@ -1270296,7 +1270679,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "c35fc07d0797319addce6af293df560f63197fe7179c801936a53d67f0a6f9a8"
           }
         ]
@@ -1270367,7 +1270750,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a8dd7ec8122eab597baaca7dc26f5023df81363201a71369cd95ca9a4e61aed5"
           }
         ]
@@ -1270529,7 +1270912,7 @@
             "warnings": [
               "promo_code_mentioned_not_extracted"
             ],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "5f736e08a9dc1423cd474147902eb48c4c4274c3fdd00fbcf677ccc2d8c39a93"
           }
         ]
@@ -1270706,7 +1271089,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a43f2cacc027cae96046ceae08fc08db6a805dd160b08efb433b4059dd9cf5d2"
           }
         ]
@@ -1270861,7 +1271244,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "3fe6e532f7869f1ef13b057cfa832cfe8a01db25899b476d9ec93ca5a9d74c10"
           }
         ]
@@ -1271016,7 +1271399,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a7ece6d10858d0048be8aefc816daa0ff31084e1d57f5a034ec87332ea23cb90"
           }
         ]
@@ -1271171,7 +1271554,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "fcc600592825afb0d1e3eb5589640620eb5c46c801928c95dfe2746bb7778f34"
           }
         ]
@@ -1271331,7 +1271714,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "3008aee2451861e63c621a2e3fd1d0c3f403a96d06621ff0cc19240e30d05be5"
           }
         ]
@@ -1271486,7 +1271869,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "f28223e6695e1e499174a6e3f133c5123c107bdfd88a76908e4f7eea92bc8e05"
           }
         ]
@@ -1271646,7 +1272029,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "1a2167f1df89ddb04f2579c9cb3a84301bbdc7bae06cc700b1337835cf848899"
           }
         ]
@@ -1271806,7 +1272189,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "3b2a8126230b505d1df20f553b0bd77eba4f7e215f7818e64573c9e6c2ca74f1"
           }
         ]
@@ -1271911,7 +1272294,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "9a73babd096c8699e69bd9bb5d51f89015dfaee9d5a4a53c488ecd40ebe21f71"
           }
         ]
@@ -1272067,7 +1272450,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "2e5eddade570b61dd093c2fd63a21283e6b5c74456dbc6b280e386218af97a90"
           }
         ]
@@ -1272137,7 +1272520,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "6e3589d3dec77fba05d4caca74f33fba944d6fb891bca3fe7a088d240752939a"
           }
         ]
@@ -1272222,7 +1272605,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "56e7166c2914d13cd142601fca977ea07e897ac6c1a56e8869bab66fc5179dc0"
           }
         ]
@@ -1272301,7 +1272684,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "99f15594945c9713fdb24968d160989e0bee1feb1b26742cfe8e9f75074a89a4"
           }
         ]
@@ -1272404,7 +1272787,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "45edc048b4290b40203df360415165da1565ce198bfb752cb9524252806c8942"
           }
         ]
@@ -1272462,7 +1272845,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "c165b4b4090faaafc6c061f557e09315ef5fcfec815f47ecc21371d7c46c472a"
           }
         ]
@@ -1272537,7 +1272920,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "173d0a87907872919cc637f034d629abb68a06f3d6214f0ca1809ec84e8a1b2a"
           }
         ]
@@ -1272622,7 +1273005,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "b3cdf36afeafd97ccce39a20df0bacf84beefeb1ae94d6661b70b9befdb3a532"
           }
         ]
@@ -1272704,7 +1273087,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "2b776b40f557508fe514e56eeacecda95faff40d19f55ee94a671ed8d5c3b417"
           }
         ]
@@ -1272762,7 +1273145,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "47e526accd71771456d49058f712f9991f8de652bbd5482f68940c6919733fc8"
           }
         ]
@@ -1272846,7 +1273229,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "3df6e1c8f94296357ea061313fd6719dd3defd8a3de070c0e1d396d12a8b4a7f"
           }
         ]
@@ -1272930,7 +1273313,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "28432e2a9ac081ac6fe98ec3ccc6e860aac586928910ebdf067cd834feed0711"
           }
         ]
@@ -1273125,7 +1273508,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "f3eaaf3c42c24dc2547af05c3e4753f7e6f9bdfec6e2e565eb4e447afc914203"
           }
         ]
@@ -1273453,7 +1273836,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "463e8cd8e3ff14ffa07b56be6feb1afaa8463a01832bc7e97a1f3c27bd7dbb3b"
           }
         ]
@@ -1273761,7 +1274144,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "477705f63a0960cba6d7a5f3f81413a8dd9a28efb1d1b227e2ffc5f54d4df455"
           }
         ]
@@ -1273836,7 +1274219,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "4de58bf0ac4b462583b5c93f3add627718ad881311d5b1d9eef451c0a513c84d"
           }
         ]
@@ -1273918,7 +1274301,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a6811f9d9cbd696625ab84de0b9ce8227a5f1134310be987e5e91dae6b894c5a"
           }
         ]
@@ -1274074,7 +1274457,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "18db8d1edf05048028f06e4ac027e3a717ad018fe736a597aeb996ef3d842220"
           }
         ]
@@ -1274251,7 +1274634,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "ddf8238858c49eecf3c866038eba6ba4fb3df62b3be976b0eaf1f091aa6e21db"
           }
         ]
@@ -1274407,7 +1274790,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "15e39bc8d1e4f7d81c96b7277533d468aa7d1116295e3e252cac4dd7b5075015"
           }
         ]
@@ -1274586,7 +1274969,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "23f5e66a7b85778e7b2a8daa1a093e14638841663140920ccf973ab60470eec9"
           }
         ]
@@ -1274746,7 +1275129,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "1c04186c2bb61cc56a0abdb1e5fd48a1176eba7e65957c593f70bf9b8b37c935"
           }
         ]
@@ -1274902,7 +1275285,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "b1b8552422c29e6491616e84bb5e7ba30050c5de267016693446463f875189c4"
           }
         ]
@@ -1274984,7 +1275367,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "2b23be80459b3c3a7c77caa134b3a5ce8b3ecb7e284bd3e6d1f650972e16ab56"
           }
         ]
@@ -1275150,7 +1275533,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "5691efffedf7d1b697c2ae7ed71b0025e3c78ebfaf0092364f5ef1309462b219"
           }
         ]
@@ -1275327,7 +1275710,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "0d06e6843f5db44a8694532363d85407669c0573bb39e2b4dcede546b2e9ff25"
           }
         ]
@@ -1275421,7 +1275804,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "8e1af692aba2edf5fa257d640427f2c64e2e57869ae5e50b1f18205056fe5018"
           }
         ]
@@ -1275484,7 +1275867,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "472ab5c462c6b7ba7e930c60437cdefaad39bbfe6f3176ef77a97ee7c7e2521a"
           }
         ]
@@ -1275565,7 +1275948,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a95cbfad8b9363e24661821b592ff756a5cdeaaca481c8f35fe070f4459603ef"
           }
         ]
@@ -1275649,7 +1276032,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "d7bf754bbee14b2fb3f70e2cc280c199e9e9fb98e3b64e30e8b944f1c4f570c4"
           }
         ]
@@ -1275728,7 +1276111,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "a478141b9ddeaaa7dc5f79e39b8ea438c4a74310a1242fc9c74773d6d6b22f0c"
           }
         ]
@@ -1275803,7 +1276186,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "ee130c049477bc85da8bc252d80d758456e64243a8a0354fdb0fff353a55f355"
           }
         ]
@@ -1275901,7 +1276284,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "749fcff49976faa3d44b5827bbb31504a3378a62b0c02f018f72a281632b75a5"
           }
         ]
@@ -1276009,7 +1276392,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "1e33dacfc8fa05524b2d8a6106ab393489419f186bc66104d5d865f227300ac9"
           }
         ]
@@ -1276067,7 +1276450,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "bac7d40976f2d489cc2501226b135291104acabc6588de0cf5dcc717eef75f12"
           }
         ]
@@ -1276227,7 +1276610,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "1a4078b2544557592320042d592908d8040a4fa5fb4826044a9830e2c65780eb"
           }
         ]
@@ -1276287,7 +1276670,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "3182d988015b1061c039b1f62b19a2279e615cd4f148067a794a6f7b1a20eefc"
           }
         ]
@@ -1276345,7 +1276728,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "fe7f59559deb9fab52fcb05511948818189d4ee5d098c1f7e22872fe3204e803"
           }
         ]
@@ -1276416,7 +1276799,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "9031eb96cdd5179d1d1dd8fc9a113f6cbbe8f0f83763c5676ca35bb5a4152d8d"
           }
         ]
@@ -1276484,7 +1276867,7 @@
             },
             "normalization_status": "source_fields_extracted",
             "warnings": [],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "e3a9d03c32750c94b324b487d8d25c3871c64da2aab9695adac40e4fa1dbb24d"
           }
         ]
@@ -1279151,7 +1279534,7 @@
               "tier_duration_is_not_offer_expiry",
               "bonus_points_are_not_purchase_price_discount"
             ],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "ea8c89577d24252ab4086196c685f7177c4c72393a498b350619afe0a895a53b"
           },
           {
@@ -1279267,7 +1279650,7 @@
               "tier_duration_is_not_offer_expiry",
               "bonus_points_are_not_purchase_price_discount"
             ],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "8c45677f5a7a84b4db6ef3ec7a0838af9b5abb2ae5fd8c02140b401907f781d4"
           },
           {
@@ -1279384,7 +1279767,7 @@
               "tier_duration_is_not_offer_expiry",
               "bonus_points_are_not_purchase_price_discount"
             ],
-            "observed_at": "2026-12-17T02:00:07.256Z",
+            "observed_at": "2026-12-18T02:00:13.515Z",
             "content_sha256": "5be49b3111c248c08f73c23d078e5456ab7e7126ec13f2e09edc3e5f4609dfed"
           }
         ]
@@ -1347162,7 +1347545,10 @@
             "content_sha256": "3b488ff668ca3b1a87208f68b52d57978b936c20b9b96a3922b52025ff3953f5"
           }
         ]
-      }
+      },
+      "last_checked": 1797570116.7564712,
+      "capture_status": "failed",
+      "capture_error": "ValueError"
     },
     "d6ca09ea09b9d15e20d31f2038a6b420": {
       "target": {
@@ -1368005,7 +1368391,10 @@
             "content_sha256": "831380a432c100006a829817e93ec6531a836a0e6aa4730d12d8216b55463c8c"
           }
         ]
-      }
+      },
+      "last_checked": 1797570132.0919893,
+      "capture_status": "failed",
+      "capture_error": "ValueError"
     },
     "30bf7077c392f7f242b03345d599a5cc": {
       "target": {
@@ -1368444,12 +1368833,12 @@
         ]
       },
       "status": "completed",
-      "last_checked": 1797257494.0658824,
+      "last_checked": 1797572545.0907993,
       "last_result": {
         "provider": "openrouter",
         "requested_model": "nvidia/nemotron-3.5-super-vl:free",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "request_body_sha256": "25cde77e9d5f5ee591499ea54786160dec2f709c4cc72676ed0b5ba51ea07f68",
+        "request_body_sha256": "3c9cceba1a462cc85d088136e329fef8df9622356c36443dbc75bda7cec59a0f",
         "status": "completed",
         "schema_valid": true,
         "publication_allowed": false,
@@ -1368457,14 +1368846,14 @@
         "attempts": [
           {
             "attempt": 1,
-            "request_body_sha256": "25cde77e9d5f5ee591499ea54786160dec2f709c4cc72676ed0b5ba51ea07f68",
-            "seconds": 117.489376817,
+            "request_body_sha256": "3c9cceba1a462cc85d088136e329fef8df9622356c36443dbc75bda7cec59a0f",
+            "seconds": 195.70630983,
             "http_status": 200,
             "returned_model": "nvidia/nemotron-3.5-super-vl:free",
             "usage": {
-              "prompt_tokens": 32845,
-              "completion_tokens": 14311,
-              "total_tokens": 47156,
+              "prompt_tokens": 32839,
+              "completion_tokens": 13971,
+              "total_tokens": 46810,
               "cost": 0,
               "is_byok": false,
               "prompt_tokens_details": {
@@ -1368479,7 +1368868,7 @@
                 "upstream_inference_completions_cost": 0
               },
               "completion_tokens_details": {
-                "reasoning_tokens": 10735,
+                "reasoning_tokens": 9156,
                 "image_tokens": 0,
                 "audio_tokens": 0
               }
@@ -1368488,9 +1368877,9 @@
         ],
         "returned_model": "nvidia/nemotron-3.5-super-vl:free",
         "usage": {
-          "prompt_tokens": 32845,
-          "completion_tokens": 14311,
-          "total_tokens": 47156,
+          "prompt_tokens": 32839,
+          "completion_tokens": 13971,
+          "total_tokens": 46810,
           "cost": 0,
           "is_byok": false,
           "prompt_tokens_details": {
@@ -1368505,252 +1368894,345 @@
             "upstream_inference_completions_cost": 0
           },
           "completion_tokens_details": {
-            "reasoning_tokens": 10735,
+            "reasoning_tokens": 9156,
             "image_tokens": 0,
             "audio_tokens": 0
           }
         },
-        "seconds": 117.499191118,
+        "seconds": 195.71882097700018,
         "http_attempts": 1
       },
-      "fingerprint": "1ddbb6e30b2c5e588bb31b6659a4f078d39fff57586c9e3b62d5b67d83c50354",
+      "fingerprint": "1780d93b14765d0972a59b2f9a138f2f4a96b6a634fa459ad75bd4a531113c52",
       "extracted": {
         "has_offer": true,
         "offers": [
           {
             "benefit_kind": "gift",
-            "benefit_text": "Бесплатный доступ к бизнес-лаунжам DragonPass в аэропортах: до 10 посещений в год для владельцев Visa Signature при совершении платёжных операций от 1500 GEL за 35 дней до визита.",
+            "benefit_text": "Бесплатные посещения бизнес-залов DragonPass: до 10 раз в год для владельцев Visa Signature при расходах от 1 500 GEL за 35 дней до визита по условиям Visa.",
             "value": 10,
             "value_qualifier": "up_to",
-            "unit": "посещений в год",
-            "basis": "бесплатное посещение бизнес-лаунжа DragonPass по цифровому membres­hip",
-            "audience": "Владельцы Visa Signature (SOLO Club / Bank of Georgia)",
-            "restrictions": [
-              "Минимум 1500 GEL платёжных операций картой за 35 дней до визита",
-              "Операции за последние 5 дней до визита не учитываются",
-              "Необходимо скачать приложение Visa Airport Companion и зарегистрировать карту для цифрового membres­hip",
-              "Для входа необходимо показать QR-код из приложения или чат-бота Visa Concierge",
-              "Посещения считаются по календарному году и сгорают 31 декабря",
-              "Если лаунж заполнен, вход не предоставляется",
-              "Гости должны лететь тем же рейсом; за дополнительных гостей без бесплатных посещений взимается $32 USD за визит",
-              "Система автоматически проверяет сумму платежей перед каждым визитом"
-            ],
-            "how_to_get": [
-              "Скачать приложение Visa Airport Companion (App Store или Play Market)",
-              "Зарегистрировать свою Visa-карту в приложении",
-              "Получить цифровой membres­ship и QR-код через кнопку «Membership»",
-              "Показать QR-код сотруднику лаунжа при входе"
-            ],
-            "promo_code": null,
-            "valid_until": null,
-            "accrual_timing": null,
-            "evidence": [
-              "Visa Signature cardholders can visit up to 10 times per year",
-              "if they have made at least 1500 GEL payment transactions with their card throughout 35 days before the visit",
-              "Transactions of the last 5 days before the visit are not taken into account",
-              "To access the lounge, you must activate your digital membership by downloading the Visa Airport Companion app",
-              "Show the QR code of your digital access to the lounge staff"
-            ],
-            "practical_advice": [
-              {
-                "text": "Перед поездкой проверяйте оставшийся лимит визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно и не переносится на следующий год.",
-                "basis": "inference"
-              }
-            ]
-          },
-          {
-            "benefit_kind": "gift",
-            "benefit_text": "Неограниченное количество бесплатных посещений бизнес-лаунжей DragonPass для владельцев Visa Signature при проведении операции на 5000 GEL за 35 дней до визита.",
-            "value": null,
-            "value_qualifier": null,
             "unit": null,
-            "basis": "неограниченный бесплатный доступ к лаунжам при выполнении отдельного порога расходов",
-            "audience": "Владельцы Visa Signature (SOLO Club / Bank of Georgia)",
+            "basis": "бесплатное посещение аэровокзального бизнес-зала через цифровое членство Visa Airport Companion",
+            "audience": "владельцы карт Visa Signature",
             "restrictions": [
-              "Операция на сумму 5000 GEL за 35 дней до визита в лаунж",
-              "Способ суммирования транзакций не уточнён в источнике (указано «a transaction»)",
-              "Необходимо цифровое membres­hip через Visa Airport Companion и QR-код"
+              "необходимо скачать приложение Visa Airport Companion и зарегистрировать свою карту Visa",
+              "минимум 1 500 GEL платёжных операций картой в течение 35 дней перед визитом",
+              "операции за последние 5 дней до визита не учитываются",
+              "бесплатный доступ не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям",
+              "список залов доступен в приложении Visa Airport Companion"
             ],
             "how_to_get": [
-              "Скачать приложение Visa Airport Companion (App Store или Play Market)",
-              "Зарегистрировать свою Visa-карту в приложении",
-              "Получить цифровой membres­ship и QR-код через кнопку «Membership»",
-              "Показать QR-код сотруднику лаунжа при входе"
+              "скачать приложение Visa Airport Companion из App Store или Play Market",
+              "зарегистрировать карту Visa в приложении",
+              "найти нужный зал и нажать «Sign in»",
+              "нажать кнопку «Membership» для получения цифрового доступа и QR-кода",
+              "предъявить QR-код сотруднику зала на входе"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "if the Visa Platinum and Visa Signature cardholder has made a transaction of 5000 GEL 35 days prior to the visit to the lounge, the cardholder will enjoy unlimited number of visits to the lounge"
+              "Visa Platinum cardholders can visit up to 6 times per year, Visa Signature cardholders - up to 10 times, and Visa Infinite cardholders an unlimited number of times.",
+              "Visa premium cardholders will be able to use the lounges if they have made at least 1500 GEL payment transactions with their card throughout 35 days before the visit."
             ],
             "practical_advice": [
               {
-                "text": "Уточните в банке, как именно суммируются операции для порога 5000 GEL, так как в источнике указано «a transaction» без деталей суммирования.",
+                "text": "Перед поездкой проверьте количество оставшихся бесплатных визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно 1 января.",
                 "basis": "inference"
               }
             ]
           },
           {
             "benefit_kind": "gift",
-            "benefit_text": "Бесплатный доступ к бизнес-лаунжам DragonPass в аэропортах: до 6 посещений в год для владельцев Visa Platinum при совершении платёжных операций от 1500 GEL за 35 дней до визита.",
+            "benefit_text": "Бесплатные посещения бизнес-залов DragonPass: до 6 раз в год для владельцев Visa Platinum при расходах от 1 500 GEL за 35 дней до визита по условиям Visa.",
             "value": 6,
             "value_qualifier": "up_to",
-            "unit": "посещений в год",
-            "basis": "бесплатное посещение бизнес-лаунжа DragonPass по цифровому membres­hip",
-            "audience": "Владельцы Visa Platinum (SOLO Club / Bank of Georgia)",
+            "unit": null,
+            "basis": "бесплатное посещение аэровокзального бизнес-зала через цифровое членство Visa Airport Companion",
+            "audience": "владельцы карт Visa Platinum",
             "restrictions": [
-              "Минимум 1500 GEL платёжных операций картой за 35 дней до визита",
-              "Операции за последние 5 дней до визита не учитываются",
-              "Необходимо скачать приложение Visa Airport Companion и зарегистрировать карту для цифрового membres­hip",
-              "Для входа необходимо показать QR-код из приложения или чат-бота Visa Concierge",
-              "Посещения считаются по календарному году и сгорают 31 декабря",
-              "Если лаунж заполнен, вход не предоставляется",
-              "Гости должны лететь тем же рейсом; за дополнительных гостей без бесплатных посещений взимается $32 USD за визит",
-              "Система автоматически проверяет сумму платежей перед каждым визитом"
+              "необходимо скачать приложение Visa Airport Companion и зарегистрировать свою карту Visa",
+              "минимум 1 500 GEL платёжных операций картой в течение 35 дней перед визитом",
+              "операции за последние 5 дней до визита не учитываются",
+              "бесплатный доступ не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям",
+              "список залов доступен в приложении Visa Airport Companion"
             ],
             "how_to_get": [
-              "Скачать приложение Visa Airport Companion (App Store или Play Market)",
-              "Зарегистрировать свою Visa-карту в приложении",
-              "Получить цифровой membres­ship и QR-код через кнопку «Membership»",
-              "Показать QR-код сотруднику лаунжа при входе"
+              "скачать приложение Visa Airport Companion из App Store или Play Market",
+              "зарегистрировать карту Visa в приложении",
+              "найти нужный зал и нажать «Sign in»",
+              "нажать кнопку «Membership» для получения цифрового доступа и QR-кода",
+              "предъявить QR-код сотруднику зала на входе"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Visa Platinum cardholders can visit up to 6 times per year",
-              "if they have made at least 1500 GEL payment transactions with their card throughout 35 days before the visit",
-              "Transactions of the last 5 days before the visit are not taken into account",
-              "To access the lounge, you must activate your digital membership by downloading the Visa Airport Companion app",
-              "Show the QR code of your digital access to the lounge staff"
+              "Visa Platinum cardholders can visit up to 6 times per year, Visa Signature cardholders - up to 10 times, and Visa Infinite cardholders an unlimited number of times.",
+              "Visa premium cardholders will be able to use the lounges if they have made at least 1500 GEL payment transactions with their card throughout 35 days before the visit."
             ],
             "practical_advice": [
               {
-                "text": "Перед поездкой проверяйте оставшийся лимит визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно и не переносится на следующий год.",
+                "text": "Перед поездкой проверьте количество оставшихся бесплатных визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно 1 января.",
                 "basis": "inference"
               }
             ]
           },
           {
             "benefit_kind": "gift",
-            "benefit_text": "Неограниченное количество бесплатных посещений бизнес-лаунжей DragonPass для владельцев Visa Platinum при проведении операции на 5000 GEL за 35 дней до визита.",
+            "benefit_text": "Неограниченное количество бесплатных посещений бизнес-залов DragonPass для владельцев Visa Infinite при расходах от 1 500 GEL за 35 дней до визита по условиям Visa.",
             "value": null,
             "value_qualifier": null,
             "unit": null,
-            "basis": "неограниченный бесплатный доступ к лаунжам при выполнении отдельного порога расходов",
-            "audience": "Владельцы Visa Platinum (SOLO Club / Bank of Georgia)",
+            "basis": "бесплатный безлимитный доступ к аэровокзальным бизнес-залам через цифровое членство Visa Airport Companion",
+            "audience": "владельцы карт Visa Infinite",
             "restrictions": [
-              "Операция на сумму 5000 GEL за 35 дней до визита в лаунж",
-              "Способ суммирования транзакций не уточнён в источнике (указано «a transaction»)",
-              "Необходимо цифровое membres­hip через Visa Airport Companion и QR-код"
+              "необходимо скачать приложение Visa Airport Companion и зарегистрировать свою карту Visa",
+              "минимум 1 500 GEL платёжных операций картой в течение 35 дней перед визитом",
+              "операции за последние 5 дней до визита не учитываются",
+              "бесплатный доступ не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям",
+              "список залов доступен в приложении Visa Airport Companion"
             ],
             "how_to_get": [
-              "Скачать приложение Visa Airport Companion (App Store или Play Market)",
-              "Зарегистрировать свою Visa-карту в приложении",
-              "Получить цифровой membres­ship и QR-код через кнопку «Membership»",
-              "Показать QR-код сотруднику лаунжа при входе"
+              "скачать приложение Visa Airport Companion из App Store или Play Market",
+              "зарегистрировать карту Visa в приложении",
+              "найти нужный зал и нажать «Sign in»",
+              "нажать кнопку «Membership» для получения цифрового доступа и QR-кода",
+              "предъявить QR-код сотруднику зала на входе"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "if the Visa Platinum and Visa Signature cardholder has made a transaction of 5000 GEL 35 days prior to the visit to the lounge, the cardholder will enjoy unlimited number of visits to the lounge"
+              "Visa Platinum cardholders can visit up to 6 times per year, Visa Signature cardholders - up to 10 times, and Visa Infinite cardholders an unlimited number of times.",
+              "Visa premium cardholders will be able to use the lounges if they have made at least 1500 GEL payment transactions with their card throughout 35 days before the visit."
             ],
             "practical_advice": [
               {
-                "text": "Уточните в банке, как именно суммируются операции для порога 5000 GEL, так как в источнике указано «a transaction» без деталей суммирования.",
+                "text": "Перед поездкой проверьте количество оставшихся бесплатных визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно 1 января.",
                 "basis": "inference"
               }
             ]
           },
           {
             "benefit_kind": "gift",
-            "benefit_text": "Неограниченное количество бесплатных посещений бизнес-лаунжей DragonPass в аэропортах для владельцев Visa Infinite при совершении платёжных операций от 1500 GEL за 35 дней до визита.",
+            "benefit_text": "Неограниченное количество бесплатных посещений бизнес-залов DragonPass для владельцев Visa Platinum и Visa Signature при совершении операции на 5 000 GEL за 35 дней до визита.",
             "value": null,
             "value_qualifier": null,
             "unit": null,
-            "basis": "неограниченный бесплатный доступ к лаунжам при выполнении базового порога расходов",
-            "audience": "Владельцы Visa Infinite",
+            "basis": "повышенный лимит посещений при высоких расходах картой",
+            "audience": "владельцы карт Visa Platinum и Visa Signature",
             "restrictions": [
-              "Минимум 1500 GEL платёжных операций картой за 35 дней до визита",
-              "Операции за последние 5 дней до визита не учитываются",
-              "Необходимо скачать приложение Visa Airport Companion и зарегистрировать карту для цифрового membres­hip",
-              "Для входа необходимо показать QR-код из приложения или чат-бота Visa Concierge",
-              "Посещения считаются по календарному году и сгорают 31 декабря",
-              "Если лаунж заполнен, вход не предоставляется",
-              "Гости должны лететь тем же рейсом; за дополнительных гостей без бесплатных посещений взимается $32 USD за визит",
-              "Система автоматически проверяет сумму платежей перед каждым визитом"
+              "требуется транзакция на 5 000 GEL за 35 дней до визита в зал",
+              "источник использует формулировку «a transaction»; способ суммирования операций уточните у банка",
+              "необходимо скачать приложение Visa Airport Companion и зарегистрировать карту"
             ],
             "how_to_get": [
-              "Скачать приложение Visa Airport Companion (App Store или Play Market)",
-              "Зарегистрировать свою Visa-карту в приложении",
-              "Получить цифровой membres­ship и QR-код через кнопку «Membership»",
-              "Показать QR-код сотруднику лаунжа при входе"
+              "совершить транзакцию на 5 000 GEL за 35 дней до визита",
+              "скачать приложение Visa Airport Companion и зарегистрировать карту Visa",
+              "предъявить QR-код сотруднику зала на входе"
             ],
             "promo_code": null,
             "valid_until": null,
             "accrual_timing": null,
             "evidence": [
-              "Visa Infinite cardholders an unlimited number of times",
-              "if they have made at least 1500 GEL payment transactions with their card throughout 35 days before the visit",
-              "Transactions of the last 5 days before the visit are not taken into account"
+              "Note that if the Visa Platinum and Visa Signature cardholder has made a transaction of 5000 GEL 35 days prior to the visit to the lounge, the cardholder will enjoy unlimited number of visits to the lounge."
             ],
             "practical_advice": [
               {
-                "text": "Перед поездкой проверяйте доступность лаунжа и оставшийся лимит визитов в приложении Visa Airport Companion, так как правила могут меняться.",
+                "text": "Уточните у банка, считаются ли несколько операций вместе или требуется одна транзакция на 5 000 GEL для получения безлимита.",
                 "basis": "inference"
               }
             ]
+          },
+          {
+            "benefit_kind": "gift",
+            "benefit_text": "До 2 бесплатных посещений бизнес-залов DragonPass в год для владельцев Visa Platinum Business без требования по расходам.",
+            "value": 2,
+            "value_qualifier": "up_to",
+            "unit": null,
+            "basis": "бесплатный доступ к бизнес-залам для бизнес-карт без порога расходов",
+            "audience": "владельцы карт Visa Platinum Business",
+            "restrictions": [
+              "не требуется минимальная сумма расходов",
+              "необходимо скачать приложение Visa Airport Companion и зарегистрировать карту",
+              "бесплатный доступ не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям",
+              "список залов доступен в приложении Visa Airport Companion"
+            ],
+            "how_to_get": [
+              "скачать приложение Visa Airport Companion из App Store или Play Market",
+              "зарегистрировать карту Visa Platinum Business в приложении",
+              "найти нужный зал и нажать «Sign in»",
+              "нажать кнопку «Membership» для получения цифрового доступа и QR-кода",
+              "предъявить QR-код сотруднику зала на входе"
+            ],
+            "promo_code": null,
+            "valid_until": null,
+            "accrual_timing": null,
+            "evidence": [
+              "Visa Platinum Business — up to 2 complimentary visits per year, with no spending requirement."
+            ],
+            "practical_advice": [
+              {
+                "text": "Перед поездкой проверьте количество оставшихся бесплатных визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно 1 января.",
+                "basis": "inference"
+              }
+            ]
+          },
+          {
+            "benefit_kind": "gift",
+            "benefit_text": "До 6 бесплатных посещений бизнес-залов DragonPass в год для владельцев Visa Signature Business без требования по расходам.",
+            "value": 6,
+            "value_qualifier": "up_to",
+            "unit": null,
+            "basis": "бесплатный доступ к бизнес-залам для бизнес-карт без порога расходов",
+            "audience": "владельцы карт Visa Signature Business",
+            "restrictions": [
+              "не требуется минимальная сумма расходов",
+              "необходимо скачать приложение Visa Airport Companion и зарегистрировать карту",
+              "бесплатный доступ не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям",
+              "список залов доступен в приложении Visa Airport Companion"
+            ],
+            "how_to_get": [
+              "скачать приложение Visa Airport Companion из App Store или Play Market",
+              "зарегистрировать карту Visa Signature Business в приложении",
+              "найти нужный зал и нажать «Sign in»",
+              "нажать кнопку «Membership» для получения цифрового доступа и QR-кода",
+              "предъявить QR-код сотруднику зала на входе"
+            ],
+            "promo_code": null,
+            "valid_until": null,
+            "accrual_timing": null,
+            "evidence": [
+              "Visa Signature Business — up to 6 complimentary visits per year, with no spending requirement."
+            ],
+            "practical_advice": [
+              {
+                "text": "Перед поездкой проверьте количество оставшихся бесплатных визитов в разделе «Membership» приложения Visa Airport Companion, так как лимит обновляется ежегодно 1 января.",
+                "basis": "inference"
+              }
+            ]
+          },
+          {
+            "benefit_kind": "gift",
+            "benefit_text": "Безлимитный бесплатный доступ к бизнес-залам DragonPass для владельцев SOLO Visa card по банковской акции Bank of Georgia.",
+            "value": null,
+            "value_qualifier": null,
+            "unit": null,
+            "basis": "безлимитный бесплатный доступ по банковской акции Bank of Georgia",
+            "audience": "владельцы SOLO Visa card (Bank of Georgia)",
+            "restrictions": [
+              "период банковской акции: 01.01.2026–31.12.2026",
+              "необходимо активировать цифровое членство, скачав приложение Visa Airport Companion и зарегистрировав Wealth Visa card",
+              "минимум 1 500 GEL платёжных операций за 35 дней до каждого следующего визита",
+              "операции за последние 5 дней до визита не учитываются",
+              "бесплатный доступ не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям"
+            ],
+            "how_to_get": [
+              "скачать приложение Visa Airport Companion для iOS или Android",
+              "зарегистрировать Wealth Visa card в приложении",
+              "найти зал и нажать «Sign in»",
+              "нажать «Membership» для получения цифрового доступа и QR-кода",
+              "предъявить QR-код сотруднику зала на входе"
+            ],
+            "promo_code": null,
+            "valid_until": null,
+            "accrual_timing": null,
+            "evidence": [
+              "SOLO Visa cardholders, you are able to visit more than 1,200 DragonPass airport lounges",
+              "Cardholders will have unlimited access to the lounge",
+              "Before 35 days of each next visit, If you spend min. 1 500 GEL in payment transactions, you will get free access to the lounge. Transactions of the last 5 days before the visit are not taken into account",
+              "Promotion period: 01.01.2026-31.12.2026"
+            ],
+            "practical_advice": [
+              {
+                "text": "Тратьте требуемые 1 500 GEL заранее, так как операции за последние 5 дней до визита не учитываются при подсчёте.",
+                "basis": "inference"
+              }
+            ]
+          },
+          {
+            "benefit_kind": "gift",
+            "benefit_text": "Бесплатное посещение большинства бизнес-залов DragonPass для детей в возрасте от 2 до 4 лет.",
+            "value": null,
+            "value_qualifier": null,
+            "unit": null,
+            "basis": "бесплатный проход для маленьких детей в бизнес-залы",
+            "audience": "дети в возрасте от 2 до 4 лет",
+            "restrictions": [
+              "действует в большинстве бизнес-залов",
+              "время пребывания в зале устанавливается правилами каждого зала, в большинстве случаев не более 3–4 часов"
+            ],
+            "how_to_get": [
+              "предъявить ребёнка при входе в бизнес-зал"
+            ],
+            "promo_code": null,
+            "valid_until": null,
+            "accrual_timing": null,
+            "evidence": [
+              "Children aged 2 to 4 can visit most business halls for free."
+            ],
+            "practical_advice": []
           }
         ],
         "unknowns": [
-          "Конфликт сроков endings: грузинская страница Visa и банковская акция указывают до 31.12.2026, общий PDF Visa — до 30.09.2027; корректная конечная дата не определена.",
-          "Банковская страница акции 15373 обещает безлимитный доступ для картхолдеров SOLO, в то время как условия Visa устанавливают квоты по типам карт (до 6/10 посещений); неясно, какая ставка применяется к картам SOLO Club.",
-          "Неясно, являются ли карты Visa Infinite, Visa Platinum Business и Visa Signature Business частью программы SOLO Club или перечислены на общей странице Visa для других продуктов.",
-          "Источник использует «a transaction» для условия 5000 GEL; способ суммирования операций не уточнён.",
+          "Конфликт конечных дат акции: банковская кампания Bank of Georgia до 31.12.2026, общий PDF Visa до 30.09.2027, раздел FAQ Visa до 31.12.2026. valid_until установлен в null, точная дата окончания не определена.",
+          "Банковская страница mezclает SOLO и Wealth: обещано «unlimited access» для SOLO Visa cardholders, но требуется регистрация Wealth Visa card; неясно, распространяется ли безлимит на всех владельцев SOLO или только при соблюдении квот Visa по типу карты.",
+          "В источнике используется «a transaction of 5000 GEL»; неясно, суммируются ли транзакции или требуется одна операция.",
           "Публичные условия не подтверждают выпуск/активацию карты и личную доступность выгоды для конкретного пользователя."
         ],
         "program_restrictions": [
           {
-            "text": "QR-код действителен 24 часа с момента получения.",
+            "text": "Доступ к бизнес-залам требует цифрового членства, которое предоставляется после регистрации карты в приложении Visa Airport Companion.",
             "evidence": [
-              "Participant of the Promotion may receive the QR code once at any date during the Promotion Period. The QR code is valid for 24 hours from the moment of receipt."
+              "Access to airport lounges requires a digital membership, provided to Visa premium cardholders upon Visa Airport Companion app registration.",
+              "To access the lounge, you must activate your digital membership by downloading the Visa Airport Companion* app where you must register your Wealth Visa card"
             ]
           },
           {
-            "text": "QR-код нельзя передавать, накапливать, обменивать на денежное или иное вознаграждение.",
+            "text": "QR-код действителен 24 часа с момента получения и не копится, не передаётся и не компенсируется деньгами.",
             "evidence": [
+              "The QR code is valid for 24 hours from the moment of receipt.",
               "QR code during the Promotion Period will not be transferred, accumulated, added to, or subject to monetary or other compensation."
             ]
           },
           {
-            "text": "Если лаунж заполнен, вход не предоставляется.",
+            "text": "QR-код не гарантирует вход в зал; требуется дополнительная проверка соответствия условиям акции.",
             "evidence": [
+              "The QR code does not guarantee access to business lounges and requires additional verification of compliance with the Campaign conditions.",
               "If the lounge is full, entry to it is not granted."
             ]
           },
           {
-            "text": "Лимит оборота устанавливается каждым банком отдельно; если не выполнен, доступ оплачивается на общих основаниях.",
+            "text": "Бесплатные визиты подсчитываются по календарному году (с 1 января по 31 декабря); неиспользованные визиты сгорают.",
             "evidence": [
-              "Turnover limit is established by each Bank separately. Participant of the Promotion shall specify such Turnover limit at the Bank, which issued the Card. If such a Turnover limit is not met, then the Participant of the Promotion shall pay for the Airport Lounges on a general basis."
+              "The free visits are calculated according to the calendar year, therefore it is activated on January 1st and expires on December 31st. If you do not use the visits during this period, the remaining visits are canceled and a new countdown starts all over from January 1st."
             ]
           },
           {
-            "text": "Срок проведения акции может быть изменён или акция завершена досрочно по взаимному согласию Заказчика и Организатора.",
+            "text": "Время пребывания в зале устанавливается правилами каждого зала, в большинстве случаев не более 3–4 часов.",
             "evidence": [
-              "The Promotion Period may be changed, or the Promotion may be terminated early by mutual agreement of the Customer and the Organizer."
+              "The time of stay is established by the rules of each hall. Mostly no more than 3-4 hours.",
+              "All lounges have individual service conditions, however, in most cases, a single lounge visit period does not exceed 3-4 hours."
             ]
           },
           {
-            "text": "Публичные условия не подтверждают выпуск/активацию карты и личную доступность выгоды.",
+            "text": "Лимит оборота устанавливает каждый банк отдельно; участник должен уточнить такой лимит в банке, выпустившем карту.",
             "evidence": [
-              "Публичные условия не подтверждают выпуск/активацию карты и личную доступность."
+              "Turnover limit is established by each Bank separately. Participant of the Promotion shall specify such Turnover limit at the Bank, which issued the Card."
+            ]
+          },
+          {
+            "text": "Гости должны лететь тем же рейсом; плата за гостя без бесплатных визитов — 32 USD за посещение.",
+            "evidence": [
+              "Your guests must be on the same flight. If you do not have free visits*, you can make an additional payment of USD 32 per person for each visit.",
+              "Yes, you can bring guests to lounges. Guests must be on the same flight. If you do not have any complimentary guest visits, you have the option to bring guests with you for a charge of $32 USD per person per visit."
             ]
           }
         ]
       },
-      "inferred_as_of": "2026-12-14",
-      "inferred_at": 1797257494.0658846,
+      "inferred_as_of": "2026-12-18",
+      "inferred_at": 1797572545.0908053,
       "inferred_provider": "openrouter",
       "returned_model": "nvidia/nemotron-3.5-super-vl:free",
       "input_contract_version": 2,
@@ -1371282,45 +1371764,45 @@
     }
   },
   "usage": {
-    "date": "2026-12-17",
-    "attempts": 46
+    "date": "2026-12-18",
+    "attempts": 25
   },
   "provider_not_before": 1797426000.8221898,
-  "last_request_at": 1797487369.2566214,
+  "last_request_at": 1797571356.2637084,
   "providers": {
     "tokenharbor": {
       "usage": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "attempts": 1
       },
       "provider_not_before": 1793429365.2927306,
-      "last_request_at": 1797487375.7188764
+      "last_request_at": 1797571360.5955064
     },
     "experiential": {
       "usage": {
-        "date": "2026-12-17",
-        "attempts": 17,
-        "tokens": 336468
+        "date": "2026-12-18",
+        "attempts": 13,
+        "tokens": 187648
       },
       "provider_not_before": 0,
-      "last_request_at": 1797488309.1094623
+      "last_request_at": 1797572297.4688752
     },
     "kilo": {
       "usage": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "attempts": 1
       },
       "provider_not_before": 0,
-      "last_request_at": 1797488315.3257225
+      "last_request_at": 1797572301.9026597
     },
     "openrouter": {
       "usage": {
-        "date": "2026-12-17",
-        "attempts": 13,
-        "tokens": 226240
+        "date": "2026-12-18",
+        "attempts": 12,
+        "tokens": 212053
       },
       "provider_not_before": 0,
-      "last_request_at": 1797489439.6604772
+      "last_request_at": 1797573491.4245865
     },
     "vercel": {
       "usage": {
