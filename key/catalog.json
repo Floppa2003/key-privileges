@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-19T05:08:07.049Z",
-  "completed_at": "2026-12-19T05:12:04.448Z",
+  "fetched_at": "2026-12-19T12:00:12.074Z",
+  "completed_at": "2026-12-19T12:04:09.455Z",
   "source_mode": "netlify+supabase",
   "remote_ok": true,
   "source_urls": {
@@ -199073,7 +199073,7 @@
       "private_content_collected": false
     },
     "provenance": {
-      "fetched_at": "2026-12-19T05:08:07.049Z",
+      "fetched_at": "2026-12-19T12:00:12.074Z",
       "catalog_sha256": "7076b689759155e00621e85613ca935b2e3a54db8eddd4f180a07eecc57b8c11",
       "public_offer_receipt_sha256": {
         "001f4aa0-ed3f-4974-a8da-51b9228c7876": "4e559cf5dfdbb694d64076e0894a3d266b379dd0d298f72458aeefaf2e448060",
