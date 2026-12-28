@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "fetched_at": "2026-12-27T22:14:29.112Z",
-  "completed_at": "2026-12-27T22:18:12.249Z",
+  "fetched_at": "2026-12-28T06:24:35.529Z",
+  "completed_at": "2026-12-28T06:28:17.274Z",
   "source_mode": "netlify+supabase",
   "remote_ok": true,
   "source_urls": {
@@ -18,7 +18,7 @@
     "published_at": null,
     "schema_version": 1
   },
-  "content_sha256": "96159ccd1e9885a5dd747ebc732c1a0de54d6cb18fa8001f683905bfe256e73c",
+  "content_sha256": "44b48f07250b9c9f5d62402ac5b6198be174dd14db611bef32b9d3941666816a",
   "partners": [
     {
       "id": "four-seasons",
@@ -175175,24 +175175,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "01a164dc-fc3e-71f0-a09f-167d01a78ec7",
-        "hotel": "35246188-0f63-48a7-8ef2-b0fcf38a8935",
-        "title": "Четвёртая ночь в подарок",
-        "terms": [
-          "Для всех категорий номеров и люксов."
-        ],
-        "book": [
-          "2026-10-25",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2026-10-25",
-          "2026-12-27"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
         "id": "01a11c0d-0d58-7f12-b115-6920b7cfc356",
         "hotel": "35246188-0f63-48a7-8ef2-b0fcf38a8935",
         "title": "Третья ночь в подарок",
@@ -177845,24 +177827,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "01a19c94-9511-7803-961e-bfbf2576d384",
-        "hotel": "4e7d1fd4-d001-43ff-9926-f35dd68d85fb",
-        "title": "Дополнительный кредит на услуги отеля",
-        "terms": [
-          "Консьерж подтвердит тариф и условия для выбранных дат."
-        ],
-        "book": [
-          "2026-07-01",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2026-07-01",
-          "2026-12-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
         "id": "01a1fae5-a918-7341-86de-f85b97883642",
         "hotel": "4e7e57de-ab56-4376-a910-649346f9d3b5",
         "title": "Кредит $50 на рестораны и бары",
@@ -179179,24 +179143,6 @@
         ],
         "stay": [
           "2025-11-11",
-          "2026-12-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
-        "id": "019f22de-2bb1-7a62-96e2-86831c5c277d",
-        "hotel": "5d68fd50-3607-4f6f-8fa7-6c2216320fa9",
-        "title": "Ночь в подарок",
-        "terms": [
-          "Консьерж подтвердит тариф и условия для выбранных дат."
-        ],
-        "book": [
-          "2026-07-02",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2026-10-01",
           "2026-12-31"
         ],
         "bookBlackouts": [],
@@ -183835,24 +183781,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "01a19c94-9510-7d61-816d-a374a8ab21f6",
-        "hotel": "8cd6fa4d-52b4-40b3-8629-4e5926e586c6",
-        "title": "Дополнительный кредит в отеле",
-        "terms": [
-          "Минимум 2 ночи."
-        ],
-        "book": [
-          "2026-08-03",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2026-08-03",
-          "2026-12-27"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
         "id": "01a1fae5-a914-7940-8a14-6192de10e055",
         "hotel": "8da9ac22-81c7-41a7-8616-6b2e9e7fdc51",
         "title": "До 20%",
@@ -185910,24 +185838,6 @@
         "stay": [
           "2026-11-18",
           "2027-12-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
-        "id": "01a1fae5-a90f-75b3-8230-56455b5fe5dd",
-        "hotel": "9c183f0b-0347-4949-ab35-ca3b774ef4a4",
-        "title": "До 30%",
-        "terms": [
-          "Минимум 3 ночи."
-        ],
-        "book": [
-          "2025-12-31",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2025-12-31",
-          "2026-12-30"
         ],
         "bookBlackouts": [],
         "stayBlackouts": []
@@ -190861,24 +190771,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "01a164e1-5af7-7b43-a843-bf7f8dbae61c",
-        "hotel": "ce0cc24b-ab12-4c0e-ac6b-18acf9b11214",
-        "title": "Ночь в подарок",
-        "terms": [
-          "Консьерж подтвердит тариф и условия для выбранных дат."
-        ],
-        "book": [
-          "2026-06-14",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2026-06-14",
-          "2026-12-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
         "id": "019dd386-3c48-77d2-a50b-c9812855b6ae",
         "hotel": "ce2086d9-49e4-4795-a785-6a15d0b029a3",
         "title": "Скидка 15% на проживание",
@@ -193958,24 +193850,6 @@
         "stayBlackouts": []
       },
       {
-        "id": "019d47f2-2a3d-7060-8842-652ff3c0d5ac",
-        "hotel": "ed1d6320-49f9-487b-be6e-33b704167bb0",
-        "title": "Ночь в подарок",
-        "terms": [
-          "Минимум 4 ночи."
-        ],
-        "book": [
-          "2026-01-21",
-          "2026-12-27"
-        ],
-        "stay": [
-          "2026-01-21",
-          "2026-12-31"
-        ],
-        "bookBlackouts": [],
-        "stayBlackouts": []
-      },
-      {
         "id": "019e3f4d-1597-7722-b4c1-ac5ddf7ba340",
         "hotel": "ed1d6320-49f9-487b-be6e-33b704167bb0",
         "title": "Апгрейд до категории с видом на Эйфелеву башню",
@@ -196091,10 +195965,10 @@
       },
       "public_offers": {
         "scope": "public-property",
-        "as_of_date": "2026-12-27",
+        "as_of_date": "2026-12-28",
         "complete": true,
-        "planned": 877,
-        "succeeded": 877,
+        "planned": 873,
+        "succeeded": 873,
         "failed": 0,
         "not_attempted": 0,
         "succeeded_ids": [
@@ -196385,7 +196259,6 @@
           "4e192fd6-ebe2-49f4-a1cb-faf2b947bb42",
           "4e276de2-f2b5-4856-9723-850b65ab0479",
           "4e5f658c-2b60-4bbd-9dce-39322a243447",
-          "4e7d1fd4-d001-43ff-9926-f35dd68d85fb",
           "4e7e57de-ab56-4376-a910-649346f9d3b5",
           "4eaee474-0f57-4319-a425-0a8b31e39114",
           "4f1b623f-f9df-4352-98b6-44bfa8129b56",
@@ -196437,7 +196310,6 @@
           "5ccbb6f9-446f-434d-a6e3-efd935075e92",
           "5cfc2b9d-6c5e-456b-9df5-d6c18a01b390",
           "5d67824c-8df9-4b6b-aaea-b3975357e43a",
-          "5d68fd50-3607-4f6f-8fa7-6c2216320fa9",
           "5dff76e9-0aca-41ca-9dc4-7d37dc435397",
           "5e906158-98c8-4c99-a6a9-f66a3522b558",
           "5f19b372-8f60-4a73-b5f3-ce1adbc1da08",
@@ -196582,7 +196454,6 @@
           "8bd2427e-b93f-4fa7-87f6-d86ab66ad072",
           "8be2f584-529e-44f2-a8a6-575c453681b4",
           "8c33e114-fb35-498a-a0a0-c200a03379dd",
-          "8cd6fa4d-52b4-40b3-8629-4e5926e586c6",
           "8da9ac22-81c7-41a7-8616-6b2e9e7fdc51",
           "8dae16d9-400d-4825-9bf8-6818bb36e680",
           "8dc7dd14-fdd8-4722-a9f0-1ddf40d9bc96",
@@ -196799,7 +196670,6 @@
           "cc8cfdd3-e9d5-4c97-a9ad-a01cd582f772",
           "cd25c510-fdde-43ec-b734-a3dcceebf402",
           "cddbfe96-ad03-445b-b1a9-535b77e90404",
-          "ce0cc24b-ab12-4c0e-ac6b-18acf9b11214",
           "ce2086d9-49e4-4795-a785-6a15d0b029a3",
           "ce62f804-b921-4780-98b7-0565e748cda7",
           "cefd65ed-627b-49ff-960f-721061226498",
@@ -196978,14 +196848,14 @@
         ],
         "failed_properties": [],
         "not_attempted_properties": [],
-        "active_offer_count": 1378,
+        "active_offer_count": 1371,
         "receipt_budget_bytes": 20000000,
-        "receipt_bytes_charged": 554265
+        "receipt_bytes_charged": 551794
       },
       "private_content_collected": false
     },
     "provenance": {
-      "fetched_at": "2026-12-27T22:14:29.112Z",
+      "fetched_at": "2026-12-28T06:24:35.529Z",
       "catalog_sha256": "7076b689759155e00621e85613ca935b2e3a54db8eddd4f180a07eecc57b8c11",
       "public_offer_receipt_sha256": {
         "001f4aa0-ed3f-4974-a8da-51b9228c7876": "4e559cf5dfdbb694d64076e0894a3d266b379dd0d298f72458aeefaf2e448060",
@@ -197185,7 +197055,7 @@
         "33fc8c03-62bc-4082-87b1-6ca0311026b7": "2c001694152d0b4cf232d739c5f493d587a978ce51a0bbd38dd3aecee8b474fb",
         "3405b1d5-a14b-44ad-aff9-b539d4062e22": "eb1596bc3165388ed03637ace95b4dac4085495cd29095bee912477190bb3ece",
         "348ea4cf-31c3-4d9b-859e-385ea94e1e07": "a3e74fa4b41ad389c7a98398d6ca971d534aafc1c2c1b89ed8db672811afd0d6",
-        "35246188-0f63-48a7-8ef2-b0fcf38a8935": "28c527c1fefe94192f55cb8e01d5e6da38d8457eda4471ff6526c29e1e530de1",
+        "35246188-0f63-48a7-8ef2-b0fcf38a8935": "439390f46a26a28577cdf88575682849d1200d2f9ab738204fb9b538fbee1985",
         "3550c4fa-4a41-46d3-903d-c5f47b6d8dfe": "140f8e5b961c1eb42c2ebc1b484dce5ccf6805477ab219fa1ca7bfb8f0fad578",
         "3554d536-a5fd-437c-918e-21a5c9388350": "35d6bf9f2bc6f95f00b0429776638f61feaf271dfaba07a0f79dca6f30375cd7",
         "356237c1-082c-472f-aee0-fef7e880c1b0": "bc38417673910f2d10f74ae0bd4ade969111832d46cc095631fd33d814e2dbd3",
@@ -197275,7 +197145,6 @@
         "4e192fd6-ebe2-49f4-a1cb-faf2b947bb42": "f2e03debf7293cddb3df2e70b05d3a79b974a6622022edbea6dcde6f7daf017b",
         "4e276de2-f2b5-4856-9723-850b65ab0479": "d658396c57eefbcdb32a0677365b047e4c4799b5b221d0e9311745e34d7fb943",
         "4e5f658c-2b60-4bbd-9dce-39322a243447": "b60f0408db747a74a15e075dcdb8e4431b44aff0ed2f346782c85756c02a7845",
-        "4e7d1fd4-d001-43ff-9926-f35dd68d85fb": "f33905b7783e369483c0234ff976752d124cba4f61b98b36a805a7a26346c2ef",
         "4e7e57de-ab56-4376-a910-649346f9d3b5": "5789d01281afec9951a5c464e21e42b39ebb31072ccb426a2c00db1c741d68e4",
         "4eaee474-0f57-4319-a425-0a8b31e39114": "6c122e6bc5c805507b70e03d00f51cf6a5f4335edf298c44dd1ac56776c5f826",
         "4f1b623f-f9df-4352-98b6-44bfa8129b56": "2b072f446eb8288553c28ac6894740c58f060479cfc0824fac183c5add94bf2b",
@@ -197327,7 +197196,6 @@
         "5ccbb6f9-446f-434d-a6e3-efd935075e92": "0b0ab76ceeb89a5b3d143d58c56ede3bac698c1c1d75cd3499276ec711dc66c7",
         "5cfc2b9d-6c5e-456b-9df5-d6c18a01b390": "f090d5501d4020bcd2b14cdd00da01c0b683f8bac36bdbd5677d6ee9699a34e6",
         "5d67824c-8df9-4b6b-aaea-b3975357e43a": "d174562ab75e712de460b556cae0328707a982180b81b5fdcaa7da499d065705",
-        "5d68fd50-3607-4f6f-8fa7-6c2216320fa9": "d6c579ca07108bae885fd423ac50fa1c88d679814c9c85d61e1cc8f7f2532125",
         "5dff76e9-0aca-41ca-9dc4-7d37dc435397": "74d53d97fad12ec5420e55c3a35ac4504d579f2de9bbc1557ebb239cb4d1226e",
         "5e906158-98c8-4c99-a6a9-f66a3522b558": "b93ee75b060591214efd28469ff21bd1f5d4ef0e7816e58e2761ba1c3c05a02e",
         "5f19b372-8f60-4a73-b5f3-ce1adbc1da08": "ae1b8c8fb22ddce9b21fffd9563149cc2488e0b1d5e6c0c75e8eb1cd4c5ca558",
@@ -197472,7 +197340,6 @@
         "8bd2427e-b93f-4fa7-87f6-d86ab66ad072": "17b4194cf101c96f3faeaf70df11668815a1b6a318063cff782c8d1715d201ee",
         "8be2f584-529e-44f2-a8a6-575c453681b4": "17850e65f43587f4ecd3a44b4abfa098cfccd3fa61d58c41ef7793d950906f87",
         "8c33e114-fb35-498a-a0a0-c200a03379dd": "4fe55ad982a70c1d8414d2b867eebf45cddef07814e55f504239c919ebd21f74",
-        "8cd6fa4d-52b4-40b3-8629-4e5926e586c6": "e3d8166897d5d2c48a9a7401f0a0cc62a56ed7a38d95e6a34a9c0b655921a8d2",
         "8da9ac22-81c7-41a7-8616-6b2e9e7fdc51": "71db4748eb2bae5d1fe071dc5636f5618377bc49c4f4b24121ae4a6b0374b324",
         "8dae16d9-400d-4825-9bf8-6818bb36e680": "3949ab55cd671f481f0ebdbd1b3e4bf99c9991d6eb94815d639ccc79c62eb6c1",
         "8dc7dd14-fdd8-4722-a9f0-1ddf40d9bc96": "2ba096e8954544b5fda1c80c4e344237eef5694fdff84f5f4ab94a76ac2bc333",
@@ -197534,7 +197401,7 @@
         "9ba335e3-a0d0-4def-814a-f8753d79085b": "14d23f5ade2a1055c253557884cd80b66ac856483395d2082642011973b06015",
         "9bc07eb8-cec4-426b-9ace-4b13e9de3b0c": "a7f7666d485a2378f6f4391b2af5be07dc216fb2a753f7b4bff82fe48d207f3a",
         "9bc6fc46-e2e2-41dc-9fe2-20f166bb1d5a": "0148d420e6085b132cc1a86ba0c73eb5bcba4dcf4e36a2c19ec69c84fb51f760",
-        "9c183f0b-0347-4949-ab35-ca3b774ef4a4": "8a0644499a15bdc24fe7f9ade7a0cee4114cba095e017157df27b0a4b9c5dcef",
+        "9c183f0b-0347-4949-ab35-ca3b774ef4a4": "503f9029d2d9b9f46d655302f23887182db8efd8a8d4a84ce0c69c6b7e98ec02",
         "9c71d8fa-9173-4d31-8ade-ce21e229564d": "2b56bc9157b30b585b2f4f88c1124e6137e89edfa0f4fb795489ec8bf8a268b2",
         "9c88843d-404d-415c-87dc-9e350b3e1fb2": "dd786870326940f6b11ad5520ef647670b1dd6f7898b82cbffb9492f9d0567e4",
         "9ca9099e-6144-46b1-96f3-0227b23798a8": "fa5404fbe5bcf8209b377087aa5cca5295914ec0ef967f22bf344c08644a3fda",
@@ -197689,7 +197556,6 @@
         "cc8cfdd3-e9d5-4c97-a9ad-a01cd582f772": "3a495e095c201e07beb9ed2694ddae12311dc8655a7667f0beeabe884151dd7a",
         "cd25c510-fdde-43ec-b734-a3dcceebf402": "cdd8def4e3d10948d3a0dc8ff087a732a9b57790ad7ea2af60772d328a1eafee",
         "cddbfe96-ad03-445b-b1a9-535b77e90404": "5307aa61631625d087180d63d6b4a0448e3d60a3f07661d255346573c790b442",
-        "ce0cc24b-ab12-4c0e-ac6b-18acf9b11214": "2722f80be73d0750dc6a96d08ab44ad89ffadeb5ec1901a049ea2e9e88fb1646",
         "ce2086d9-49e4-4795-a785-6a15d0b029a3": "04a0ee2c5562ae0d5ce24678ee77f451e5912cdf2d2065c7941337885d789247",
         "ce62f804-b921-4780-98b7-0565e748cda7": "e0f4f3f5ce87ba59261663b5f9cb5c3f62b664d4f4fe085803cfdd3dfba79a26",
         "cefd65ed-627b-49ff-960f-721061226498": "2ab8bc77e45b0a13e5b020d8a07409c14f9f85de18aae5186683ae71d0935ff4",
@@ -197794,7 +197660,7 @@
         "ec426d4a-0d79-4f27-91e8-d642f5533be5": "d799819c9bff17bdfd70651ff41239dd0b966bea265ae700dfcd5453277f7087",
         "ec5f6cec-cbd8-4f54-b8a1-d02db0e40ecd": "7581b092654b6105e221fdf71e3b9f5bdd000aead0e9fbe0e47c92d8bf4fd317",
         "ec665ccf-095e-4bdf-919e-dda82bada64a": "bf423294f7dab8ceb55e910bdf808807083f2f7222395ffc03e263ed30fde8c0",
-        "ed1d6320-49f9-487b-be6e-33b704167bb0": "43b92a1a6a10c3f347d780e36be1fecfdb42e7ee10eb9000318e67dd03a22f69",
+        "ed1d6320-49f9-487b-be6e-33b704167bb0": "21d5eba79b2e88b2a8de2524c45c357f531d70cef1014d12cdef38b3c940f90b",
         "ed752883-0b15-4f4a-a7ca-83af72494768": "a6f1e79ed6c094711df67152151cdb747fe3a3fbd593780ea32b5884d027e26c",
         "ed86dea7-76a4-49d7-9c68-2e3174058b78": "aec04bd0626797028e72f4411124aec0bb15291d8df87dd538ea4a52807bcc90",
         "edfc76ee-d9bf-4889-bb05-7a0e0eaa60fa": "ccb088bbb0c1e2ebe8c06e35fc3dbefe854b9fe119c055c742be588d1bcb9549",
